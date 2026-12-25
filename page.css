@@ -255,6 +255,7 @@ h3 span:before {content:'Shot '}
 .prose {max-width:48rem;margin-inline:auto}
 .prose p {font-size:1.12em}
 .by,.track-note,.pair:not(:has(.breakdown)) figcaption {margin-top:1.15rem;font-size:.95rem;color:var(--quiet)}
+.pair:not(:has(.breakdown)) figcaption {display:block}
 #story {--snow:#08131b;--sea:var(--ink);--quiet:#b5c5ce;background:var(--snow);color:#d0d9dd;padding-top:clamp(4rem,8vw,9rem)}
 #story a {color:var(--ink)}
 #story .stamp {color:#d3dbde}
