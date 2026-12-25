@@ -1,0 +1,1377 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0c161d">
+  <title>Frostline, an experimental short film in Unreal Engine · Regi Ellis</title>
+  <meta name="author" content="Regi Ellis">
+  <meta name="description" content="Two Corsairs attack a railway bridge in Korea in the winter of 1950. Watch Frostline and go behind the scenes with director Regi Ellis as he explains how he filmed the aerial sequences in Unreal Engine 5.9.">
+  <meta property="og:title" content="Frostline">
+  <meta property="og:description" content="Watch Frostline and go behind the scenes with director Regi Ellis as he explains how he filmed the aerial sequences in Unreal Engine 5.9.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://regiellis.github.io/frostline/">
+  <meta property="og:image" content="https://regiellis.github.io/frostline/media/formation.webp">
+  <meta property="og:image:alt" content="Two Navy Corsairs bank past a snowy ridge.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://regiellis.github.io/frostline/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Crect%20width=%2232%22%20height=%2232%22%20fill=%22%2310202f%22/%3E%3Cpath%20d=%22M8%206h17v6H15v3h8v5h-8v6H8z%22%20fill=%22%23fff%22/%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="media/formation.webp">
+  <link rel="stylesheet" href="page.css">
+  <script defer src="page.js"></script>
+  <script defer src="media/three.js"></script>
+  <script defer src="media/sky.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#shotlist">Skip to the shots</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="name" href="#top" aria-label="Frostline, back to the top"><svg class="badge" viewBox="0 0 92 38" aria-hidden="true"><path fill="currentColor" d="M0 10h92l-7 15H7z"/><path stroke="#dc503b" stroke-width="5" d="M3 17.5h86"/><circle cx="46" cy="18.5" r="17.4" fill="#101b24" stroke="currentColor" stroke-width="1.4"/><path fill="currentColor" d="m46 3.5 3.6 10.6h11.2L51.7 21l3.5 10.6-9.2-6.5-9.2 6.5L40.3 21l-9.1-6.9h11.2z"/></svg> Frostline</a>
+    <nav aria-label="Main">
+      <a href="#top">The film</a>
+      <details id="chapters">
+        <summary>Behind the scenes <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></summary>
+        <ol>
+          <li><a href="#story">Director’s note</a></li>
+          <li><a href="#shotlist">All 54 shots</a></li>
+          <li><a href="#versions">Flying the valley</a></li>
+          <li><a href="#approach">The approach</a></li>
+          <li><a href="#breakdowns">Shot breakdowns</a></li>
+          <li><a href="#compare">Before and after</a></li>
+          <li><a href="#lens">The lens</a></li>
+          <li><a href="#grade">Color grade</a></li>
+          <li><a href="#people">The performances</a></li>
+          <li><a href="#look">Style frames</a></li>
+          <li><a href="#unreal">Inside Unreal</a></li>
+          <li><a href="#models">The models</a></li>
+          <li><a href="#review">Reviewing the cut</a></li>
+          <li><a href="#sound">Sound and score</a></li>
+          <li><a href="#production">AI and production</a></li>
+          <li><a href="#archive">Production archive</a></li>
+          <li><a href="#tribute">Jesse L. Brown</a></li>
+        </ol>
+      </details>
+      <a href="#shotlist">Shot index</a>
+      <a href="#archive">Archive</a>
+      <a href="#tribute">Tribute</a>
+    </nav>
+    <button type="button" id="listen" aria-pressed="false" aria-label="Play the score"><svg viewBox="0 0 28 20" aria-hidden="true"><path d="M2 8v4m5-8v12m5-15v18m5-14v10m5-12v14m5-10v6"/></svg><span>Sound off</span></button>
+    <audio id="theme" preload="none" src="media/theme.mp4"></audio>
+  </div>
+</header>
+
+<main>
+  <div class="mast sky">
+    <div class="landscape" aria-hidden="true">
+      <img src="media/formation.webp" fetchpriority="high" alt="">
+    </div>
+    <div class="wrap opening">
+      <p class="stamp">An experimental short film by Regi Ellis</p>
+      <h1>Frostline</h1>
+      <p class="synopsis">In the winter of 1950, two Navy pilots follow a frozen river through the mountains of Korea on a mission to destroy a railroad bridge.</p>
+      <a class="button" id="watch" href="media/film.mp4"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1l13 7-13 7Z"/></svg>Watch the film <span>03:22</span></a>
+    </div>
+    <div class="wrap foot">
+      <a class="explore" href="#story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>Behind the scenes</a>
+      <div class="stills" role="group" aria-label="Film stills">
+        <button type="button" id="prev" aria-label="Previous still"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+        <div aria-live="polite"><span id="current">01</span><span class="meter"></span>04</div>
+        <button type="button" id="next" aria-label="Next still"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <section id="story" aria-labelledby="story-title">
+    <div class="wrap lead">
+      <div><p class="stamp">Director’s note</p><h2 id="story-title">How Frostline started</h2></div>
+      <div>
+        <p>The bridge attack in <a href="#tribute"><cite>Devotion</cite></a> gave me the idea for <cite>Frostline</cite>. <cite>Devotion</cite> tells the story of <a href="#tribute">Ensign Jesse L. Brown</a>, who flew Corsairs in Korea. Brown inspired my main character, and it was important to me to have a Black pilot leading the flight.</p>
+        <p>I’d been using AI agents to build games and environments for a while, and I wanted to see how much of that process would carry over to directing a short film in Unreal Engine 5.9.</p>
+        <p>The attack itself is over fairly quickly. I spent the first minute and a half of the film following the two pilots down through the clouds and along the river before switching over to the crew on the ground.</p>
+        <p class="by"><a href="https://regiellis.com/">Regi Ellis</a> &nbsp;/&nbsp; Director, <a href="https://playlogic.io/">Playlogic</a></p>
+      </div>
+    </div>
+  <div class="top film">
+    <video src="media/top.mp4" poster="media/top.webp" muted loop playsinline preload="none" width="1920" height="804" aria-label="Two Corsairs bank over a frozen river and attack a train on a bridge."></video>
+    <button class="pause" type="button" data-name="the film highlights" hidden></button>
+  </div>
+  </section>
+
+  <section id="shotlist" aria-labelledby="shotlist-title">
+    <div class="wrap lead">
+      <h2 id="shotlist-title">All 54 shots</h2>
+      <div>
+        <p>By the time I cut to the lookout on the bank you’ve already had a good look at the bridge from the cockpit. Looking back down the river through his binoculars, you can barely make out the planes.</p>
+        <p><a href="#shotlist" data-shot="048">Start with the lookout</a> or play the film from any of the shots below.</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <ol id="shots" class="shots">
+        <li><button type="button" data-from="8.54" aria-label="Shot 002: Two Corsairs fly in close formation above the clouds." style="--x:0;--y:0"><span>002</span></button></li>
+        <li><button type="button" data-from="15.04" aria-label="Shot 003: The lead pilot checks on his wingman." style="--x:1;--y:0"><span>003</span></button></li>
+        <li><button type="button" data-from="18.04" aria-label="Shot 004: Both planes pitch up and roll upside down." style="--x:2;--y:0"><span>004</span></button></li>
+        <li><button type="button" data-from="24.25" aria-label="Shot 005: The camera stays alongside the planes as they dive through the clouds." style="--x:3;--y:0"><span>005</span></button></li>
+        <li><button type="button" data-from="38.25" aria-label="Shot 008: The pilot rolls upright, bringing the ground back into view below him." style="--x:4;--y:0"><span>008</span></button></li>
+        <li><button type="button" data-from="41.83" aria-label="Shot 009: The planes break through the clouds overhead." style="--x:5;--y:0"><span>009</span></button></li>
+        <li><button type="button" data-from="44.83" aria-label="Shot 010: The Corsairs continue to lose altitude as the pilots pull back on the sticks." style="--x:6;--y:0"><span>010</span></button></li>
+        <li><button type="button" data-from="52.62" aria-label="Shot 012: They level off over the river." style="--x:7;--y:0"><span>012</span></button></li>
+        <li><button type="button" data-from="55.58" aria-label="Shot 016: The wingman follows the lead plane into the first bend." style="--x:8;--y:0"><span>016</span></button></li>
+        <li><button type="button" data-from="60.58" aria-label="Shot 024: The river curves away beneath the planes." style="--x:0;--y:1"><span>024</span></button></li>
+        <li><button type="button" data-from="65.58" aria-label="Shot 026: The valley tilts in the view from under the tail." style="--x:1;--y:1"><span>026</span></button></li>
+        <li><button type="button" data-from="69.08" aria-label="Shot 034: The Corsairs skim past a camera just above the water." style="--x:2;--y:1"><span>034</span></button></li>
+        <li><button type="button" data-from="72.58" aria-label="Shot 036: An overhead view of both Corsairs banking over the ice." style="--x:3;--y:1"><span>036</span></button></li>
+        <li><button type="button" data-from="76.08" aria-label="Shot 042: Both planes level out as the river straightens." style="--x:4;--y:1"><span>042</span></button></li>
+        <li><button type="button" data-from="80.08" aria-label="Shot 046: The pilot gets his first look at the bridge." style="--x:5;--y:1"><span>046</span></button></li>
+        <li><button type="button" data-from="84.17" aria-label="Shot 030: He glances down at the gauges." style="--x:6;--y:1"><span>030</span></button></li>
+        <li><button type="button" data-from="88.17" aria-label="Shot 048: A lookout hears the planes and raises his binoculars." style="--x:7;--y:1"><span>048</span></button></li>
+        <li><button type="button" data-from="91.38" aria-label="Shot 049: The lookout spots two planes low over the river." style="--x:8;--y:1"><span>049</span></button></li>
+        <li><button type="button" data-from="93.96" aria-label="Shot 050: The crew runs past the camera to the first gun." style="--x:0;--y:2"><span>050</span></button></li>
+        <li><button type="button" data-from="96.21" aria-label="Shot 051: Men race along the walkway beside the fuel train." style="--x:1;--y:2"><span>051</span></button></li>
+        <li><button type="button" data-from="99.00" aria-label="Shot 052: A gun on each bank opens fire." style="--x:2;--y:2"><span>052</span></button></li>
+        <li><button type="button" data-from="102.42" aria-label="Shot 054: A gunner lines up a Corsair in his sights." style="--x:3;--y:2"><span>054</span></button></li>
+        <li><button type="button" data-from="105.00" aria-label="Shot 056: Light shifts across the pilot’s face." style="--x:4;--y:2"><span>056</span></button></li>
+        <li><button type="button" data-from="106.42" aria-label="Shot 060: The gunners on the bridge open fire." style="--x:5;--y:2"><span>060</span></button></li>
+        <li><button type="button" data-from="108.46" aria-label="Shot 062: Rounds hit the water behind the Corsairs." style="--x:6;--y:2"><span>062</span></button></li>
+        <li><button type="button" data-from="111.25" aria-label="Shot 064: The pilots hold their course as the bridge fills the frame." style="--x:7;--y:2"><span>064</span></button></li>
+        <li><button type="button" data-from="114.83" aria-label="Shot 066: Trees rush past the camera on the bank." style="--x:8;--y:2"><span>066</span></button></li>
+        <li><button type="button" data-from="117.04" aria-label="Shot 068: Flak bursts over the river." style="--x:0;--y:3"><span>068</span></button></li>
+        <li><button type="button" data-from="118.83" aria-label="Shot 070: Gunfire passes the nose of the plane in the view from the wing." style="--x:1;--y:3"><span>070</span></button></li>
+        <li><button type="button" data-from="121.04" aria-label="Shot 072: The Corsairs fly toward the camera, framed by the bridge girders." style="--x:2;--y:3"><span>072</span></button></li>
+        <li><button type="button" data-from="123.04" aria-label="Shot 074: A gloved finger presses the firing switch." style="--x:3;--y:3"><span>074</span></button></li>
+        <li><button type="button" data-from="124.62" aria-label="Shot 076: The lead pilot fires six rockets in quick succession." style="--x:4;--y:3"><span>076</span></button></li>
+        <li><button type="button" data-from="125.92" aria-label="Shot 078: The pilot watches the rocket trails converge on the train." style="--x:5;--y:3"><span>078</span></button></li>
+        <li><button type="button" data-from="127.08" aria-label="Shot 080: The crew sees the rockets coming." style="--x:6;--y:3"><span>080</span></button></li>
+        <li><button type="button" data-from="128.29" aria-label="Shot 081: The first rocket hits the side of a tank car." style="--x:7;--y:3"><span>081</span></button></li>
+        <li><button type="button" data-from="129.12" aria-label="Shot 082: The second rocket hits near the camera on the pier." style="--x:8;--y:3"><span>082</span></button></li>
+        <li><button type="button" data-from="129.83" aria-label="Shot 083: Debris from the third hit falls toward the water." style="--x:0;--y:4"><span>083</span></button></li>
+        <li><button type="button" data-from="130.54" aria-label="Shot 084: Two more rockets hit farther down the train." style="--x:1;--y:4"><span>084</span></button></li>
+        <li><button type="button" data-from="131.88" aria-label="Shot 085: The last rocket lands behind the retreating crew." style="--x:2;--y:4"><span>085</span></button></li>
+        <li><button type="button" data-from="133.08" aria-label="Shot 086: Flames rise across the windshield." style="--x:3;--y:4"><span>086</span></button></li>
+        <li><button type="button" data-from="134.00" aria-label="Shot 088: The pilot opens the throttle and pulls back on the stick with both hands." style="--x:4;--y:4"><span>088</span></button></li>
+        <li><button type="button" data-from="136.08" aria-label="Shot 090: The Corsairs clear the burning bridge." style="--x:5;--y:4"><span>090</span></button></li>
+        <li><button type="button" data-from="138.38" aria-label="Shot 092: The fire spreads from one tank car to the next." style="--x:6;--y:4"><span>092</span></button></li>
+        <li><button type="button" data-from="140.96" aria-label="Shot 093: The blast catches up with the planes." style="--x:7;--y:4"><span>093</span></button></li>
+        <li><button type="button" data-from="143.46" aria-label="Shot 094: The pilot sinks into his seat as the plane climbs." style="--x:8;--y:4"><span>094</span></button></li>
+        <li><button type="button" data-from="146.25" aria-label="Shot 097: Steel falls toward the camera under the bridge." style="--x:0;--y:5"><span>097</span></button></li>
+        <li><button type="button" data-from="148.04" aria-label="Shot 095: The spans on either side of the blast begin to collapse." style="--x:1;--y:5"><span>095</span></button></li>
+        <li><button type="button" data-from="149.62" aria-label="Shot 098: The bridge collapses toward the camera, one span at a time." style="--x:2;--y:5"><span>098</span></button></li>
+        <li><button type="button" data-from="152.54" aria-label="Shot 096: The guns fall silent on the bank." style="--x:3;--y:5"><span>096</span></button></li>
+        <li><button type="button" data-from="155.12" aria-label="Shot 099: Smoke hangs over the wreckage in the river." style="--x:4;--y:5"><span>099</span></button></li>
+        <li><button type="button" data-from="158.54" aria-label="Shot 100: The planes climb toward the ridge." style="--x:5;--y:5"><span>100</span></button></li>
+        <li><button type="button" data-from="164.04" aria-label="Shot 104: A rear-facing camera catches the wingman against the smoke rising from the bridge." style="--x:6;--y:5"><span>104</span></button></li>
+        <li><button type="button" data-from="167.62" aria-label="Shot 106: The wingman rejoins the lead plane." style="--x:7;--y:5"><span>106</span></button></li>
+        <li><button type="button" data-from="172.12" aria-label="Shot 110: Both planes head home above the clouds." style="--x:8;--y:5"><span>110</span></button></li>
+      </ol>
+      <p id="told" class="quiet" aria-hidden="true"></p>
+      <a href="#archive">Browse the stills and alternate takes in the production archive</a>
+    </div>
+  </section>
+
+  <section id="versions" aria-labelledby="versions-title">
+    <div class="panorama sky">
+      <img loading="lazy" src="media/rush.webp" width="1920" height="804" alt="">
+      <div class="wrap"><p class="stamp">Flight tests</p><h2 id="versions-title">One dive, four versions</h2></div>
+    </div>
+    <div class="wrap prose">
+      <div>
+        <p>I did a <a href="#archive" data-find="rough cut">rough cut of the whole film</a> in Unreal before I spent much time on the models. At that point even the clouds were just a bunch of flattened spheres, which you can see at the start of the clip below.</p>
+        <p>I wanted the dive to look like it was filmed from a third plane flying alongside the other two, but the camera kept rolling upright or dropping in behind them. Once I got it to stay upside down with both planes for the full 14 seconds, I kept that camera move through all four versions you see here.</p>
+      </div>
+    </div>
+    <figure class="breakdown" id="dive">
+      <div class="film">
+        <video src="media/dive.mp4" poster="media/dive.webp" muted loop playsinline preload="none" width="1920" height="804" aria-label="The same dive at four stages of production, from the original blockout to the finished shot."></video>
+        <button class="pause" type="button" data-name="the dive" hidden></button>
+      </div>
+      <ol class="steps wrap">
+        <li><button type="button" data-layer="blockout" data-at="0.0">Blockout</button><p>Rough models of the planes and clouds.</p></li>
+        <li><button type="button" data-layer="plane" data-at="3.62">Corsair</button><p>The finished F4U-4 model.</p></li>
+        <li><button type="button" data-layer="light" data-at="6.12">Clouds and light</button><p>Volumetric clouds in the late afternoon light.</p></li>
+        <li><button type="button" data-layer="final" data-at="8.88">Final</button><p>The valley, lens effects and color grade.</p></li>
+      </ol>
+    </figure>
+  </section>
+
+  <section id="approach" aria-labelledby="approach-title">
+    <div class="wrap lead">
+      <h2 id="approach-title">The approach to the bridge</h2>
+      <p>Originally I had the planes banking left and right all the way up to the bridge. At that speed and altitude it looked odd to have them weaving back and forth over a straight stretch of river, so I put two bends in the river and had them follow it. Once the bridge comes into view they fly straight in.</p>
+    </div>
+    <div class="wrap pair">
+      <figure><div class="film">
+        <video src="media/weave.mp4" poster="media/early.webp" width="1120" height="470" muted loop playsinline preload="none" aria-label="The pilots bank repeatedly on the approach."></video>
+        <button class="pause" type="button" data-name="early cut" hidden></button>
+      </div><figcaption>Early cut</figcaption></figure>
+      <figure><div class="film">
+        <video src="media/straight.mp4" poster="media/final-run.webp" width="1120" height="470" muted loop playsinline preload="none" aria-label="The planes fly straight toward the bridge."></video>
+        <button class="pause" type="button" data-name="final cut" hidden></button>
+      </div><figcaption>Final cut</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="breakdowns" aria-labelledby="breakdowns-title">
+    <div class="wrap across">
+      <h2 id="breakdowns-title">Shot breakdowns</h2>
+      <p>The first time I watched the two Corsairs roll over together they looked weightless. Part of it was how quickly they responded to the controls, but the two planes were also making exactly the same moves at the same time.</p>
+    </div>
+
+    <figure class="breakdown" id="turn">
+      <div class="film">
+        <video src="media/turn.mp4" poster="media/turn.webp" muted loop playsinline preload="none" width="1920" height="804" aria-label="The Corsairs banking over the river, from wireframe to final render."></video>
+        <button class="pause" type="button" data-name="the turn" hidden></button>
+      </div>
+      <ol class="steps wrap">
+        <li><button type="button" data-layer="wires" data-at="3.46">Wireframe</button><p>The wireframe models of the planes and valley.</p></li>
+        <li><button type="button" data-layer="clay" data-at="4.92">Gray</button><p>Light and shadow on the untextured models.</p></li>
+        <li><button type="button" data-layer="scene" data-at="6.38">Scene</button><p>Paint, ice and reflections on the water.</p></li>
+        <li><button type="button" data-layer="lens" data-at="7.83">Lens</button><p>Motion blur and lens distortion.</p></li>
+        <li><button type="button" data-layer="final" data-at="9.29">Final</button><p>The graded shot of the turn.</p></li>
+      </ol>
+      <figcaption class="wrap lead">
+        <h3><span>016</span> The turn over the river</h3>
+        <div>
+          <p>I ended up simulating each plane separately so I could adjust how quickly it responded to the stick. The wingman starts his turn about half a second after the lead pilot and makes his own corrections to stay in formation.</p>
+          <p>You can see the weight of the planes a little better in the <a href="#shotlist" data-shot="010">pullout</a>. They’re still descending well after the noses come up, and it takes about nine seconds to level off.</p>
+          <p>It was several cuts before I noticed the planes were banking with the ailerons sitting perfectly still. I hooked the ailerons, elevators and rudders on both planes up to the flight simulation.</p>
+        </div>
+      </figcaption>
+    </figure>
+    <div class="wrap pair">
+    <figure class="breakdown half" id="skim">
+      <div class="film">
+        <video src="media/skim.mp4" poster="media/skim.webp" muted loop playsinline preload="none" width="1920" height="804" aria-label="A Corsair levels off just above the water."></video>
+        <button class="pause" type="button" data-name="the low pass" hidden></button>
+      </div>
+      <ol class="steps">
+        <li><button type="button" data-layer="wires" data-at="1.79">Wires</button><p>The two planes and the far bank.</p></li>
+        <li><button type="button" data-layer="clay" data-at="3.25">Gray</button><p>The shape of the wings in the sunlight.</p></li>
+        <li><button type="button" data-layer="scene" data-at="4.71">Scene</button><p>The mountains and river before motion blur.</p></li>
+        <li><button type="button" data-layer="lens" data-at="6.17">Lens</button><p>The ice blurs as the planes pass overhead.</p></li>
+        <li><button type="button" data-layer="final" data-at="7.62">Final</button><p>The finished low pass.</p></li>
+      </ol>
+      <figcaption>
+        <h3><span>042</span> Wings level</h3>
+        <p>I moved in close alongside the Corsair here. You can still tell how fast it’s going from the ice passing under the wing.</p>
+      </figcaption>
+    </figure>
+    <figure class="breakdown half" id="nose">
+      <div class="film">
+        <video src="media/nose.mp4" poster="media/nose.webp" muted loop playsinline preload="none" width="1920" height="804" aria-label="The bridge comes into view over the nose of the plane."></video>
+        <button class="pause" type="button" data-name="the pilot’s view" hidden></button>
+      </div>
+      <ol class="steps">
+        <li><button type="button" data-layer="wires" data-at="3.12">Wires</button><p>The cowling, canopy frame and valley.</p></li>
+        <li><button type="button" data-layer="clay" data-at="4.58">Gray</button><p>The view from the untextured cockpit.</p></li>
+        <li><button type="button" data-layer="scene" data-at="6.04">Scene</button><p>The river and bridge in the distance.</p></li>
+        <li><button type="button" data-layer="lens" data-at="7.5">Lens</button><p>The canopy falls out of focus.</p></li>
+        <li><button type="button" data-layer="final" data-at="8.96">Final</button><p>The pilot’s first view of the bridge.</p></li>
+      </ol>
+      <figcaption>
+        <h3><span>046</span> Over the nose</h3>
+        <p>Coming out of the turn, you can just make out the bridge through the glare on the windshield.</p>
+      </figcaption>
+    </figure>
+    </div>
+    <figure class="breakdown" id="blast">
+      <div class="film">
+        <video src="media/blast.mp4" poster="media/blast.webp" muted loop playsinline preload="none" width="1920" height="804" aria-label="The explosion behind the planes, from the lighting test to the finished fireball."></video>
+        <button class="pause" type="button" data-name="the explosion" hidden></button>
+      </div>
+      <ol class="steps wrap">
+        <li><button type="button" data-layer="clay" data-at="2.79">Gray</button><p>The planes and the bridge behind them.</p></li>
+        <li><button type="button" data-layer="models" data-at="4.25">Models</button><p>The scene before the explosion.</p></li>
+        <li><button type="button" data-layer="stand-ins" data-at="5.71">Stand-in</button><p>The light from the animated spheres.</p></li>
+        <li><button type="button" data-layer="ltx" data-at="7.17">LTX</button><p>The fireball generated from that animation.</p></li>
+        <li><button type="button" data-layer="scene" data-at="8.62">Merge</button><p>Flames and debris behind the planes.</p></li>
+        <li><button type="button" data-layer="lens" data-at="10.08">Lens</button><p>Lens flare from the explosion.</p></li>
+        <li><button type="button" data-layer="final" data-at="11.54">Final</button><p>The planes clearing the blast.</p></li>
+      </ol>
+      <figcaption class="wrap lead">
+        <h3><span>093</span> The fuel train</h3>
+        <div>
+          <p>Only the lead plane carries rockets. I wanted the six hits to work their way down the train, with a much larger explosion as the planes cleared the bridge. It’s the fuel in the tank cars that brings the bridge down.</p>
+          <p>The glowing spheres in the breakdown were my first pass at the explosion. I could adjust the size and timing in Unreal and see how much light would hit the planes. I used that animation to guide LTX, the video model that generated the flames. The lighting and reflections are still coming from Unreal.</p>
+        </div>
+      </figcaption>
+    </figure>
+    <div class="wrap pair">
+    <figure class="breakdown half" id="wagons">
+      <div class="film">
+        <video src="media/wagons.mp4" poster="media/wagons.webp" muted loop playsinline preload="none" width="1920" height="804" aria-label="Soldiers run for cover as a rocket hits the train."></video>
+        <button class="pause" type="button" data-name="the last rocket strike" hidden></button>
+      </div>
+      <ol class="steps">
+        <li><button type="button" data-layer="clay" data-at="1.54">Gray</button><p>The bridge, tank cars and crew.</p></li>
+        <li><button type="button" data-layer="models" data-at="3.0">Models</button><p>The weathered finish on the tank cars.</p></li>
+        <li><button type="button" data-layer="scene" data-at="4.46">Effects</button><p>Fire on cards facing the camera.</p></li>
+        <li><button type="button" data-layer="lens" data-at="5.92">Lens</button><p>Light spilling across the frame.</p></li>
+        <li><button type="button" data-layer="final" data-at="7.38">Final</button><p>The crew running for cover.</p></li>
+      </ol>
+      <figcaption>
+        <h3><span>085</span> The last rocket</h3>
+        <p>At one point the guns were still firing after the crews had left them to run for cover. I cut most of the gunfire as soon as the first rocket hit and left two guns firing from the banks.</p>
+      </figcaption>
+    </figure>
+    <figure class="breakdown half" id="chain">
+      <div class="film">
+        <video src="media/chain.mp4" poster="media/chain.webp" muted loop playsinline preload="none" width="1920" height="804" aria-label="The bridge collapses one span at a time toward the camera."></video>
+        <button class="pause" type="button" data-name="the falling spans" hidden></button>
+      </div>
+      <ol class="steps">
+        <li><button type="button" data-layer="pieces" data-at="2.46">Pieces</button><p>Each color marks a separate piece in Blender.</p></li>
+        <li><button type="button" data-layer="clay" data-at="3.92">Gray</button><p>The same simulation in Unreal.</p></li>
+        <li><button type="button" data-layer="scene" data-at="5.38">Scene</button><p>Steel and concrete hitting the water.</p></li>
+        <li><button type="button" data-layer="lens" data-at="6.83">Lens</button><p>Motion blur on the falling spans.</p></li>
+        <li><button type="button" data-layer="final" data-at="8.29">Final</button><p>The view from the last span.</p></li>
+      </ol>
+      <figcaption>
+        <h3><span>098</span> The last span</h3>
+        <p>I put this camera on one of the last sections of the bridge to collapse so you could see the other spans give way in sequence.</p>
+      </figcaption>
+    </figure>
+    </div>
+    <div class="wrap lead">
+      <h3><span>092</span> The reflection</h3>
+      <p>The first image shows how much sunlight was already reflecting off the river. When I added the explosion, the light I was using for the fireball reflected off the river as a solid white spot. I reduced the specular reflection from that light so I could keep the bridge and the planes lit.</p>
+    </div>
+    <div class="wrap passes">
+      <figure><img loading="lazy" src="media/blast-plate.webp" width="1440" height="604" alt="The sun reflected in the river beneath the broken bridge."><figcaption>Bridge and river</figcaption></figure>
+      <figure><img loading="lazy" src="media/blast-effects.webp" width="1440" height="604" alt="The glowing spheres against black."><figcaption>Explosion by itself</figcaption></figure>
+      <figure><img loading="lazy" src="media/blast-beauty.webp" width="1440" height="604" alt="The bright reflection spreads across the water under the explosion."><figcaption>Early lighting test</figcaption></figure>
+    </div>
+    <figure class="breakdown" id="collapse">
+      <div class="film">
+        <video src="media/collapse.mp4" poster="media/collapse.webp" muted loop playsinline preload="none" width="1920" height="804" aria-label="The bridge comes apart just above the camera."></video>
+        <button class="pause" type="button" data-name="the collapse" hidden></button>
+      </div>
+      <ol class="steps wrap">
+        <li><button type="button" data-layer="clay" data-at="1.71">Gray</button><p>The bridge partway through the collapse.</p></li>
+        <li><button type="button" data-layer="models" data-at="3.17">Models</button><p>The wreckage before the fire effects.</p></li>
+        <li><button type="button" data-layer="scene" data-at="4.62">Effects</button><p>Flames, smoke, sparks and spray.</p></li>
+        <li><button type="button" data-layer="lens" data-at="6.08">Lens</button><p>Blue streaks from the brightest sparks.</p></li>
+        <li><button type="button" data-layer="final" data-at="7.54">Final</button><p>The collapse from water level.</p></li>
+      </ol>
+      <figcaption class="wrap lead">
+        <h3><span>097</span> The bridge comes down</h3>
+        <div>
+          <p>I wanted to be able to cut from a wide shot of the bridge collapsing to a camera just above the water under it. I had the spans and piers broken up into 344 pieces in Blender and brought the simulation into Unreal so I could shoot the same collapse from several angles.</p>
+          <p>Getting the timing right between cuts took a little work. In a couple of shots you could see a section of the bridge hit the water and then see it fall again from another angle. I trimmed the start of those shots to pick up where the previous one left off.</p>
+        </div>
+      </figcaption>
+    </figure>
+    <figure class="breakdown" id="pieces">
+      <div class="film">
+        <video src="media/pieces.mp4" poster="media/pieces.webp" muted loop playsinline preload="none" width="1920" height="804" aria-label="The bridge collapse in Blender and in the finished film, shown from three angles."></video>
+        <button class="pause" type="button" data-name="the simulation" hidden></button>
+      </div>
+      <figcaption class="wrap note">The collapse in Blender and in the film. Each color identifies a separate piece of the bridge.</figcaption>
+    </figure>
+  </section>
+
+  <section id="compare" aria-labelledby="compare-title">
+    <div class="wrap lead">
+      <h2 id="compare-title">Before and after</h2>
+      <p>The original animation is still in the level. If I hide the video of the pilot, you can see Manny, Unreal’s mannequin, in the cockpit going through the same motions.</p>
+    </div>
+    <div class="ab" data-ab="compare">
+      <img class="back" src="media/pilot-final.webp" width="1920" height="804" loading="lazy" alt="The pilot in the finished film.">
+      <img class="over" src="media/pilot-models.webp" width="1920" height="804" loading="lazy" alt="Manny in the pilot’s seat.">
+      <span class="tag left">Before</span><span class="tag right">After</span>
+      <input type="range" min="0" max="100" value="50" aria-label="How much of the earlier picture to show">
+    </div>
+    <div class="wrap places" role="group" aria-label="Choose a comparison" data-for="compare" hidden>
+      <button type="button" aria-pressed="true" data-cut="61" data-over="pilot-models" data-back="pilot-final" data-over-alt="Manny in the pilot’s seat." data-back-alt="The pilot in the finished film.">The pilot</button>
+      <button type="button" aria-pressed="false" data-cut="57" data-over="runners-models" data-back="runners-final" data-over-alt="Three mannequins in padded coats run beside the train." data-back-alt="Three soldiers run beside the train.">The runners</button>
+      <button type="button" aria-pressed="false" data-cut="33" data-over="blast-stand-ins" data-back="blast-final" data-over-alt="A pile of glowing balls behind the planes." data-back-alt="A fireball behind the planes.">The explosion</button>
+      <button type="button" aria-pressed="false" data-cut="70" data-over="nod-models" data-back="nod-final" data-over-alt="Manny in the leader’s seat, looking away." data-back-alt="The lead pilot looking across at his wingman.">The lead pilot</button>
+      <button type="button" aria-pressed="false" data-cut="60" data-over="chain-clay" data-back="chain-final" data-over-alt="The falling bridge in plain gray." data-back-alt="The falling bridge over the icy river.">The last span</button>
+      <button type="button" aria-pressed="false" data-cut="40" data-over="collapse-clay" data-back="collapse-final" data-over-alt="The broken bridge in plain gray, with no fire." data-back-alt="The broken bridge over burning fuel.">The collapse</button>
+      <button type="button" aria-pressed="false" data-cut="50" data-over="belly-clay" data-back="belly-final" data-over-alt="The view under the plane in plain gray." data-back-alt="The view under the plane, over the ice.">Under the tail</button>
+      <button type="button" aria-pressed="false" data-cut="50" data-over="skim-clay" data-back="skim-final" data-over-alt="An unpainted Corsair close beside the camera." data-back-alt="A blue Corsair close beside the camera.">Wings level</button>
+    </div>
+  </section>
+
+  <section id="lens" aria-labelledby="lens-title">
+    <div class="wrap lead">
+      <h2 id="lens-title">The lens</h2>
+      <div>
+        <p>I wanted the film to look like it was shot on 35 mm with anamorphic lenses. I used a 2× squeeze in Unreal for the oval highlights you see in the background and added the horizontal blue flares you get when you point an anamorphic lens into the sun.</p>
+        <p>Between the haze and the glow off the water, I was losing a lot of detail in the shots looking directly into the sun. I dialed both back and also reduced the motion blur. I kept a longer exposure on the low passes so you’d still get some blur on the ice as it went by.</p>
+      </div>
+    </div>
+    <div class="ab" data-ab="lens">
+      <img class="back" src="media/ice-lens.webp" width="1920" height="804" loading="lazy" alt="The same frame with the ice streaked by motion blur.">
+      <img class="over" src="media/ice-scene.webp" width="1920" height="804" loading="lazy" alt="The planes over river ice with every floe sharp.">
+      <span class="tag left">No lens effects</span><span class="tag right">Lens effects</span>
+      <input type="range" min="0" max="100" value="50" aria-label="How much of the picture without the lens to show">
+    </div>
+    <div class="wrap places" role="group" aria-label="Choose a comparison" data-for="lens" hidden>
+      <button type="button" aria-pressed="true" data-cut="50" data-over="ice-scene" data-back="ice-lens" data-over-alt="The planes over river ice with every floe sharp." data-back-alt="The same frame with the ice streaked by motion blur.">Motion blur</button>
+      <button type="button" aria-pressed="false" data-cut="50" data-over="climb-scene" data-back="climb-lens" data-over-alt="Two Corsairs climb against broken cloud." data-back-alt="The same frame with the sun’s streak across it.">Streaks</button>
+      <button type="button" aria-pressed="false" data-cut="61" data-over="pilot-scene" data-back="pilot-lens" data-over-alt="The pilot, with the cockpit and the mountains all in focus." data-back-alt="The pilot in focus, with the cockpit frame and the mountains soft.">Focus</button>
+      <button type="button" aria-pressed="false" data-cut="44" data-over="clouds-scene" data-back="clouds-lens" data-over-alt="Two Corsairs over the clouds." data-back-alt="The same frame with the sun glowing off a wing.">Glow</button>
+      <button type="button" aria-pressed="false" data-cut="50" data-over="nose-scene" data-back="nose-lens" data-over-alt="The view over the nose, everything sharp." data-back-alt="The same view with the canopy frame soft and the river blurred.">The cockpit</button>
+    </div>
+  </section>
+
+  <section id="grade" aria-labelledby="grade-title">
+    <div class="wrap lead">
+      <h2 id="grade-title">The color grade</h2>
+      <p>I lit the scene as neutrally as I could so I could work on the color separately. Most of the valley is desaturated, with a little green in the shadows and warmer highlights. I kept more of the color in the pilot’s skin and in the fire. The same lookup table works in Unreal and DaVinci Resolve.</p>
+    </div>
+    <div class="ab" data-ab="grade">
+      <img class="back" src="media/run-final.webp" width="1920" height="804" loading="lazy" alt="The same frame in green and cream.">
+      <img class="over" src="media/run-lens.webp" width="1920" height="804" loading="lazy" alt="The run at the bridge in neutral grays.">
+      <span class="tag left">Ungraded</span><span class="tag right">Graded</span>
+      <input type="range" min="0" max="100" value="50" aria-label="How much of the ungraded picture to show">
+    </div>
+    <div class="wrap places" role="group" aria-label="Choose a comparison" data-for="grade" hidden>
+      <button type="button" aria-pressed="true" data-cut="50" data-over="run-lens" data-back="run-final" data-over-alt="The run at the bridge in neutral grays." data-back-alt="The same frame in green and cream.">The run</button>
+      <button type="button" aria-pressed="false" data-cut="50" data-over="mountains-lens" data-back="mountains-final" data-over-alt="Two planes diving past blue-gray mountains." data-back-alt="The same frame with green shadows.">The mountains</button>
+      <button type="button" aria-pressed="false" data-cut="68" data-over="nod-lens" data-back="nod-final" data-over-alt="The lead pilot in profile, in neutral light." data-back-alt="The pilot’s skin retains its warmth against cooler shadows.">Checking on the wingman</button>
+      <button type="button" aria-pressed="false" data-cut="45" data-over="wagons-lens" data-back="wagons-final" data-over-alt="Fire beside a bright red wagon." data-back-alt="The tank car is a darker shade of red after grading.">The wagons</button>
+      <button type="button" aria-pressed="false" data-cut="50" data-over="back-lens" data-back="back-final" data-over-alt="The smoke over the valley in neutral light." data-back-alt="The same frame with green shadows and cream snow.">The smoke</button>
+      <button type="button" aria-pressed="false" data-cut="50" data-over="collapse-lens" data-back="collapse-final" data-over-alt="Fire under the falling bridge and a blue sky." data-back-alt="The sky is darker and the flames remain bright.">The bridge</button>
+    </div>
+  </section>
+
+  <section id="people" aria-labelledby="people-title">
+    <div class="panorama sky">
+      <img loading="lazy" src="media/cockpit.webp" width="1920" height="804" alt="">
+      <div class="wrap"><p class="stamp">The performances</p><h2 id="people-title">Animating the pilots and gun crews</h2></div>
+    </div>
+    <div class="wrap prose">
+      <p>I used Manny for both pilots and the entire gun crew. Having everybody in the scene early on meant I could work out how much time the lookout had to spot the planes and how far the men could get down the bridge before the first rocket hit.</p>
+    </div>
+    <figure class="breakdown" id="manny">
+      <div class="film">
+        <video src="media/manny.mp4" poster="media/manny.webp" muted loop playsinline preload="none" width="1920" height="804" aria-label="Eight shots comparing the mannequin animation with the finished performances."></video>
+        <button class="pause" type="button" data-name="Manny’s shots" hidden></button>
+      </div>
+      <figcaption class="wrap note">The original animation and the finished footage for eight shots.</figcaption>
+    </figure>
+
+    <figure class="breakdown" id="pilot">
+      <div class="film">
+        <video src="media/pilot.mp4" poster="media/pilot.webp" muted loop playsinline preload="none" width="1920" height="804" aria-label="The animation, mask and finished close-up of the pilot checking his gauges."></video>
+        <button class="pause" type="button" data-name="the pilot" hidden></button>
+      </div>
+      <ol class="steps wrap">
+        <li><button type="button" data-layer="clay" data-at="3.29">Gray</button><p>Manny in the cockpit.</p></li>
+        <li><button type="button" data-layer="manny" data-at="4.75">Manny</button><p>The animation I used as a guide for LTX.</p></li>
+        <li><button type="button" data-layer="ltx" data-at="6.21">LTX</button><p>The pilot checking his gauges.</p></li>
+        <li><button type="button" data-layer="matte" data-at="7.67">Matte</button><p>The mask I generated with BiRefNet.</p></li>
+        <li><button type="button" data-layer="scene" data-at="9.12">Merge</button><p>The pilot composited into the cockpit.</p></li>
+        <li><button type="button" data-layer="lens" data-at="10.58">Lens</button><p>The background falls out of focus.</p></li>
+        <li><button type="button" data-layer="final" data-at="12.04">Final</button><p>The finished close-up.</p></li>
+      </ol>
+      <figcaption class="wrap lead">
+        <h3><span>030</span> A glance at the gauges</h3>
+        <div>
+          <p>Each time I cut back to the pilot I wanted him doing something different. Here he’s checking his gauges after spotting the bridge. I originally had him doing that in a turn, but the sun kept moving across his face, so I moved the shot to the straight section of the river.</p>
+          <p>For the close-ups I gave LTX 2.5 an image of the pilot and a video of Manny doing the animation. I separated the pilot from the background in the resulting clip and placed him on a card in the 3D cockpit. That way I could still control the camera, lighting and depth of field in Unreal.</p>
+        </div>
+      </figcaption>
+    </figure>
+    <div class="wrap pair">
+    <figure class="breakdown half" id="nod">
+      <div class="film">
+        <video src="media/nod.mp4" poster="media/nod.webp" muted loop playsinline preload="none" width="1920" height="804" aria-label="The pilot turns to check on his wingman."></video>
+        <button class="pause" type="button" data-name="the pilot checking on his wingman" hidden></button>
+      </div>
+      <ol class="steps">
+        <li><button type="button" data-layer="clay" data-at="2.38">Gray</button><p>Manny in the light above the clouds.</p></li>
+        <li><button type="button" data-layer="manny" data-at="3.83">Manny</button><p>The head turn on its own.</p></li>
+        <li><button type="button" data-layer="ltx" data-at="5.29">LTX</button><p>The pilot following the same movement.</p></li>
+        <li><button type="button" data-layer="matte" data-at="6.75">Matte</button><p>The mask around the pilot.</p></li>
+        <li><button type="button" data-layer="scene" data-at="8.21">Merge</button><p>The pilot back in the cockpit.</p></li>
+        <li><button type="button" data-layer="lens" data-at="9.67">Lens</button><p>The wingman falls out of focus.</p></li>
+        <li><button type="button" data-layer="final" data-at="11.12">Final</button><p>The pilot glancing at his wingman.</p></li>
+      </ol>
+      <figcaption>
+        <h3><span>003</span> Checking on the wingman</h3>
+        <p>This is the only time the pilot looks over at his wingman. LTX followed the head movement but lost the sunlight coming through the canopy, so I used a separate render of the light on Manny’s face to add it back in.</p>
+      </figcaption>
+    </figure>
+    <figure class="breakdown half" id="runners">
+      <div class="film">
+        <video src="media/runners.mp4" poster="media/runners.webp" muted loop playsinline preload="none" width="1920" height="804" aria-label="Three soldiers run along the bridge beside a fuel train."></video>
+        <button class="pause" type="button" data-name="the runners" hidden></button>
+      </div>
+      <ol class="steps">
+        <li><button type="button" data-layer="clay" data-at="2.62">Gray</button><p>Three mannequins on the walkway.</p></li>
+        <li><button type="button" data-layer="models" data-at="4.08">Manny</button><p>The animation with uniforms added.</p></li>
+        <li><button type="button" data-layer="ltx" data-at="5.54">LTX</button><p>The crew running toward the camera.</p></li>
+        <li><button type="button" data-layer="scene" data-at="7.0">Merge</button><p>The crew composited onto the bridge.</p></li>
+        <li><button type="button" data-layer="lens" data-at="8.46">Lens</button><p>Motion blur as the men run past.</p></li>
+        <li><button type="button" data-layer="final" data-at="9.92">Final</button><p>The finished shot of the gun crew.</p></li>
+      </ol>
+      <figcaption>
+        <h3><span>051</span> Running for the guns</h3>
+        <p>The men on the bridge were so small in the original frame that LTX made them look like dolls. I cropped in on the crew, processed that part of the shot at a higher resolution and scaled it back down to fit the scene.</p>
+      </figcaption>
+    </figure>
+    </div>
+    <figure class="wrap" id="sheets">
+      <div class="sheets">
+        <img src="media/sheet-leader-face.webp" width="1400" height="782" loading="lazy" alt="Eight drawings of the leader’s head from different sides, with and without his oxygen mask.">
+        <img src="media/sheet-leader-body.webp" width="1400" height="782" loading="lazy" alt="Four views of the lead pilot with separate details of his gloves and oxygen mask.">
+        <img src="media/sheet-crew-face.webp" width="1400" height="782" loading="lazy" alt="Eight drawings of a gunner’s head in a fur cap.">
+        <img src="media/sheet-crew-body.webp" width="1400" height="782" loading="lazy" alt="A gunner in a quilted uniform from five sides, and running.">
+      </div>
+      <figcaption class="note">Character references for the pilots and gun crews.</figcaption>
+    </figure>
+
+    <figure class="breakdown" id="takes">
+      <div class="wrap lead" style="margin:0 auto clamp(1.8rem,3vw,3rem)">
+        <h3><span>088</span> Eighteen takes for two seconds</h3>
+        <p>I had the pilot’s hands animated correctly in the rough cut. His left hand pushes the throttle forward, then comes over to the stick so he can pull back with both hands. In the first few takes from LTX his arms would cross or he’d be holding a different set of controls.</p>
+      </div>
+      <div class="film grid">
+        <video src="media/takes.mp4" poster="media/takes.webp" muted loop playsinline preload="none" width="1922" height="612" aria-label="The reference animation and eleven attempts at the pilot’s hand movements."></video>
+        <button class="pause" type="button" data-name="the takes" hidden></button>
+      </div>
+      <figcaption class="wrap note">Manny in the upper left, followed by the first eleven takes. <a href="#archive" data-find="088">See all 18 takes</a></figcaption>
+    </figure>
+
+    <figure class="breakdown" id="controls">
+      <div class="film grid">
+        <video src="media/controls.mp4" poster="media/controls.webp" muted loop playsinline preload="none" width="1918" height="400" aria-label="Manny and the pilot performing the same action with the cockpit controls."></video>
+        <button class="pause" type="button" data-name="the new take" hidden></button>
+      </div>
+      <figcaption class="wrap lead">
+        <h3>The missing controls</h3>
+        <div><p>When I went back to the animation I’d given LTX, I could see that Manny’s hands were empty. I’d removed the stick and throttle along with the rest of the cockpit, so LTX was making up its own controls. I put both back in for the next three takes and the hands finally worked.</p>
+        <p>The last of those went into version 10, but the pilot looked like a drawing sitting in a 3D cockpit. I used the close-up from shot 030 as the reference for one more take, and <a href="media/guide.webp">that’s the one in the film</a>.</p></div>
+      </figcaption>
+    </figure>
+
+    <div class="wrap lead follow" id="props">
+      <h3>The gun and the switch</h3>
+      <div>
+        <p>I had the same problem with the gun crews in version 14. LTX only had the mannequins to go by, so the men were standing off to the side of the gun while it fired. For the next cut I put the gun, its mount and the ammunition belt into the animation with them.</p>
+        <p>I did the same with the switch that arms the rockets. Now you can see the cover come up and the switch move when the pilot reaches for it.</p>
+      </div>
+    </div>
+    <div class="wrap pair faces">
+      <figure><img loading="lazy" src="media/crew-fourteen.webp" width="1920" height="804" alt="Two men stand to the right of a gun as it fires."><figcaption>060, version 14</figcaption></figure>
+      <figure><img loading="lazy" src="media/crew-fifteen.webp" width="1920" height="804" alt="The gunner holds the grips while the loader stands behind him."><figcaption>060, final cut</figcaption></figure>
+      <figure><img loading="lazy" src="media/arming-fourteen.webp" width="1920" height="804" alt="A gloved finger rests on the closed red cover."><figcaption>074, version 14</figcaption></figure>
+      <figure><img loading="lazy" src="media/arming-fifteen.webp" width="1920" height="804" alt="The red cover is open and the finger is on the switch."><figcaption>074, final cut</figcaption></figure>
+    </div>
+    <div class="wrap prose">
+      <p>The first image I gave LTX also had to line up with the animation. In shot 060 the men had been painted about half again as large as the mannequins, so the gun ended up in a different place from the one in the scene. In shot 050 one of the men was in the first image before he’d entered the shot, and LTX had him standing there and then jumping across the frame.</p>
+      <p>With the lookout I ended up leaving the animation out. He moved like a mannequin when LTX followed it, so I gave it a still image and a description of what he was doing instead.</p>
+    </div>
+
+    <figure class="breakdown" id="fire">
+      <div class="film grid">
+        <video src="media/fire.mp4" poster="media/fire.webp" muted loop playsinline preload="none" width="1920" height="538" aria-label="The lighting reference, four fire tests and the finished shot under the bridge."></video>
+        <button class="pause" type="button" data-name="the fire tests" hidden></button>
+      </div>
+      <figcaption class="wrap lead">
+        <h3><span>097</span> Fire under the bridge</h3>
+        <p>I tried using the same method for the fire under the bridge that I’d used for the explosion behind the planes. You could still see the individual spheres in the flames in all four tests, so I used short loops of fire on cards facing the camera instead. The final shot is at the bottom right.</p>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section id="look" aria-labelledby="look-title">
+    <div class="wrap across">
+      <h2 id="look-title">Finding the look</h2>
+      <p>I wanted to keep the proportions and detail of the real aircraft but give the film a painted look. Before I started lighting the valley I took one frame from the rough cut and tried three styles in each of the image models below. I went with the painted version from Nano Banana 3 and used the heavier cloud cover from the Seedream version as a reference for the sky.</p>
+    </div>
+    <div class="wrap tried">
+      <span class="none"></span><span>Nano Banana 3</span><span>Qwen</span><span>Seedream 5.5</span>
+      <span class="row">Painted</span>
+      <figure class="kept"><img src="media/look-painted-banana.webp" width="760" height="317" loading="lazy" alt="Two Corsairs fly at the bridge, painted, by Nano Banana 3."><figcaption>Selected style</figcaption></figure>
+      <figure><img src="media/look-painted-qwen.webp" width="760" height="317" loading="lazy" alt="Two Corsairs fly at the bridge, painted, by Qwen."></figure>
+      <figure><img src="media/look-painted-seedream.webp" width="760" height="317" loading="lazy" alt="Two Corsairs fly at the bridge, painted, by Seedream 5.5."></figure>
+      <span class="row">Graphic</span>
+      <figure><img src="media/look-graphic-banana.webp" width="760" height="317" loading="lazy" alt="Two Corsairs fly at the bridge, graphic, by Nano Banana 3."></figure>
+      <figure><img src="media/look-graphic-qwen.webp" width="760" height="317" loading="lazy" alt="Two Corsairs fly at the bridge, graphic, by Qwen."></figure>
+      <figure><img src="media/look-graphic-seedream.webp" width="760" height="317" loading="lazy" alt="Two Corsairs fly at the bridge, graphic, by Seedream 5.5."></figure>
+      <span class="row">Grounded</span>
+      <figure><img src="media/look-grounded-banana.webp" width="760" height="317" loading="lazy" alt="Two Corsairs fly at the bridge, grounded, by Nano Banana 3."></figure>
+      <figure><img src="media/look-grounded-qwen.webp" width="760" height="317" loading="lazy" alt="Two Corsairs fly at the bridge, grounded, by Qwen."></figure>
+      <figure><img src="media/look-grounded-seedream.webp" width="760" height="317" loading="lazy" alt="Two Corsairs fly at the bridge, grounded, by Seedream 5.5."></figure>
+    </div>
+    <div class="wrap lead">
+      <h3>From the painting to the film</h3>
+      <p>Once I’d settled on a style, I used frames from the rough cut to work out how the rest of the film should look. These are the paintings I used as lighting references and the same shots in Unreal.</p>
+    </div>
+    <div class="ab" data-ab="style">
+      <img class="back" src="media/style-high-film.webp" width="1920" height="804" loading="lazy" alt="The same shot in the film.">
+      <img class="over" src="media/style-high.webp" width="1920" height="804" loading="lazy" alt="A painting of two Corsairs over heavy cloud.">
+      <span class="tag left">Style frame</span><span class="tag right">The film</span>
+      <input type="range" min="0" max="100" value="50" aria-label="How much of the style frame to show">
+    </div>
+    <div class="wrap places" role="group" aria-label="Choose a comparison" data-for="style" hidden>
+      <button type="button" aria-pressed="true" data-cut="50" data-over="style-high" data-back="style-high-film" data-over-alt="A painting of two Corsairs over heavy cloud." data-back-alt="The same shot in the film.">Over the clouds</button>
+      <button type="button" aria-pressed="false" data-cut="50" data-over="style-run" data-back="style-run-film" data-over-alt="A painting of the run at the bridge." data-back-alt="The same shot in the film.">The run</button>
+      <button type="button" aria-pressed="false" data-cut="50" data-over="style-bridge" data-back="style-bridge-film" data-over-alt="A painting of rockets bursting on the train." data-back-alt="The same shot in the film.">The hits</button>
+      <button type="button" aria-pressed="false" data-cut="48" data-over="style-blast" data-back="style-blast-film" data-over-alt="A painting of a fireball over the bridge." data-back-alt="The same shot in the film.">The explosion</button>
+    </div>
+  </section>
+
+  <section id="unreal" aria-labelledby="unreal-title">
+    <div class="wrap lead">
+      <h2 id="unreal-title">Inside Unreal</h2>
+      <div>
+        <p>Most of the film is made up of three flights through the same Unreal level. There’s the dive and pullout, the flight along the river and the run at the bridge. When I cut from the cockpit to the riverbank I’m usually looking at the same animation from a different camera.</p>
+        <p>The level has 2,057 actors in it. I gave each of the 54 shots its own sequence so I could open any one of them in Sequencer and make adjustments by hand.</p>
+      </div>
+    </div>
+    <div class="wrap editor">
+      <figure class="whole-row"><a href="media/editor-film.webp" aria-label="Open this picture full size"><img src="media/editor-film.webp" width="2200" height="1238" loading="lazy" alt="The Unreal editor with two Corsairs over river ice in the viewport and every shot of the film on the timeline below."></a><figcaption class="note">Shot 016 in Unreal’s Sequencer.</figcaption></figure>
+      <figure><a href="media/editor-cameras.webp" aria-label="Open this picture full size"><img src="media/editor-cameras.webp" width="1800" height="1012" loading="lazy" alt="A Corsair from outside with film cameras fixed to its body. A small window shows what one of them sees: Manny in the cockpit."></a><figcaption class="note">The cockpit cameras are attached to the plane. The inset shows the view from the selected camera.</figcaption></figure>
+      <figure><a href="media/editor-falls.webp" aria-label="Open this picture full size"><img src="media/editor-falls.webp" width="1800" height="1012" loading="lazy" alt="The broken bridge in the editor viewport, with the shot’s timeline below."></a><figcaption class="note">The sequence for this shot of the collapse has 787 tracks.</figcaption></figure>
+      <figure class="whole-row"><a href="media/editor-river.webp" aria-label="Open this picture full size"><img src="media/editor-river.webp" width="1300" height="550" loading="lazy" alt="A graph of connected nodes that makes the river’s surface."></a><figcaption class="note">The material graph for the water, ice and reflections.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="models" aria-labelledby="models-title">
+    <div class="wrap lead">
+      <h2 id="models-title">The models</h2>
+      <div>
+        <p>I knew I’d be putting cameras inside the cockpit and underneath the wings, so I had the F4U-4 modeled in quite a bit of detail, right down to the switches on the stick and the mounting brackets for the rockets.</p>
+        <p>I used period drawings and photos as references for the planes, train and guns. The bridge is quite a bit larger than it would have been in real life.</p>
+      </div>
+    </div>
+    <div class="wrap pair">
+      <figure><img loading="lazy" src="media/test-flight.webp" width="1920" height="804" alt="Two painted Corsairs above a river with very little detail on the banks."><figcaption>An early flight test with the finished Corsair model.</figcaption></figure>
+      <figure><img loading="lazy" src="media/test-bank.webp" width="1920" height="804" alt="The two planes banking in the shadow of the unfinished ridge."><figcaption>An early version of <a href="#top" data-shot="106">shot 106</a>, where the wingman rejoins the lead plane.</figcaption></figure>
+    </div>
+    <figure class="breakdown" id="corsair">
+      <div class="film turning wrap">
+        <video src="media/corsair.mp4" poster="media/corsair.webp" muted loop playsinline preload="none" width="1920" height="800" aria-label="The Corsair rotates through wireframe, untextured and painted views."></video>
+        <button class="pause" type="button" data-name="the Corsair" hidden></button>
+      </div>
+      <ol class="steps wrap">
+        <li><button type="button" data-layer="wires" data-at="0.5">Wireframe</button><p>The Corsair’s mesh.</p></li>
+        <li><button type="button" data-layer="clay" data-at="2.33">Gray</button><p>The untextured aircraft.</p></li>
+        <li><button type="button" data-layer="paint" data-at="4.0">Paint</button><p>Sea blue paint with chipped edges and exhaust stains.</p></li>
+      </ol>
+    </figure>
+    <div class="wrap parts">
+      <figure><img src="media/corsair-mouth.webp" width="1100" height="825" loading="lazy" alt="The engine behind the propeller hub."><figcaption class="note">The engine</figcaption></figure>
+      <figure><img src="media/cockpit-panel.webp" width="1100" height="825" loading="lazy" alt="The instrument panel, stick and pedals."><figcaption class="note">The instrument panel</figcaption></figure>
+      <figure><img src="media/cockpit-throttle.webp" width="1100" height="825" loading="lazy" alt="The throttle and the left side of the cockpit."><figcaption class="note">The throttle</figcaption></figure>
+      <figure><img src="media/corsair-canopy.webp" width="1100" height="825" loading="lazy" alt="The open canopy with the seat inside."><figcaption class="note">The canopy</figcaption></figure>
+      <figure><img src="media/corsair-star.webp" width="1100" height="825" loading="lazy" alt="A white star and red and white bars on blue paint."><figcaption class="note">The insignia</figcaption></figure>
+      <figure><img src="media/corsair-wear.webp" width="1100" height="825" loading="lazy" alt="Paint worn to bare metal along the wing’s front edge."><figcaption class="note">Chipped paint</figcaption></figure>
+      <figure><img src="media/corsair-stacks.webp" width="1100" height="825" loading="lazy" alt="Two burnt exhaust pipes in the side of the nose."><figcaption class="note">The exhaust</figcaption></figure>
+      <figure><img src="media/power-rocket.webp" width="1100" height="825" loading="lazy" alt="A five-inch rocket hanging from two posts."><figcaption class="note">A rocket</figcaption></figure>
+    </div>
+    <div class="wrap">
+    <div class="ab tall" data-ab="model">
+      <img class="back" src="media/model-gun.webp" width="1600" height="900" loading="lazy" alt="The same gun with worn metal, brass and a green ammunition box.">
+      <img class="over" src="media/model-gun-gray.webp" width="1600" height="900" loading="lazy" alt="A heavy machine gun in plain gray.">
+      <span class="tag left">Gray</span><span class="tag right">Painted</span>
+      <input type="range" min="0" max="100" value="50" aria-label="How much of the gray model to show">
+    </div>
+    <div class="places" role="group" aria-label="Choose a comparison" data-for="model" hidden>
+      <button type="button" aria-pressed="true" data-cut="50" data-over="model-gun-gray" data-back="model-gun" data-over-alt="A heavy machine gun in plain gray." data-back-alt="The same gun with worn metal, brass and a green ammunition box.">The gun</button>
+      <button type="button" aria-pressed="false" data-cut="50" data-over="model-pit-gray" data-back="model-pit" data-over-alt="A gun pit with sandbags in plain gray." data-back-alt="The gun pit with painted metal and canvas sandbags.">The gun pit</button>
+      <button type="button" aria-pressed="false" data-cut="50" data-over="model-portal-gray" data-back="model-portal" data-over-alt="The end of the bridge and a tank wagon in plain gray." data-back-alt="The same view in rusted steel and red paint.">The bridge</button>
+      <button type="button" aria-pressed="false" data-cut="50" data-over="model-platform-gray" data-back="model-platform" data-over-alt="A gun platform beside the bridge in plain gray." data-back-alt="The same platform in weathered planks.">The gun platform</button>
+      <button type="button" aria-pressed="false" data-cut="50" data-over="model-torn-gray" data-back="model-torn" data-over-alt="A torn end of the bridge in plain gray." data-back-alt="The same torn end in rusted steel.">The broken span</button>
+    </div>
+    </div>
+  </section>
+
+  <section id="review" aria-labelledby="review-title">
+    <div class="panorama sky">
+      <img loading="lazy" src="media/wagons-final.webp" width="1920" height="804" alt="">
+      <div class="wrap"><p class="stamp">Reviewing the cut</p><h2 id="review-title">Damage to the train</h2></div>
+    </div>
+    <div class="wrap prose">
+      <div>
+        <p>I was pretty happy with the explosions, but I noticed in a couple of shots that the tank cars were still intact after the rockets hit them. It was particularly obvious in the wide shot from the river.</p>
+        <p>I <a href="#archive" data-collection="Review drawings">marked up the shots in DJV</a> and had a damaged version of the tank car modeled so I could swap it in as each rocket hit.</p>
+      </div>
+    </div>
+    <div class="ab" data-ab="review">
+      <img class="back" src="media/note-wagons-fixed.webp" width="1920" height="804" loading="lazy" alt="Blackened, torn tank cars in the fire.">
+      <img class="over" src="media/note-wagons-marked.webp" width="1920" height="804" loading="lazy" alt="The train on fire with intact tank cars marked in orange.">
+      <span class="tag left">Version 8</span><span class="tag right">Version 9</span>
+      <input type="range" min="0" max="100" value="50" aria-label="How much of version 8 to show">
+    </div>
+    <div class="wrap places" role="group" aria-label="Choose a marked frame" data-for="review" hidden>
+      <button type="button" aria-pressed="false" data-cut="46" data-over="note-pilots-marked" data-back="note-pilots-fixed" data-told="In the exterior shots you could still see Manny in both cockpits. I replaced him with the two pilots in their flight gear." data-over-alt="Two Corsairs over the river, with both cockpits circled in orange." data-back-alt="The same two Corsairs, with a pilot in each cockpit.">The pilots</button>
+      <button type="button" aria-pressed="false" data-cut="50" data-over="note-water-marked" data-back="note-water-fixed" data-told="The lines in the ice were parallel to the flight path, so motion blur stretched them into long streaks. Rotating the texture took care of it." data-over-alt="The river streaked with straight lines, with a patch of it circled." data-back-alt="The same stretch of river with no lines in it.">The river</button>
+      <button type="button" aria-pressed="false" data-cut="50" data-over="note-sight-marked" data-back="note-sight-fixed" data-told="I wanted the gunsight in focus with the plane behind it just slightly out of focus. I moved the focus to the ring and stopped the lens down from T2.8 to T22." data-over-alt="A blurred gunsight with an orange box around it." data-back-alt="The same gunsight, sharp from edge to edge.">The gunsight</button>
+      <button type="button" aria-pressed="false" data-cut="60" data-over="note-runners-marked" data-back="note-runners-fixed" data-told="The crop was too tight for the last man running past the camera. I widened it as he got closer." data-over-alt="A soldier at the edge of the frame, cut off in a straight line, with an orange box around him." data-back-alt="The last runner is now fully visible.">The runners</button>
+      <button type="button" aria-pressed="false" data-cut="50" data-over="note-switch-marked" data-back="note-switch-fixed" data-told="The pilot’s finger never touched the switch. I checked the original animation and Manny was missing it too. I’d positioned his hand using the wrist as a reference, so I changed that to the tip of his finger." data-over-alt="A gloved fist beside a red switch, with an orange box around it." data-back-alt="A gloved finger pressing the red switch.">The switch</button>
+      <button type="button" aria-pressed="false" data-cut="36" data-over="note-throttle-marked" data-back="note-throttle-fixed" data-told="LTX had moved the stick off center. Including the actual controls in the reference clip put the stick back between the pilot’s knees." data-over-alt="The pilot’s hands on a painted throttle and stick, each with an orange box around it." data-back-alt="Both of the pilot’s hands on the cockpit’s stick, and the throttle pushed forward.">The throttle</button>
+      <button type="button" aria-pressed="true" data-cut="50" data-over="note-wagons-marked" data-back="note-wagons-fixed" data-told="In the revised shot the impact tears a hole in the side of the tank car and scorches the paint around it." data-over-alt="An orange box marks the burning tank cars as seen from the river." data-back-alt="The tank cars have holes and scorch marks where the rockets hit.">The tank cars</button>
+      <button type="button" aria-pressed="false" data-cut="40" data-over="note-fireball-marked" data-back="note-fireball-fixed" data-told="As the camera tilted up to follow the planes, the bottom of the fireball moved up with it. I adjusted the animation to keep the base of the explosion on the bridge." data-over-alt="The fireball behind the planes, with an orange box along its base." data-back-alt="The base of the fireball stays on the bridge.">The fireball</button>
+      <button type="button" aria-pressed="false" data-cut="50" data-over="note-battery-marked" data-back="note-battery-fixed" data-told="This shot looked like it hadn’t been color graded. It had the same grade as the rest of the sequence, but the exposure was too high." data-over-alt="Two soldiers by a river in a bright, flat picture, outlined in orange." data-back-alt="The same soldiers in a darker picture with more contrast.">The gun crew</button>
+    </div>
+    <div class="wrap"><p class="told" aria-live="polite">In the revised shot the impact tears a hole in the side of the tank car and scorches the paint around it.</p></div>
+    <div class="wrap lead follow">
+      <h3>The crew on the bridge</h3>
+      <p>The gun crew gave me trouble on two consecutive cuts. In version 8 the edge of the mask cut off one of the men as he ran past the camera. In version 9 I noticed the men’s faces were getting distorted as they got closer.</p>
+    </div>
+    <div class="wrap pair faces">
+      <figure><img loading="lazy" src="media/crew-nine.webp" width="1920" height="804" alt="The face of the nearest runner blurs as he passes the camera."><figcaption>Version 9</figcaption></figure>
+      <figure><img loading="lazy" src="media/crew-ten.webp" width="1920" height="804" alt="The same frame with more detail in the runners’ faces."><figcaption>Version 10</figcaption></figure>
+    </div>
+
+    <div class="wrap prose"><p>I had the animation rendered at 48 frames per second and sent it through LTX at half speed. Keeping every other frame brought it back to the original timing. There’s still some distortion on the man in front just before he leaves the frame.</p></div>
+    <div class="wrap lead crew">
+      <h3>Reviewing shots with AI agents</h3>
+      <div>
+        <p>I set up three AI agents to review the film, one each for editing, cinematography and visual effects. I’d already reviewed version 7 myself, so I used that cut to test them.</p>
+        <p>I wanted to see what they’d find without my notes. They caught about half of the twelve things on my list. They missed a few that were pretty obvious to me, like the way the lookout moved, but the editor also picked up on a cut where I’d fired the same rockets twice.</p>
+        <p>For the next review I gave them the frames I’d marked up in DJV and had them check for the same issues in other shots. The streaks I’d noticed in the river, for example, showed up in three different places.</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <dl class="tools">
+        <div><dt>VFX supervisor</dt><dd>Caught a shot where the original bridge span was still visible behind the pieces falling into the river.</dd></div>
+        <div><dt>Cinematographer</dt><dd>Found that the lines I’d marked on the river were about five meters apart. That helped us narrow it down to a repeating ice texture.</dd></div>
+        <div><dt>Editor</dt><dd>Checked the position of each hand as the pilot moved from the throttle to the stick.</dd></div>
+      </dl>
+      <p class="limits">Rendering the entire film took over an hour, so I changed the render script to replace only the shots I’d worked on. That brought the turnaround on the throttle shot down to about two minutes.</p>
+    </div>
+  </section>
+
+  <section id="sound" aria-labelledby="sound-title">
+    <div class="panorama sky">
+      <img loading="lazy" src="media/home.webp" width="1920" height="804" alt="">
+      <div class="wrap"><p class="stamp">Sound and score</p><h2 id="sound-title">Mixing the attack</h2></div>
+    </div>
+    <div class="wrap prose">
+      <div>
+        <p>One of the early mixes had the engines sounding more like chainsaws than airplanes. The breathing inside the pilot’s mask was about right, so I kept that and went back through the engine sounds. I wanted to hear the engines working harder in the dive and again as the pilots pulled up over the bridge.</p>
+        <p>I used the positions of the planes, guns and cameras in Unreal to mix the sound for each shot. I also added the sound of tracer rounds passing close to the camera. You can switch between the individual tracks during the attack.</p>
+      </div>
+    </div>
+    <div class="wrap soundtrack">
+      <video id="mix" controls playsinline preload="none" width="1120" height="470" poster="media/final-run.webp" src="media/mix.mp4" aria-label="The run to the bridge with selectable sound tracks"></video>
+      <div class="places" role="group" aria-label="Choose a soundtrack">
+        <button type="button" aria-pressed="true" data-audio="media/mix.mp4">Full mix</button>
+        <button type="button" aria-pressed="false" data-audio="media/engines.mp4">Engines</button>
+        <button type="button" aria-pressed="false" data-audio="media/effects.mp4">Guns and impacts</button>
+        <button type="button" aria-pressed="false" data-audio="media/score.mp4">Score</button>
+        <button type="button" aria-pressed="false" data-audio="media/radio.mp4">Closing radio call</button>
+      </div>
+      <p class="track-note" aria-live="polite">The bridge attack with all tracks playing.</p>
+    </div>
+    <div class="wrap lead">
+      <h3>Casting the pilot</h3>
+      <p>The pilot only speaks twice, once when he gets clearance for the attack and again when he reports the hit. These are four of the voices I tried for him in ElevenLabs, with the effects of the oxygen mask and radio already mixed in.</p>
+    </div>
+    <div class="wrap soundtrack">
+      <video id="casting" controls playsinline preload="none" width="960" height="402" poster="media/clouds.webp" src="media/casting.mp4" aria-label="Four voice tests for the lead pilot"></video>
+      <div class="places" role="group" aria-label="Play a voice test">
+        <button type="button" data-voice="0" aria-pressed="true">Voice A</button>
+        <button type="button" data-voice="22.5" aria-pressed="false">Voice B</button>
+        <button type="button" data-voice="45" aria-pressed="false">Voice C</button>
+        <button type="button" data-voice="67.5" aria-pressed="false">Voice D</button>
+      </div>
+    </div>
+    <div class="wrap prose">
+      <p>None of them worked for me. The lines came out flat and too wordy, and the pilot sounded like the radio operator who was giving him his orders. I cut the dialogue down to what a pilot would need to say and recorded his two lines myself.</p>
+      <p>The voice of Command is still from ElevenLabs. I made a new version of the first call and took out a second one I’d had over the wreckage, so after the attack the next voice you hear is the pilot’s.</p>
+    </div>
+    <div class="wrap lead">
+      <h3>The flight home</h3>
+      <p>I wanted the music to drop out over the wreckage and give the two pilots a quiet flight home. The film ended up running longer than the score, so I repeated four bars earlier in the piece to make up the extra 24 seconds. I let the last shot run for a full ten seconds.</p>
+    </div>
+  </section>
+
+  <section id="production" aria-labelledby="production-title">
+    <div class="wrap lead">
+      <h2 id="production-title">How I used AI</h2>
+      <div>
+        <p>I directed the film with a crew of AI agents. I used Claude Code to write the scripts that built the scene in Unreal and the models in Blender, and I had Codex review the shots against the look I was going for.</p>
+        <p>Changing how long it took the planes to pull out of the dive affected several shots and even the timing of the engine sounds. Since the cameras and the sound mix both used the flight data, I could make that change in one place, run the scripts again and watch the new cut with sound.</p>
+        <p>I had the film edited together that way before I started on the final models and lighting. Later I used LTX for the people and some of the fire effects in 17 of the 54 shots.</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <dl class="tools">
+        <div><dt>Unreal Engine 5.9</dt><dd>I used Lumen for lighting, Sequencer to edit the shots and Movie Render Graph to render the film.</dd></div>
+        <div><dt>Claude Code</dt><dd>Claude wrote the scripts for the Unreal level, Blender models, flight simulation, camera animation and sound mix.</dd></div>
+        <div><dt>Codex</dt><dd>I had Codex compare frames from each cut with the reference images and flag anything that looked out of place.</dd></div>
+        <div><dt>Blender</dt><dd>The aircraft, bridge, train and guns were modeled in Blender. I also used it for the bridge collapse.</dd></div>
+        <div><dt>Nano Banana 3 and Qwen</dt><dd>I used these for the style tests, character sheets and the images that served as starting frames for LTX.</dd></div>
+        <div><dt>LTX 2.5</dt><dd>I ran LTX in ComfyUI on a second PC to generate the close-ups of the pilots, the gun crews and the fire effects.</dd></div>
+        <div><dt>ElevenLabs</dt><dd>I used ElevenLabs for the sound effects, the voice of Command and the music.</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section id="archive" aria-labelledby="archive-title">
+    <div class="wrap lead">
+      <h2 id="archive-title">Production archive</h2>
+      <p>I’ve included two early cuts of the film here. In the <a href="#archive" data-find="flight path">first one</a> the planes are still weaving back and forth over the river. By the time I added <a href="#archive" data-find="rough cut">sound and music</a> I’d worked out most of the flying, but the pilot was still a white ball with a stripe down the middle.</p>
+    </div>
+    <div class="wrap" id="collection">
+      <div class="filters">
+        <div id="formats" role="group" aria-label="Media type">
+          <button type="button" aria-pressed="true" value="all">All</button>
+          <button type="button" aria-pressed="false" value="still">Stills</button>
+          <button type="button" aria-pressed="false" value="clip">Clips</button>
+        </div>
+        <select aria-label="Collection"><option value="">All collections</option></select>
+        <input type="search" aria-label="Search by subject or shot number" placeholder="Search subject or shot number">
+      </div>
+      <div class="results"><span role="status"></span><button type="button" id="clear-search">Clear filters</button></div>
+      <ul id="contact"></ul>
+      <nav aria-label="Archive pages" class="pager">
+        <button type="button" value="-1">← Previous</button>
+        <select aria-label="Page"></select>
+        <button type="button" value="1">Next →</button>
+      </nav>
+    </div>
+    <script type="application/json" id="archive-items">[
+{"group": "Early cuts", "title": "The complete rough cut with music", "shot": "", "file": "arc-rough.mp4", "thumb": "arc-rough-sm.webp", "seconds": 170, "feature": 1},
+{"group": "Early cuts", "title": "An earlier cut with the first flight path", "shot": "", "file": "arc-blocking.mp4", "thumb": "arc-blocking-sm.webp", "seconds": 163},
+{"group": "Flight tests", "title": "Cloud cover over the valley", "shot": "", "file": "arc-sky.mp4", "thumb": "arc-sky-sm.webp", "seconds": 47, "feature": 8},
+{"group": "Flight tests", "title": "Following the river", "shot": "", "file": "arc-bends.mp4", "thumb": "arc-bends-sm.webp", "seconds": 73},
+{"group": "Flight tests", "title": "Pulling out of the dive", "shot": "", "file": "arc-pullout.mp4", "thumb": "arc-pullout-sm.webp", "seconds": 19},
+{"group": "Flight tests", "title": "The sun behind the Corsairs", "shot": "", "file": "arc-lit-002.mp4", "thumb": "arc-lit-002-sm.webp", "seconds": 33},
+{"group": "Flight tests", "title": "Anamorphic lens test", "shot": "", "file": "arc-anamorphic.mp4", "thumb": "arc-anamorphic-sm.webp", "seconds": 77},
+{"group": "Flight tests", "title": "Back through the clouds", "shot": "", "file": "arc-sky-end.mp4", "thumb": "arc-sky-end-sm.webp", "seconds": 14},
+{"group": "Flight tests", "title": "Blocking the flight with Manny", "shot": "", "file": "arc-manny.mp4", "thumb": "arc-manny-sm.webp", "seconds": 97},
+{"group": "Early cuts", "title": "The approach to the bridge", "shot": "", "file": "arc-bridge.mp4", "thumb": "arc-bridge-sm.webp", "seconds": 26},
+{"group": "Early cuts", "title": "From the gun position", "shot": "", "file": "arc-gunner-view.mp4", "thumb": "arc-gunner-view-sm.webp", "seconds": 25},
+{"group": "Early cuts", "title": "Rocket impacts", "shot": "", "file": "arc-hits.mp4", "thumb": "arc-hits-sm.webp", "seconds": 26},
+{"group": "Early cuts", "title": "The bridge comes down", "shot": "", "file": "arc-fall.mp4", "thumb": "arc-fall-sm.webp", "seconds": 28, "feature": 3},
+{"group": "Early cuts", "title": "Blocking the bridge attack", "shot": "", "file": "arc-v11-bridge.mp4", "thumb": "arc-v11-bridge-sm.webp", "seconds": 44},
+{"group": "Film stills", "title": "Two Corsairs fly in close formation above the clouds.", "shot": "002", "file": "arc-still-002.webp", "thumb": "arc-still-002-sm.webp"},
+{"group": "Film stills", "title": "The lead pilot checks on his wingman.", "shot": "003", "file": "arc-still-003.webp", "thumb": "arc-still-003-sm.webp"},
+{"group": "Performances", "title": "The nod · Animation guide", "shot": "003", "file": "arc-003-guide.mp4", "thumb": "arc-003-guide-sm.webp", "seconds": 3},
+{"group": "Performances", "title": "The nod · Take 1", "shot": "003", "file": "arc-003-take-5.mp4", "thumb": "arc-003-take-5-sm.webp", "seconds": 3},
+{"group": "Performances", "title": "The nod · Take 2", "shot": "003", "file": "arc-003-take-6.mp4", "thumb": "arc-003-take-6-sm.webp", "seconds": 3},
+{"group": "Film stills", "title": "Both planes pitch up and roll upside down.", "shot": "004", "file": "arc-still-004.webp", "thumb": "arc-still-004-sm.webp"},
+{"group": "Film stills", "title": "The camera stays alongside the planes as they dive through the clouds.", "shot": "005", "file": "arc-still-005.webp", "thumb": "arc-still-005-sm.webp"},
+{"group": "Film stills", "title": "The pilot rolls upright, bringing the ground back into view below him.", "shot": "008", "file": "arc-still-008.webp", "thumb": "arc-still-008-sm.webp"},
+{"group": "Performances", "title": "In the dive · Animation guide", "shot": "008", "file": "arc-008-guide.mp4", "thumb": "arc-008-guide-sm.webp", "seconds": 4},
+{"group": "Performances", "title": "In the dive · Take 1", "shot": "008", "file": "arc-008-take-5.mp4", "thumb": "arc-008-take-5-sm.webp", "seconds": 4},
+{"group": "Performances", "title": "In the dive · Take 2", "shot": "008", "file": "arc-008-take-6.mp4", "thumb": "arc-008-take-6-sm.webp", "seconds": 4},
+{"group": "Film stills", "title": "The planes break through the clouds overhead.", "shot": "009", "file": "arc-still-009.webp", "thumb": "arc-still-009-sm.webp"},
+{"group": "Film stills", "title": "The Corsairs continue to lose altitude as the pilots pull back on the sticks.", "shot": "010", "file": "arc-still-010.webp", "thumb": "arc-still-010-sm.webp"},
+{"group": "Film stills", "title": "They level off over the river.", "shot": "012", "file": "arc-still-012.webp", "thumb": "arc-still-012-sm.webp"},
+{"group": "Film stills", "title": "The wingman follows the lead plane into the first bend.", "shot": "016", "file": "arc-still-016.webp", "thumb": "arc-still-016-sm.webp"},
+{"group": "Film stills", "title": "The river curves away beneath the planes.", "shot": "024", "file": "arc-still-024.webp", "thumb": "arc-still-024-sm.webp"},
+{"group": "Film stills", "title": "The valley tilts in the view from under the tail.", "shot": "026", "file": "arc-still-026.webp", "thumb": "arc-still-026-sm.webp"},
+{"group": "Film stills", "title": "The Corsairs skim past a camera just above the water.", "shot": "034", "file": "arc-still-034.webp", "thumb": "arc-still-034-sm.webp"},
+{"group": "Film stills", "title": "An overhead view of both Corsairs banking over the ice.", "shot": "036", "file": "arc-still-036.webp", "thumb": "arc-still-036-sm.webp", "feature": 7},
+{"group": "Film stills", "title": "Both planes level out as the river straightens.", "shot": "042", "file": "arc-still-042.webp", "thumb": "arc-still-042-sm.webp"},
+{"group": "Film stills", "title": "The pilot gets his first look at the bridge.", "shot": "046", "file": "arc-still-046.webp", "thumb": "arc-still-046-sm.webp"},
+{"group": "Film stills", "title": "He glances down at the gauges.", "shot": "030", "file": "arc-still-030.webp", "thumb": "arc-still-030-sm.webp"},
+{"group": "Performances", "title": "Checking the gauges · Animation guide", "shot": "030", "file": "arc-030-guide.mp4", "thumb": "arc-030-guide-sm.webp", "seconds": 4},
+{"group": "Performances", "title": "Checking the gauges · Take 1", "shot": "030", "file": "arc-030-take-5.mp4", "thumb": "arc-030-take-5-sm.webp", "seconds": 4},
+{"group": "Performances", "title": "Checking the gauges · Take 2", "shot": "030", "file": "arc-030-take-6.mp4", "thumb": "arc-030-take-6-sm.webp", "seconds": 4},
+{"group": "Performances", "title": "Checking the gauges · Take 3", "shot": "030", "file": "arc-030-take-7.mp4", "thumb": "arc-030-take-7-sm.webp", "seconds": 4},
+{"group": "Performances", "title": "Checking the gauges · Take 4", "shot": "030", "file": "arc-030-take-11.mp4", "thumb": "arc-030-take-11-sm.webp", "seconds": 4},
+{"group": "Performances", "title": "Checking the gauges · Take 5", "shot": "030", "file": "arc-030-take-42.mp4", "thumb": "arc-030-take-42-sm.webp", "seconds": 4},
+{"group": "Film stills", "title": "A lookout hears the planes and raises his binoculars.", "shot": "048", "file": "arc-still-048.webp", "thumb": "arc-still-048-sm.webp"},
+{"group": "Performances", "title": "The lookout · Animation guide", "shot": "048", "file": "arc-048-guide.mp4", "thumb": "arc-048-guide-sm.webp", "seconds": 3},
+{"group": "Performances", "title": "The lookout · Take 1", "shot": "048", "file": "arc-048-take-5.mp4", "thumb": "arc-048-take-5-sm.webp", "seconds": 3},
+{"group": "Performances", "title": "The lookout · Take 2", "shot": "048", "file": "arc-048-take-6.mp4", "thumb": "arc-048-take-6-sm.webp", "seconds": 3},
+{"group": "Performances", "title": "The lookout · Take 3", "shot": "048", "file": "arc-048-take-21.mp4", "thumb": "arc-048-take-21-sm.webp", "seconds": 3},
+{"group": "Performances", "title": "The lookout · Take 4", "shot": "048", "file": "arc-048-take-22.mp4", "thumb": "arc-048-take-22-sm.webp", "seconds": 3},
+{"group": "Performances", "title": "The lookout · Take 5", "shot": "048", "file": "arc-048-take-23.mp4", "thumb": "arc-048-take-23-sm.webp", "seconds": 3},
+{"group": "Film stills", "title": "The lookout spots two planes low over the river.", "shot": "049", "file": "arc-still-049.webp", "thumb": "arc-still-049-sm.webp"},
+{"group": "Film stills", "title": "The crew runs past the camera to the first gun.", "shot": "050", "file": "arc-still-050.webp", "thumb": "arc-still-050-sm.webp"},
+{"group": "Performances", "title": "Running to the gun · Cropped guide", "shot": "050", "file": "arc-050-crop.mp4", "thumb": "arc-050-crop-sm.webp", "seconds": 4},
+{"group": "Performances", "title": "Running to the gun · Guide with the gun", "shot": "050", "file": "arc-050-guide-final.mp4", "thumb": "arc-050-guide-final-sm.webp", "seconds": 2},
+{"group": "Performances", "title": "Running to the gun · Slow guide", "shot": "050", "file": "arc-050-guide-slow.mp4", "thumb": "arc-050-guide-slow-sm.webp", "seconds": 5},
+{"group": "Performances", "title": "Running to the gun · Animation guide", "shot": "050", "file": "arc-050-guide.mp4", "thumb": "arc-050-guide-sm.webp", "seconds": 4},
+{"group": "Performances", "title": "Running to the gun · Take 1", "shot": "050", "file": "arc-050-take-6.mp4", "thumb": "arc-050-take-6-sm.webp", "seconds": 4},
+{"group": "Performances", "title": "Running to the gun · Take 2", "shot": "050", "file": "arc-050-take-7.mp4", "thumb": "arc-050-take-7-sm.webp", "seconds": 4},
+{"group": "Performances", "title": "Running to the gun · Take 3", "shot": "050", "file": "arc-050-take-31.mp4", "thumb": "arc-050-take-31-sm.webp", "seconds": 4},
+{"group": "Performances", "title": "Running to the gun · Take 4", "shot": "050", "file": "arc-050-take-41.mp4", "thumb": "arc-050-take-41-sm.webp", "seconds": 4},
+{"group": "Performances", "title": "Running to the gun · Take 5", "shot": "050", "file": "arc-050-take-51.mp4", "thumb": "arc-050-take-51-sm.webp", "seconds": 4},
+{"group": "Performances", "title": "Running to the gun · Take 6", "shot": "050", "file": "arc-050-take-52.mp4", "thumb": "arc-050-take-52-sm.webp", "seconds": 4},
+{"group": "Performances", "title": "Running to the gun · Take 7", "shot": "050", "file": "arc-050-take-71.mp4", "thumb": "arc-050-take-71-sm.webp", "seconds": 4},
+{"group": "Performances", "title": "Running to the gun · Take 8", "shot": "050", "file": "arc-050-take-72.mp4", "thumb": "arc-050-take-72-sm.webp", "seconds": 4},
+{"group": "Performances", "title": "Running to the gun · Take 9", "shot": "050", "file": "arc-050-take-42.mp4", "thumb": "arc-050-take-42-sm.webp", "seconds": 2},
+{"group": "Performances", "title": "Running to the gun · Take 10", "shot": "050", "file": "arc-050-take-7-final.mp4", "thumb": "arc-050-take-7-final-sm.webp", "seconds": 2},
+{"group": "Performances", "title": "Running to the gun · Take 11", "shot": "050", "file": "arc-050-take-81.mp4", "thumb": "arc-050-take-81-sm.webp", "seconds": 2},
+{"group": "Performances", "title": "Running to the gun · Take 12", "shot": "050", "file": "arc-050-take-82.mp4", "thumb": "arc-050-take-82-sm.webp", "seconds": 2},
+{"group": "Performances", "title": "Running to the gun · Take 13", "shot": "050", "file": "arc-050-take-83.mp4", "thumb": "arc-050-take-83-sm.webp", "seconds": 2},
+{"group": "Performances", "title": "Running to the gun · Take 14", "shot": "050", "file": "arc-050-take-84.mp4", "thumb": "arc-050-take-84-sm.webp", "seconds": 2},
+{"group": "Film stills", "title": "Men race along the walkway beside the fuel train.", "shot": "051", "file": "arc-still-051.webp", "thumb": "arc-still-051-sm.webp"},
+{"group": "Performances", "title": "Along the walkway · Cropped guide", "shot": "051", "file": "arc-051-crop.mp4", "thumb": "arc-051-crop-sm.webp", "seconds": 6},
+{"group": "Performances", "title": "Along the walkway · Animation guide", "shot": "051", "file": "arc-051-guide.mp4", "thumb": "arc-051-guide-sm.webp", "seconds": 3},
+{"group": "Performances", "title": "Along the walkway · Slow guide", "shot": "051", "file": "arc-051-guide-slow.mp4", "thumb": "arc-051-guide-slow-sm.webp", "seconds": 6},
+{"group": "Performances", "title": "Along the walkway · Take 1", "shot": "051", "file": "arc-051-take-5.mp4", "thumb": "arc-051-take-5-sm.webp", "seconds": 3},
+{"group": "Performances", "title": "Along the walkway · Take 2", "shot": "051", "file": "arc-051-take-7.mp4", "thumb": "arc-051-take-7-sm.webp", "seconds": 3},
+{"group": "Performances", "title": "Along the walkway · Take 3", "shot": "051", "file": "arc-051-take-31.mp4", "thumb": "arc-051-take-31-sm.webp", "seconds": 3},
+{"group": "Performances", "title": "Along the walkway · Take 4", "shot": "051", "file": "arc-051-take-71.mp4", "thumb": "arc-051-take-71-sm.webp", "seconds": 3},
+{"group": "Performances", "title": "Along the walkway · Take 5", "shot": "051", "file": "arc-051-take-72.mp4", "thumb": "arc-051-take-72-sm.webp", "seconds": 3},
+{"group": "Performances", "title": "Along the walkway · Take 6", "shot": "051", "file": "arc-051-take-81.mp4", "thumb": "arc-051-take-81-sm.webp", "seconds": 3},
+{"group": "Performances", "title": "Along the walkway · Take 7", "shot": "051", "file": "arc-051-take-91.mp4", "thumb": "arc-051-take-91-sm.webp", "seconds": 3},
+{"group": "Performances", "title": "Along the walkway · Take 8", "shot": "051", "file": "arc-051-take-191.mp4", "thumb": "arc-051-take-191-sm.webp", "seconds": 3},
+{"group": "Film stills", "title": "A gun on each bank opens fire.", "shot": "052", "file": "arc-still-052.webp", "thumb": "arc-still-052-sm.webp"},
+{"group": "Film stills", "title": "A gunner lines up a Corsair in his sights.", "shot": "054", "file": "arc-still-054.webp", "thumb": "arc-still-054-sm.webp"},
+{"group": "Film stills", "title": "Light shifts across the pilot’s face.", "shot": "056", "file": "arc-still-056.webp", "thumb": "arc-still-056-sm.webp"},
+{"group": "Performances", "title": "The pilot’s eyes · Animation guide", "shot": "056", "file": "arc-056-guide.mp4", "thumb": "arc-056-guide-sm.webp", "seconds": 2},
+{"group": "Performances", "title": "The pilot’s eyes · Take 1", "shot": "056", "file": "arc-056-take-5.mp4", "thumb": "arc-056-take-5-sm.webp", "seconds": 2},
+{"group": "Performances", "title": "The pilot’s eyes · Take 2", "shot": "056", "file": "arc-056-take-6.mp4", "thumb": "arc-056-take-6-sm.webp", "seconds": 2},
+{"group": "Film stills", "title": "The gunners on the bridge open fire.", "shot": "060", "file": "arc-still-060.webp", "thumb": "arc-still-060-sm.webp"},
+{"group": "Performances", "title": "The bridge crew · Guide with the gun", "shot": "060", "file": "arc-060-guide-final.mp4", "thumb": "arc-060-guide-final-sm.webp", "seconds": 2},
+{"group": "Performances", "title": "The bridge crew · Animation guide", "shot": "060", "file": "arc-060-guide.mp4", "thumb": "arc-060-guide-sm.webp", "seconds": 3},
+{"group": "Performances", "title": "The bridge crew · Take 1", "shot": "060", "file": "arc-060-take-5.mp4", "thumb": "arc-060-take-5-sm.webp", "seconds": 3},
+{"group": "Performances", "title": "The bridge crew · Take 2", "shot": "060", "file": "arc-060-take-6.mp4", "thumb": "arc-060-take-6-sm.webp", "seconds": 3},
+{"group": "Performances", "title": "The bridge crew · Take 3", "shot": "060", "file": "arc-060-take-7.mp4", "thumb": "arc-060-take-7-sm.webp", "seconds": 3},
+{"group": "Performances", "title": "The bridge crew · Take 4", "shot": "060", "file": "arc-060-take-21.mp4", "thumb": "arc-060-take-21-sm.webp", "seconds": 3},
+{"group": "Performances", "title": "The bridge crew · Take 5", "shot": "060", "file": "arc-060-take-42.mp4", "thumb": "arc-060-take-42-sm.webp", "seconds": 2},
+{"group": "Performances", "title": "The bridge crew · Take 6", "shot": "060", "file": "arc-060-take-7-final.mp4", "thumb": "arc-060-take-7-final-sm.webp", "seconds": 2},
+{"group": "Film stills", "title": "Rounds hit the water behind the Corsairs.", "shot": "062", "file": "arc-still-062.webp", "thumb": "arc-still-062-sm.webp"},
+{"group": "Film stills", "title": "The pilots hold their course as the bridge fills the frame.", "shot": "064", "file": "arc-still-064.webp", "thumb": "arc-still-064-sm.webp"},
+{"group": "Film stills", "title": "Trees rush past the camera on the bank.", "shot": "066", "file": "arc-still-066.webp", "thumb": "arc-still-066-sm.webp"},
+{"group": "Film stills", "title": "Flak bursts over the river.", "shot": "068", "file": "arc-still-068.webp", "thumb": "arc-still-068-sm.webp"},
+{"group": "Performances", "title": "The battery · Guide with the gun", "shot": "068", "file": "arc-068-guide-final.mp4", "thumb": "arc-068-guide-final-sm.webp", "seconds": 2},
+{"group": "Performances", "title": "The battery · Animation guide", "shot": "068", "file": "arc-068-guide.mp4", "thumb": "arc-068-guide-sm.webp", "seconds": 3},
+{"group": "Performances", "title": "The battery · Take 1", "shot": "068", "file": "arc-068-take-6.mp4", "thumb": "arc-068-take-6-sm.webp", "seconds": 3},
+{"group": "Performances", "title": "The battery · Take 2", "shot": "068", "file": "arc-068-take-42.mp4", "thumb": "arc-068-take-42-sm.webp", "seconds": 2},
+{"group": "Film stills", "title": "Gunfire passes the nose of the plane in the view from the wing.", "shot": "070", "file": "arc-still-070.webp", "thumb": "arc-still-070-sm.webp"},
+{"group": "Film stills", "title": "The Corsairs fly toward the camera, framed by the bridge girders.", "shot": "072", "file": "arc-still-072.webp", "thumb": "arc-still-072-sm.webp"},
+{"group": "Film stills", "title": "A gloved finger presses the firing switch.", "shot": "074", "file": "arc-still-074.webp", "thumb": "arc-still-074-sm.webp"},
+{"group": "Performances", "title": "The firing switch · Guide with the switch", "shot": "074", "file": "arc-074-guide-final.mp4", "thumb": "arc-074-guide-final-sm.webp", "seconds": 2},
+{"group": "Performances", "title": "The firing switch · Slow guide", "shot": "074", "file": "arc-074-guide-slow.mp4", "thumb": "arc-074-guide-slow-sm.webp", "seconds": 3},
+{"group": "Performances", "title": "The firing switch · Animation guide", "shot": "074", "file": "arc-074-guide.mp4", "thumb": "arc-074-guide-sm.webp", "seconds": 2},
+{"group": "Performances", "title": "The firing switch · Take 1", "shot": "074", "file": "arc-074-take-5.mp4", "thumb": "arc-074-take-5-sm.webp", "seconds": 2},
+{"group": "Performances", "title": "The firing switch · Take 2", "shot": "074", "file": "arc-074-take-6.mp4", "thumb": "arc-074-take-6-sm.webp", "seconds": 1},
+{"group": "Performances", "title": "The firing switch · Take 3", "shot": "074", "file": "arc-074-take-42.mp4", "thumb": "arc-074-take-42-sm.webp", "seconds": 2},
+{"group": "Performances", "title": "The firing switch · Take 4", "shot": "074", "file": "arc-074-take-7.mp4", "thumb": "arc-074-take-7-sm.webp", "seconds": 2},
+{"group": "Performances", "title": "The firing switch · Take 5", "shot": "074", "file": "arc-074-take-43.mp4", "thumb": "arc-074-take-43-sm.webp", "seconds": 2},
+{"group": "Performances", "title": "The firing switch · Take 6", "shot": "074", "file": "arc-074-take-45.mp4", "thumb": "arc-074-take-45-sm.webp", "seconds": 2},
+{"group": "Film stills", "title": "The lead pilot fires six rockets in quick succession.", "shot": "076", "file": "arc-still-076.webp", "thumb": "arc-still-076-sm.webp"},
+{"group": "Film stills", "title": "The pilot watches the rocket trails converge on the train.", "shot": "078", "file": "arc-still-078.webp", "thumb": "arc-still-078-sm.webp"},
+{"group": "Film stills", "title": "The crew sees the rockets coming.", "shot": "080", "file": "arc-still-080.webp", "thumb": "arc-still-080-sm.webp"},
+{"group": "Performances", "title": "Incoming rockets · Guide with the gun", "shot": "080", "file": "arc-080-guide-final.mp4", "thumb": "arc-080-guide-final-sm.webp", "seconds": 1},
+{"group": "Performances", "title": "Incoming rockets · Animation guide", "shot": "080", "file": "arc-080-guide.mp4", "thumb": "arc-080-guide-sm.webp", "seconds": 1},
+{"group": "Performances", "title": "Incoming rockets · Take 1", "shot": "080", "file": "arc-080-take-6.mp4", "thumb": "arc-080-take-6-sm.webp", "seconds": 1},
+{"group": "Performances", "title": "Incoming rockets · Take 2", "shot": "080", "file": "arc-080-take-42.mp4", "thumb": "arc-080-take-42-sm.webp", "seconds": 1},
+{"group": "Film stills", "title": "The first rocket hits the side of a tank car.", "shot": "081", "file": "arc-still-081.webp", "thumb": "arc-still-081-sm.webp"},
+{"group": "Film stills", "title": "The second rocket hits near the camera on the pier.", "shot": "082", "file": "arc-still-082.webp", "thumb": "arc-still-082-sm.webp"},
+{"group": "Film stills", "title": "Debris from the third hit falls toward the water.", "shot": "083", "file": "arc-still-083.webp", "thumb": "arc-still-083-sm.webp"},
+{"group": "Film stills", "title": "Two more rockets hit farther down the train.", "shot": "084", "file": "arc-still-084.webp", "thumb": "arc-still-084-sm.webp"},
+{"group": "Film stills", "title": "The last rocket lands behind the retreating crew.", "shot": "085", "file": "arc-still-085.webp", "thumb": "arc-still-085-sm.webp"},
+{"group": "Film stills", "title": "Flames rise across the windshield.", "shot": "086", "file": "arc-still-086.webp", "thumb": "arc-still-086-sm.webp"},
+{"group": "Film stills", "title": "The pilot opens the throttle and pulls back on the stick with both hands.", "shot": "088", "file": "arc-still-088.webp", "thumb": "arc-still-088-sm.webp"},
+{"group": "Performances", "title": "Full throttle · Guide without the controls", "shot": "088", "file": "arc-088-empty.mp4", "thumb": "arc-088-empty-sm.webp", "seconds": 2},
+{"group": "Performances", "title": "Full throttle · Guide with the controls", "shot": "088", "file": "arc-088-guide.mp4", "thumb": "arc-088-guide-sm.webp", "seconds": 2},
+{"group": "Performances", "title": "Full throttle · Take 1", "shot": "088", "file": "arc-088-take-5.mp4", "thumb": "arc-088-take-5-sm.webp", "seconds": 2},
+{"group": "Performances", "title": "Full throttle · Take 2", "shot": "088", "file": "arc-088-take-31.mp4", "thumb": "arc-088-take-31-sm.webp", "seconds": 2},
+{"group": "Performances", "title": "Full throttle · Take 3", "shot": "088", "file": "arc-088-take-32.mp4", "thumb": "arc-088-take-32-sm.webp", "seconds": 2},
+{"group": "Performances", "title": "Full throttle · Take 4", "shot": "088", "file": "arc-088-take-33.mp4", "thumb": "arc-088-take-33-sm.webp", "seconds": 2},
+{"group": "Performances", "title": "Full throttle · Take 5", "shot": "088", "file": "arc-088-take-41.mp4", "thumb": "arc-088-take-41-sm.webp", "seconds": 2},
+{"group": "Performances", "title": "Full throttle · Take 6", "shot": "088", "file": "arc-088-take-42.mp4", "thumb": "arc-088-take-42-sm.webp", "seconds": 2},
+{"group": "Performances", "title": "Full throttle · Take 7", "shot": "088", "file": "arc-088-take-51.mp4", "thumb": "arc-088-take-51-sm.webp", "seconds": 2},
+{"group": "Performances", "title": "Full throttle · Take 8", "shot": "088", "file": "arc-088-take-52.mp4", "thumb": "arc-088-take-52-sm.webp", "seconds": 2},
+{"group": "Performances", "title": "Full throttle · Take 9", "shot": "088", "file": "arc-088-take-53.mp4", "thumb": "arc-088-take-53-sm.webp", "seconds": 2},
+{"group": "Performances", "title": "Full throttle · Take 10", "shot": "088", "file": "arc-088-take-61.mp4", "thumb": "arc-088-take-61-sm.webp", "seconds": 2},
+{"group": "Performances", "title": "Full throttle · Take 11", "shot": "088", "file": "arc-088-take-62.mp4", "thumb": "arc-088-take-62-sm.webp", "seconds": 2},
+{"group": "Performances", "title": "Full throttle · Take 12", "shot": "088", "file": "arc-088-take-71.mp4", "thumb": "arc-088-take-71-sm.webp", "seconds": 2},
+{"group": "Performances", "title": "Full throttle · Take 13", "shot": "088", "file": "arc-088-take-72.mp4", "thumb": "arc-088-take-72-sm.webp", "seconds": 2},
+{"group": "Performances", "title": "Full throttle · Take 14", "shot": "088", "file": "arc-088-take-73.mp4", "thumb": "arc-088-take-73-sm.webp", "seconds": 2},
+{"group": "Performances", "title": "Full throttle · Take 15", "shot": "088", "file": "arc-088-take-81.mp4", "thumb": "arc-088-take-81-sm.webp", "seconds": 2},
+{"group": "Performances", "title": "Full throttle · Take 16", "shot": "088", "file": "arc-088-take-82.mp4", "thumb": "arc-088-take-82-sm.webp", "seconds": 2},
+{"group": "Performances", "title": "Full throttle · Take 17", "shot": "088", "file": "arc-088-take-83.mp4", "thumb": "arc-088-take-83-sm.webp", "seconds": 2},
+{"group": "Performances", "title": "Full throttle · Take 18 (used in the film)", "shot": "088", "file": "arc-088-take-42-final.mp4", "thumb": "arc-088-take-42-final-sm.webp", "seconds": 2, "feature": 5},
+{"group": "Film stills", "title": "The Corsairs clear the burning bridge.", "shot": "090", "file": "arc-still-090.webp", "thumb": "arc-still-090-sm.webp"},
+{"group": "Film stills", "title": "The fire spreads from one tank car to the next.", "shot": "092", "file": "arc-still-092.webp", "thumb": "arc-still-092-sm.webp"},
+{"group": "Fire and smoke", "title": "The first blast · Animation guide", "shot": "092", "file": "arc-092-guide.mp4", "thumb": "arc-092-guide-sm.webp", "seconds": 4},
+{"group": "Fire and smoke", "title": "The first blast · Take 1", "shot": "092", "file": "arc-092-take-5.mp4", "thumb": "arc-092-take-5-sm.webp", "seconds": 4},
+{"group": "Fire and smoke", "title": "The first blast · Take 2", "shot": "092", "file": "arc-092-take-6.mp4", "thumb": "arc-092-take-6-sm.webp", "seconds": 4},
+{"group": "Fire and smoke", "title": "The first blast · Take 3", "shot": "092", "file": "arc-092-take-9.mp4", "thumb": "arc-092-take-9-sm.webp", "seconds": 4},
+{"group": "Film stills", "title": "The blast catches up with the planes.", "shot": "093", "file": "arc-still-093.webp", "thumb": "arc-still-093-sm.webp"},
+{"group": "Fire and smoke", "title": "Outrunning the blast · Animation guide", "shot": "093", "file": "arc-093-guide.mp4", "thumb": "arc-093-guide-sm.webp", "seconds": 4},
+{"group": "Fire and smoke", "title": "Outrunning the blast · Take 1", "shot": "093", "file": "arc-093-take-6.mp4", "thumb": "arc-093-take-6-sm.webp", "seconds": 4},
+{"group": "Fire and smoke", "title": "Outrunning the blast · Take 2", "shot": "093", "file": "arc-093-take-9.mp4", "thumb": "arc-093-take-9-sm.webp", "seconds": 4},
+{"group": "Film stills", "title": "The pilot sinks into his seat as the plane climbs.", "shot": "094", "file": "arc-still-094.webp", "thumb": "arc-still-094-sm.webp"},
+{"group": "Performances", "title": "Pulling up · Animation guide", "shot": "094", "file": "arc-094-guide.mp4", "thumb": "arc-094-guide-sm.webp", "seconds": 3},
+{"group": "Performances", "title": "Pulling up · Take 1", "shot": "094", "file": "arc-094-take-5.mp4", "thumb": "arc-094-take-5-sm.webp", "seconds": 3},
+{"group": "Film stills", "title": "Steel falls toward the camera under the bridge.", "shot": "097", "file": "arc-still-097.webp", "thumb": "arc-still-097-sm.webp"},
+{"group": "Fire and smoke", "title": "Under the bridge · Animation guide", "shot": "097", "file": "arc-097-guide.mp4", "thumb": "arc-097-guide-sm.webp", "seconds": 3},
+{"group": "Fire and smoke", "title": "Under the bridge · Take 1", "shot": "097", "file": "arc-097-take-7.mp4", "thumb": "arc-097-take-7-sm.webp", "seconds": 3},
+{"group": "Fire and smoke", "title": "Under the bridge · Take 2", "shot": "097", "file": "arc-097-take-8.mp4", "thumb": "arc-097-take-8-sm.webp", "seconds": 3, "feature": 10},
+{"group": "Fire and smoke", "title": "Under the bridge · Take 3", "shot": "097", "file": "arc-097-take-10.mp4", "thumb": "arc-097-take-10-sm.webp", "seconds": 3},
+{"group": "Fire and smoke", "title": "Under the bridge · Take 4", "shot": "097", "file": "arc-097-take-11.mp4", "thumb": "arc-097-take-11-sm.webp", "seconds": 3},
+{"group": "Film stills", "title": "The spans on either side of the blast begin to collapse.", "shot": "095", "file": "arc-still-095.webp", "thumb": "arc-still-095-sm.webp"},
+{"group": "Fire and smoke", "title": "Smoke over the bridge · Animation guide", "shot": "095", "file": "arc-095-guide.mp4", "thumb": "arc-095-guide-sm.webp", "seconds": 4},
+{"group": "Fire and smoke", "title": "Smoke over the bridge · Take 1", "shot": "095", "file": "arc-095-take-6.mp4", "thumb": "arc-095-take-6-sm.webp", "seconds": 4},
+{"group": "Fire and smoke", "title": "Smoke over the bridge · Take 2", "shot": "095", "file": "arc-095-take-7.mp4", "thumb": "arc-095-take-7-sm.webp", "seconds": 4},
+{"group": "Film stills", "title": "The bridge collapses toward the camera, one span at a time.", "shot": "098", "file": "arc-still-098.webp", "thumb": "arc-still-098-sm.webp"},
+{"group": "Film stills", "title": "The guns fall silent on the bank.", "shot": "096", "file": "arc-still-096.webp", "thumb": "arc-still-096-sm.webp"},
+{"group": "Performances", "title": "The gunners · Guide with the gun", "shot": "096", "file": "arc-096-guide-final.mp4", "thumb": "arc-096-guide-final-sm.webp", "seconds": 3},
+{"group": "Performances", "title": "The gunners · Animation guide", "shot": "096", "file": "arc-096-guide.mp4", "thumb": "arc-096-guide-sm.webp", "seconds": 3},
+{"group": "Performances", "title": "The gunners · Take 1", "shot": "096", "file": "arc-096-take-6.mp4", "thumb": "arc-096-take-6-sm.webp", "seconds": 3},
+{"group": "Performances", "title": "The gunners · Take 2", "shot": "096", "file": "arc-096-take-42.mp4", "thumb": "arc-096-take-42-sm.webp", "seconds": 3},
+{"group": "Film stills", "title": "Smoke hangs over the wreckage in the river.", "shot": "099", "file": "arc-still-099.webp", "thumb": "arc-still-099-sm.webp"},
+{"group": "Film stills", "title": "The planes climb toward the ridge.", "shot": "100", "file": "arc-still-100.webp", "thumb": "arc-still-100-sm.webp", "feature": 12},
+{"group": "Film stills", "title": "A rear-facing camera catches the wingman against the smoke rising from the bridge.", "shot": "104", "file": "arc-still-104.webp", "thumb": "arc-still-104-sm.webp"},
+{"group": "Film stills", "title": "The wingman rejoins the lead plane.", "shot": "106", "file": "arc-still-106.webp", "thumb": "arc-still-106-sm.webp"},
+{"group": "Film stills", "title": "Both planes head home above the clouds.", "shot": "110", "file": "arc-still-110.webp", "thumb": "arc-still-110-sm.webp"},
+{"group": "Shot layers", "title": "Above the clouds · Wireframe", "shot": "002", "file": "arc-002-wire.webp", "thumb": "arc-002-wire-sm.webp"},
+{"group": "Shot layers", "title": "Above the clouds · Clay render", "shot": "002", "file": "arc-002-clay.webp", "thumb": "arc-002-clay-sm.webp"},
+{"group": "Shot layers", "title": "Above the clouds · Models", "shot": "002", "file": "arc-002-models.webp", "thumb": "arc-002-models-sm.webp"},
+{"group": "Shot layers", "title": "Above the clouds · Stand-ins", "shot": "002", "file": "arc-002-stand-ins.webp", "thumb": "arc-002-stand-ins-sm.webp"},
+{"group": "Shot layers", "title": "Above the clouds · Scene render", "shot": "002", "file": "arc-002-raw.webp", "thumb": "arc-002-raw-sm.webp"},
+{"group": "Shot layers", "title": "Above the clouds · Before grading", "shot": "002", "file": "arc-002-ungraded.webp", "thumb": "arc-002-ungraded-sm.webp"},
+{"group": "Shot layers", "title": "Pulling out of the dive · Wireframe", "shot": "010", "file": "arc-010-wire.webp", "thumb": "arc-010-wire-sm.webp"},
+{"group": "Shot layers", "title": "Pulling out of the dive · Clay render", "shot": "010", "file": "arc-010-clay.webp", "thumb": "arc-010-clay-sm.webp"},
+{"group": "Shot layers", "title": "Pulling out of the dive · Models", "shot": "010", "file": "arc-010-models.webp", "thumb": "arc-010-models-sm.webp"},
+{"group": "Shot layers", "title": "Pulling out of the dive · Stand-ins", "shot": "010", "file": "arc-010-stand-ins.webp", "thumb": "arc-010-stand-ins-sm.webp"},
+{"group": "Shot layers", "title": "Pulling out of the dive · Scene render", "shot": "010", "file": "arc-010-raw.webp", "thumb": "arc-010-raw-sm.webp"},
+{"group": "Shot layers", "title": "Pulling out of the dive · Before grading", "shot": "010", "file": "arc-010-ungraded.webp", "thumb": "arc-010-ungraded-sm.webp"},
+{"group": "Shot layers", "title": "The first bend · Wireframe", "shot": "016", "file": "arc-016-wire.webp", "thumb": "arc-016-wire-sm.webp"},
+{"group": "Shot layers", "title": "The first bend · Clay render", "shot": "016", "file": "arc-016-clay.webp", "thumb": "arc-016-clay-sm.webp"},
+{"group": "Shot layers", "title": "The first bend · Models", "shot": "016", "file": "arc-016-models.webp", "thumb": "arc-016-models-sm.webp"},
+{"group": "Shot layers", "title": "The first bend · Stand-ins", "shot": "016", "file": "arc-016-stand-ins.webp", "thumb": "arc-016-stand-ins-sm.webp"},
+{"group": "Shot layers", "title": "The first bend · Scene render", "shot": "016", "file": "arc-016-raw.webp", "thumb": "arc-016-raw-sm.webp"},
+{"group": "Shot layers", "title": "The first bend · Before grading", "shot": "016", "file": "arc-016-ungraded.webp", "thumb": "arc-016-ungraded-sm.webp"},
+{"group": "Shot layers", "title": "Checking the gauges · Wireframe", "shot": "030", "file": "arc-030-wire.webp", "thumb": "arc-030-wire-sm.webp"},
+{"group": "Shot layers", "title": "Checking the gauges · Clay render", "shot": "030", "file": "arc-030-clay.webp", "thumb": "arc-030-clay-sm.webp"},
+{"group": "Shot layers", "title": "Checking the gauges · Models", "shot": "030", "file": "arc-030-models.webp", "thumb": "arc-030-models-sm.webp"},
+{"group": "Shot layers", "title": "Checking the gauges · Stand-ins", "shot": "030", "file": "arc-030-stand-ins.webp", "thumb": "arc-030-stand-ins-sm.webp"},
+{"group": "Shot layers", "title": "Checking the gauges · Scene render", "shot": "030", "file": "arc-030-raw.webp", "thumb": "arc-030-raw-sm.webp"},
+{"group": "Shot layers", "title": "Checking the gauges · Before grading", "shot": "030", "file": "arc-030-ungraded.webp", "thumb": "arc-030-ungraded-sm.webp"},
+{"group": "Shot layers", "title": "Along the walkway · Wireframe", "shot": "051", "file": "arc-051-wire.webp", "thumb": "arc-051-wire-sm.webp"},
+{"group": "Shot layers", "title": "Along the walkway · Clay render", "shot": "051", "file": "arc-051-clay.webp", "thumb": "arc-051-clay-sm.webp"},
+{"group": "Shot layers", "title": "Along the walkway · Models", "shot": "051", "file": "arc-051-models.webp", "thumb": "arc-051-models-sm.webp"},
+{"group": "Shot layers", "title": "Along the walkway · Stand-ins", "shot": "051", "file": "arc-051-stand-ins.webp", "thumb": "arc-051-stand-ins-sm.webp"},
+{"group": "Shot layers", "title": "Along the walkway · Scene render", "shot": "051", "file": "arc-051-raw.webp", "thumb": "arc-051-raw-sm.webp"},
+{"group": "Shot layers", "title": "Along the walkway · Before grading", "shot": "051", "file": "arc-051-ungraded.webp", "thumb": "arc-051-ungraded-sm.webp"},
+{"group": "Shot layers", "title": "The attack run · Wireframe", "shot": "064", "file": "arc-064-wire.webp", "thumb": "arc-064-wire-sm.webp"},
+{"group": "Shot layers", "title": "The attack run · Clay render", "shot": "064", "file": "arc-064-clay.webp", "thumb": "arc-064-clay-sm.webp"},
+{"group": "Shot layers", "title": "The attack run · Models", "shot": "064", "file": "arc-064-models.webp", "thumb": "arc-064-models-sm.webp"},
+{"group": "Shot layers", "title": "The attack run · Stand-ins", "shot": "064", "file": "arc-064-stand-ins.webp", "thumb": "arc-064-stand-ins-sm.webp"},
+{"group": "Shot layers", "title": "The attack run · Scene render", "shot": "064", "file": "arc-064-raw.webp", "thumb": "arc-064-raw-sm.webp"},
+{"group": "Shot layers", "title": "The attack run · Before grading", "shot": "064", "file": "arc-064-ungraded.webp", "thumb": "arc-064-ungraded-sm.webp"},
+{"group": "Shot layers", "title": "Outrunning the blast · Wireframe", "shot": "093", "file": "arc-093-wire.webp", "thumb": "arc-093-wire-sm.webp"},
+{"group": "Shot layers", "title": "Outrunning the blast · Clay render", "shot": "093", "file": "arc-093-clay.webp", "thumb": "arc-093-clay-sm.webp"},
+{"group": "Shot layers", "title": "Outrunning the blast · Models", "shot": "093", "file": "arc-093-models.webp", "thumb": "arc-093-models-sm.webp"},
+{"group": "Shot layers", "title": "Outrunning the blast · Stand-ins", "shot": "093", "file": "arc-093-stand-ins.webp", "thumb": "arc-093-stand-ins-sm.webp"},
+{"group": "Shot layers", "title": "Outrunning the blast · Scene render", "shot": "093", "file": "arc-093-raw.webp", "thumb": "arc-093-raw-sm.webp"},
+{"group": "Shot layers", "title": "Outrunning the blast · Before grading", "shot": "093", "file": "arc-093-ungraded.webp", "thumb": "arc-093-ungraded-sm.webp"},
+{"group": "Shot layers", "title": "Under the bridge · Wireframe", "shot": "097", "file": "arc-097-wire.webp", "thumb": "arc-097-wire-sm.webp"},
+{"group": "Shot layers", "title": "Under the bridge · Clay render", "shot": "097", "file": "arc-097-clay.webp", "thumb": "arc-097-clay-sm.webp"},
+{"group": "Shot layers", "title": "Under the bridge · Models", "shot": "097", "file": "arc-097-models.webp", "thumb": "arc-097-models-sm.webp"},
+{"group": "Shot layers", "title": "Under the bridge · Stand-ins", "shot": "097", "file": "arc-097-stand-ins.webp", "thumb": "arc-097-stand-ins-sm.webp"},
+{"group": "Shot layers", "title": "Under the bridge · Scene render", "shot": "097", "file": "arc-097-raw.webp", "thumb": "arc-097-raw-sm.webp"},
+{"group": "Shot layers", "title": "Under the bridge · Before grading", "shot": "097", "file": "arc-097-ungraded.webp", "thumb": "arc-097-ungraded-sm.webp"},
+{"group": "Shot layers", "title": "The nod · Wireframe", "shot": "003", "file": "arc-003-wire.webp", "thumb": "arc-003-wire-sm.webp"},
+{"group": "Shot layers", "title": "The nod · Clay render", "shot": "003", "file": "arc-003-clay.webp", "thumb": "arc-003-clay-sm.webp", "feature": 11},
+{"group": "Shot layers", "title": "The nod · Models", "shot": "003", "file": "arc-003-models.webp", "thumb": "arc-003-models-sm.webp"},
+{"group": "Shot layers", "title": "The nod · Stand-ins", "shot": "003", "file": "arc-003-stand-ins.webp", "thumb": "arc-003-stand-ins-sm.webp"},
+{"group": "Shot layers", "title": "The nod · Scene render", "shot": "003", "file": "arc-003-raw.webp", "thumb": "arc-003-raw-sm.webp"},
+{"group": "Shot layers", "title": "The nod · Before grading", "shot": "003", "file": "arc-003-ungraded.webp", "thumb": "arc-003-ungraded-sm.webp"},
+{"group": "Shot layers", "title": "Under the tail · Wireframe", "shot": "026", "file": "arc-026-wire.webp", "thumb": "arc-026-wire-sm.webp"},
+{"group": "Shot layers", "title": "Under the tail · Clay render", "shot": "026", "file": "arc-026-clay.webp", "thumb": "arc-026-clay-sm.webp"},
+{"group": "Shot layers", "title": "Under the tail · Models", "shot": "026", "file": "arc-026-models.webp", "thumb": "arc-026-models-sm.webp"},
+{"group": "Shot layers", "title": "Under the tail · Stand-ins", "shot": "026", "file": "arc-026-stand-ins.webp", "thumb": "arc-026-stand-ins-sm.webp"},
+{"group": "Shot layers", "title": "Under the tail · Scene render", "shot": "026", "file": "arc-026-raw.webp", "thumb": "arc-026-raw-sm.webp"},
+{"group": "Shot layers", "title": "Under the tail · Before grading", "shot": "026", "file": "arc-026-ungraded.webp", "thumb": "arc-026-ungraded-sm.webp"},
+{"group": "Shot layers", "title": "Over the ice · Wireframe", "shot": "036", "file": "arc-036-wire.webp", "thumb": "arc-036-wire-sm.webp"},
+{"group": "Shot layers", "title": "Over the ice · Clay render", "shot": "036", "file": "arc-036-clay.webp", "thumb": "arc-036-clay-sm.webp"},
+{"group": "Shot layers", "title": "Over the ice · Models", "shot": "036", "file": "arc-036-models.webp", "thumb": "arc-036-models-sm.webp"},
+{"group": "Shot layers", "title": "Over the ice · Stand-ins", "shot": "036", "file": "arc-036-stand-ins.webp", "thumb": "arc-036-stand-ins-sm.webp"},
+{"group": "Shot layers", "title": "Over the ice · Scene render", "shot": "036", "file": "arc-036-raw.webp", "thumb": "arc-036-raw-sm.webp"},
+{"group": "Shot layers", "title": "Over the ice · Before grading", "shot": "036", "file": "arc-036-ungraded.webp", "thumb": "arc-036-ungraded-sm.webp"},
+{"group": "Shot layers", "title": "Skimming the river · Wireframe", "shot": "042", "file": "arc-042-wire.webp", "thumb": "arc-042-wire-sm.webp"},
+{"group": "Shot layers", "title": "Skimming the river · Clay render", "shot": "042", "file": "arc-042-clay.webp", "thumb": "arc-042-clay-sm.webp"},
+{"group": "Shot layers", "title": "Skimming the river · Models", "shot": "042", "file": "arc-042-models.webp", "thumb": "arc-042-models-sm.webp"},
+{"group": "Shot layers", "title": "Skimming the river · Stand-ins", "shot": "042", "file": "arc-042-stand-ins.webp", "thumb": "arc-042-stand-ins-sm.webp"},
+{"group": "Shot layers", "title": "Skimming the river · Scene render", "shot": "042", "file": "arc-042-raw.webp", "thumb": "arc-042-raw-sm.webp"},
+{"group": "Shot layers", "title": "Skimming the river · Before grading", "shot": "042", "file": "arc-042-ungraded.webp", "thumb": "arc-042-ungraded-sm.webp"},
+{"group": "Shot layers", "title": "Over the nose · Wireframe", "shot": "046", "file": "arc-046-wire.webp", "thumb": "arc-046-wire-sm.webp"},
+{"group": "Shot layers", "title": "Over the nose · Clay render", "shot": "046", "file": "arc-046-clay.webp", "thumb": "arc-046-clay-sm.webp"},
+{"group": "Shot layers", "title": "Over the nose · Models", "shot": "046", "file": "arc-046-models.webp", "thumb": "arc-046-models-sm.webp"},
+{"group": "Shot layers", "title": "Over the nose · Stand-ins", "shot": "046", "file": "arc-046-stand-ins.webp", "thumb": "arc-046-stand-ins-sm.webp"},
+{"group": "Shot layers", "title": "Over the nose · Scene render", "shot": "046", "file": "arc-046-raw.webp", "thumb": "arc-046-raw-sm.webp"},
+{"group": "Shot layers", "title": "Over the nose · Before grading", "shot": "046", "file": "arc-046-ungraded.webp", "thumb": "arc-046-ungraded-sm.webp"},
+{"group": "Shot layers", "title": "The last tank car · Wireframe", "shot": "085", "file": "arc-085-wire.webp", "thumb": "arc-085-wire-sm.webp"},
+{"group": "Shot layers", "title": "The last tank car · Clay render", "shot": "085", "file": "arc-085-clay.webp", "thumb": "arc-085-clay-sm.webp"},
+{"group": "Shot layers", "title": "The last tank car · Models", "shot": "085", "file": "arc-085-models.webp", "thumb": "arc-085-models-sm.webp"},
+{"group": "Shot layers", "title": "The last tank car · Stand-ins", "shot": "085", "file": "arc-085-stand-ins.webp", "thumb": "arc-085-stand-ins-sm.webp"},
+{"group": "Shot layers", "title": "The last tank car · Scene render", "shot": "085", "file": "arc-085-raw.webp", "thumb": "arc-085-raw-sm.webp"},
+{"group": "Shot layers", "title": "The last tank car · Before grading", "shot": "085", "file": "arc-085-ungraded.webp", "thumb": "arc-085-ungraded-sm.webp"},
+{"group": "Shot layers", "title": "Pulling up · Wireframe", "shot": "094", "file": "arc-094-wire.webp", "thumb": "arc-094-wire-sm.webp"},
+{"group": "Shot layers", "title": "Pulling up · Clay render", "shot": "094", "file": "arc-094-clay.webp", "thumb": "arc-094-clay-sm.webp"},
+{"group": "Shot layers", "title": "Pulling up · Models", "shot": "094", "file": "arc-094-models.webp", "thumb": "arc-094-models-sm.webp"},
+{"group": "Shot layers", "title": "Pulling up · Stand-ins", "shot": "094", "file": "arc-094-stand-ins.webp", "thumb": "arc-094-stand-ins-sm.webp"},
+{"group": "Shot layers", "title": "Pulling up · Scene render", "shot": "094", "file": "arc-094-raw.webp", "thumb": "arc-094-raw-sm.webp"},
+{"group": "Shot layers", "title": "Pulling up · Before grading", "shot": "094", "file": "arc-094-ungraded.webp", "thumb": "arc-094-ungraded-sm.webp"},
+{"group": "Shot layers", "title": "The collapse · Wireframe", "shot": "098", "file": "arc-098-wire.webp", "thumb": "arc-098-wire-sm.webp"},
+{"group": "Shot layers", "title": "The collapse · Clay render", "shot": "098", "file": "arc-098-clay.webp", "thumb": "arc-098-clay-sm.webp"},
+{"group": "Shot layers", "title": "The collapse · Models", "shot": "098", "file": "arc-098-models.webp", "thumb": "arc-098-models-sm.webp"},
+{"group": "Shot layers", "title": "The collapse · Stand-ins", "shot": "098", "file": "arc-098-stand-ins.webp", "thumb": "arc-098-stand-ins-sm.webp"},
+{"group": "Shot layers", "title": "The collapse · Scene render", "shot": "098", "file": "arc-098-raw.webp", "thumb": "arc-098-raw-sm.webp"},
+{"group": "Shot layers", "title": "The collapse · Before grading", "shot": "098", "file": "arc-098-ungraded.webp", "thumb": "arc-098-ungraded-sm.webp"},
+{"group": "Shot layers", "title": "The climb · Wireframe", "shot": "100", "file": "arc-100-wire.webp", "thumb": "arc-100-wire-sm.webp"},
+{"group": "Shot layers", "title": "The climb · Clay render", "shot": "100", "file": "arc-100-clay.webp", "thumb": "arc-100-clay-sm.webp"},
+{"group": "Shot layers", "title": "The climb · Models", "shot": "100", "file": "arc-100-models.webp", "thumb": "arc-100-models-sm.webp"},
+{"group": "Shot layers", "title": "The climb · Stand-ins", "shot": "100", "file": "arc-100-stand-ins.webp", "thumb": "arc-100-stand-ins-sm.webp"},
+{"group": "Shot layers", "title": "The climb · Scene render", "shot": "100", "file": "arc-100-raw.webp", "thumb": "arc-100-raw-sm.webp"},
+{"group": "Shot layers", "title": "The climb · Before grading", "shot": "100", "file": "arc-100-ungraded.webp", "thumb": "arc-100-ungraded-sm.webp"},
+{"group": "Shot layers", "title": "Looking back · Wireframe", "shot": "104", "file": "arc-104-wire.webp", "thumb": "arc-104-wire-sm.webp"},
+{"group": "Shot layers", "title": "Looking back · Clay render", "shot": "104", "file": "arc-104-clay.webp", "thumb": "arc-104-clay-sm.webp"},
+{"group": "Shot layers", "title": "Looking back · Models", "shot": "104", "file": "arc-104-models.webp", "thumb": "arc-104-models-sm.webp"},
+{"group": "Shot layers", "title": "Looking back · Stand-ins", "shot": "104", "file": "arc-104-stand-ins.webp", "thumb": "arc-104-stand-ins-sm.webp"},
+{"group": "Shot layers", "title": "Looking back · Scene render", "shot": "104", "file": "arc-104-raw.webp", "thumb": "arc-104-raw-sm.webp"},
+{"group": "Shot layers", "title": "Looking back · Before grading", "shot": "104", "file": "arc-104-ungraded.webp", "thumb": "arc-104-ungraded-sm.webp"},
+{"group": "Review drawings", "title": "Pulling out of the dive · Cut 8, frame 899", "shot": "010", "file": "arc-mark-8-01.webp", "thumb": "arc-mark-8-01-sm.webp"},
+{"group": "Review drawings", "title": "The first bend · Cut 8, frame 1242", "shot": "016", "file": "arc-mark-8-02.webp", "thumb": "arc-mark-8-02-sm.webp"},
+{"group": "Review drawings", "title": "Descending into the valley · Cut 8, frame 1355", "shot": "024", "file": "arc-mark-8-03.webp", "thumb": "arc-mark-8-03-sm.webp"},
+{"group": "Review drawings", "title": "Over the ice · Cut 8, frame 1646", "shot": "036", "file": "arc-mark-8-04.webp", "thumb": "arc-mark-8-04-sm.webp"},
+{"group": "Review drawings", "title": "Over the nose · Cut 8, frame 1788", "shot": "046", "file": "arc-mark-8-05.webp", "thumb": "arc-mark-8-05-sm.webp", "feature": 6},
+{"group": "Review drawings", "title": "Running to the gun · Cut 8, frame 2154", "shot": "050", "file": "arc-mark-8-06.webp", "thumb": "arc-mark-8-06-sm.webp"},
+{"group": "Review drawings", "title": "Along the walkway · Cut 8, frame 2276", "shot": "051", "file": "arc-mark-8-07.webp", "thumb": "arc-mark-8-07-sm.webp"},
+{"group": "Review drawings", "title": "The first shots · Cut 8, frame 2319", "shot": "052", "file": "arc-mark-8-08.webp", "thumb": "arc-mark-8-08-sm.webp"},
+{"group": "Review drawings", "title": "The ring sight · Cut 8, frame 2373", "shot": "054", "file": "arc-mark-8-09.webp", "thumb": "arc-mark-8-09-sm.webp"},
+{"group": "Review drawings", "title": "The attack run · Cut 8, frame 2606", "shot": "064", "file": "arc-mark-8-10.webp", "thumb": "arc-mark-8-10-sm.webp"},
+{"group": "Review drawings", "title": "The battery · Cut 8, frame 2768", "shot": "068", "file": "arc-mark-8-11.webp", "thumb": "arc-mark-8-11-sm.webp"},
+{"group": "Review drawings", "title": "The firing switch · Cut 8, frame 2908", "shot": "074", "file": "arc-mark-8-12.webp", "thumb": "arc-mark-8-12-sm.webp"},
+{"group": "Review drawings", "title": "Rocket impacts · Cut 8, frame 3134", "shot": "084", "file": "arc-mark-8-13.webp", "thumb": "arc-mark-8-13-sm.webp"},
+{"group": "Review drawings", "title": "Into the fire · Cut 8, frame 3197", "shot": "086", "file": "arc-mark-8-14.webp", "thumb": "arc-mark-8-14-sm.webp"},
+{"group": "Review drawings", "title": "Full throttle · Cut 8, frame 3256", "shot": "088", "file": "arc-mark-8-15.webp", "thumb": "arc-mark-8-15-sm.webp"},
+{"group": "Review drawings", "title": "Outrunning the blast · Cut 8, frame 3416", "shot": "093", "file": "arc-mark-8-16.webp", "thumb": "arc-mark-8-16-sm.webp"},
+{"group": "Review drawings", "title": "Along the walkway · Cut 9, frame 2223", "shot": "051", "file": "arc-mark-9-01.webp", "thumb": "arc-mark-9-01-sm.webp"},
+{"group": "Review drawings", "title": "Along the walkway · Cut 9, frame 2232", "shot": "051", "file": "arc-mark-9-02.webp", "thumb": "arc-mark-9-02-sm.webp"},
+{"group": "Review drawings", "title": "Along the walkway · Cut 9, frame 2270", "shot": "051", "file": "arc-mark-9-03.webp", "thumb": "arc-mark-9-03-sm.webp"},
+{"group": "Review drawings", "title": "The attack run · Cut 9, frame 2654", "shot": "064", "file": "arc-mark-9-04.webp", "thumb": "arc-mark-9-04-sm.webp"},
+{"group": "Review drawings", "title": "Running to the gun · Cut 14, frame 2272", "shot": "050", "file": "arc-mark-14-01.webp", "thumb": "arc-mark-14-01-sm.webp"},
+{"group": "Review drawings", "title": "The ring sight · Cut 14, frame 2458", "shot": "054", "file": "arc-mark-14-02.webp", "thumb": "arc-mark-14-02-sm.webp"},
+{"group": "Review drawings", "title": "The bridge crew · Cut 14, frame 2571", "shot": "060", "file": "arc-mark-14-03.webp", "thumb": "arc-mark-14-03-sm.webp"},
+{"group": "Review drawings", "title": "The battery · Cut 14, frame 2831", "shot": "068", "file": "arc-mark-14-04.webp", "thumb": "arc-mark-14-04-sm.webp"},
+{"group": "Review drawings", "title": "The firing switch · Cut 14, frame 2980", "shot": "074", "file": "arc-mark-14-05.webp", "thumb": "arc-mark-14-05-sm.webp"},
+{"group": "Review drawings", "title": "Full throttle · Cut 14, frame 3228", "shot": "088", "file": "arc-mark-14-06.webp", "thumb": "arc-mark-14-06-sm.webp"},
+{"group": "Review drawings", "title": "The gunners · Cut 14, frame 3726", "shot": "096", "file": "arc-mark-14-07.webp", "thumb": "arc-mark-14-07-sm.webp"},
+{"group": "Review drawings", "title": "Rejoining the leader · Cut 14, frame 4121", "shot": "106", "file": "arc-mark-14-08.webp", "thumb": "arc-mark-14-08-sm.webp"},
+{"group": "Style frames", "title": "Above the clouds · Animatic", "shot": "", "file": "arc-high-layout.webp", "thumb": "arc-high-layout-sm.webp"},
+{"group": "Style frames", "title": "Above the clouds · Painted · Nano Banana 3", "shot": "", "file": "arc-high-a-painted-banana.webp", "thumb": "arc-high-a-painted-banana-sm.webp"},
+{"group": "Style frames", "title": "The pilot · Animatic", "shot": "", "file": "arc-pilot-layout.webp", "thumb": "arc-pilot-layout-sm.webp"},
+{"group": "Style frames", "title": "The pilot · Painted · Nano Banana 3", "shot": "", "file": "arc-pilot-a-painted-banana.webp", "thumb": "arc-pilot-a-painted-banana-sm.webp", "feature": 2},
+{"group": "Style frames", "title": "The pilot · Painted · Qwen", "shot": "", "file": "arc-pilot-a-painted-qwen.webp", "thumb": "arc-pilot-a-painted-qwen-sm.webp"},
+{"group": "Style frames", "title": "The pilot · Painted · Seedream 5.5", "shot": "", "file": "arc-pilot-a-painted-seedream.webp", "thumb": "arc-pilot-a-painted-seedream-sm.webp"},
+{"group": "Style frames", "title": "The pilot · Graphic · Nano Banana 3", "shot": "", "file": "arc-pilot-b-graphic-banana.webp", "thumb": "arc-pilot-b-graphic-banana-sm.webp"},
+{"group": "Style frames", "title": "The pilot · Graphic · Qwen", "shot": "", "file": "arc-pilot-b-graphic-qwen.webp", "thumb": "arc-pilot-b-graphic-qwen-sm.webp"},
+{"group": "Style frames", "title": "The pilot · Graphic · Seedream 5.5", "shot": "", "file": "arc-pilot-b-graphic-seedream.webp", "thumb": "arc-pilot-b-graphic-seedream-sm.webp"},
+{"group": "Style frames", "title": "The pilot · Grounded · Nano Banana 3", "shot": "", "file": "arc-pilot-c-grounded-banana.webp", "thumb": "arc-pilot-c-grounded-banana-sm.webp"},
+{"group": "Style frames", "title": "The pilot · Grounded · Qwen", "shot": "", "file": "arc-pilot-c-grounded-qwen.webp", "thumb": "arc-pilot-c-grounded-qwen-sm.webp"},
+{"group": "Style frames", "title": "The pilot · Grounded · Seedream 5.5", "shot": "", "file": "arc-pilot-c-grounded-seedream.webp", "thumb": "arc-pilot-c-grounded-seedream-sm.webp"},
+{"group": "Style frames", "title": "The dive · Animatic", "shot": "", "file": "arc-dive-layout.webp", "thumb": "arc-dive-layout-sm.webp"},
+{"group": "Style frames", "title": "The dive · Painted · Nano Banana 3", "shot": "", "file": "arc-dive-a-painted-banana.webp", "thumb": "arc-dive-a-painted-banana-sm.webp"},
+{"group": "Style frames", "title": "The attack run · Animatic", "shot": "", "file": "arc-run-layout.webp", "thumb": "arc-run-layout-sm.webp"},
+{"group": "Style frames", "title": "The attack run · Painted · Nano Banana 3", "shot": "", "file": "arc-run-a-painted-banana.webp", "thumb": "arc-run-a-painted-banana-sm.webp"},
+{"group": "Style frames", "title": "The attack run · Painted · Qwen", "shot": "", "file": "arc-run-a-painted-qwen.webp", "thumb": "arc-run-a-painted-qwen-sm.webp"},
+{"group": "Style frames", "title": "The attack run · Painted · Seedream 5.5", "shot": "", "file": "arc-run-a-painted-seedream.webp", "thumb": "arc-run-a-painted-seedream-sm.webp"},
+{"group": "Style frames", "title": "The attack run · Graphic · Nano Banana 3", "shot": "", "file": "arc-run-b-graphic-banana.webp", "thumb": "arc-run-b-graphic-banana-sm.webp"},
+{"group": "Style frames", "title": "The attack run · Graphic · Qwen", "shot": "", "file": "arc-run-b-graphic-qwen.webp", "thumb": "arc-run-b-graphic-qwen-sm.webp"},
+{"group": "Style frames", "title": "The attack run · Graphic · Seedream 5.5", "shot": "", "file": "arc-run-b-graphic-seedream.webp", "thumb": "arc-run-b-graphic-seedream-sm.webp"},
+{"group": "Style frames", "title": "The attack run · Grounded · Nano Banana 3", "shot": "", "file": "arc-run-c-grounded-banana.webp", "thumb": "arc-run-c-grounded-banana-sm.webp"},
+{"group": "Style frames", "title": "The attack run · Grounded · Qwen", "shot": "", "file": "arc-run-c-grounded-qwen.webp", "thumb": "arc-run-c-grounded-qwen-sm.webp"},
+{"group": "Style frames", "title": "The attack run · Grounded · Seedream 5.5", "shot": "", "file": "arc-run-c-grounded-seedream.webp", "thumb": "arc-run-c-grounded-seedream-sm.webp"},
+{"group": "Style frames", "title": "The bridge · Animatic", "shot": "", "file": "arc-bridge-layout.webp", "thumb": "arc-bridge-layout-sm.webp"},
+{"group": "Style frames", "title": "The bridge · Painted · Nano Banana 3", "shot": "", "file": "arc-bridge-a-painted-banana.webp", "thumb": "arc-bridge-a-painted-banana-sm.webp"},
+{"group": "Style frames", "title": "Rockets away · Animatic", "shot": "", "file": "arc-rockets-layout.webp", "thumb": "arc-rockets-layout-sm.webp"},
+{"group": "Style frames", "title": "Rockets away · Painted · Nano Banana 3", "shot": "", "file": "arc-rockets-a-painted-banana.webp", "thumb": "arc-rockets-a-painted-banana-sm.webp"},
+{"group": "Style frames", "title": "The explosion · Animatic", "shot": "", "file": "arc-blast-layout.webp", "thumb": "arc-blast-layout-sm.webp"},
+{"group": "Style frames", "title": "The explosion · Painted · Nano Banana 3", "shot": "", "file": "arc-blast-a-painted-banana.webp", "thumb": "arc-blast-a-painted-banana-sm.webp"},
+{"group": "Corsair", "title": "Alongside the leader · Flight test", "shot": "", "file": "arc-test-1.webp", "thumb": "arc-test-1-sm.webp"},
+{"group": "Corsair", "title": "In the dive · Flight test", "shot": "", "file": "arc-test-2.webp", "thumb": "arc-test-2-sm.webp"},
+{"group": "Corsair", "title": "Full power · Flight test", "shot": "", "file": "arc-test-3.webp", "thumb": "arc-test-3-sm.webp"},
+{"group": "Corsair", "title": "Rejoining the leader · Flight test", "shot": "", "file": "arc-test-4.webp", "thumb": "arc-test-4-sm.webp"},
+{"group": "Corsair", "title": "Engine detail · Flight test", "shot": "", "file": "arc-test-5.webp", "thumb": "arc-test-5-sm.webp"},
+{"group": "Corsair", "title": "Under the canopy · Flight test", "shot": "", "file": "arc-test-6.webp", "thumb": "arc-test-6-sm.webp"},
+{"group": "Corsair", "title": "Instrument panel · Flight test", "shot": "", "file": "arc-test-7.webp", "thumb": "arc-test-7-sm.webp"},
+{"group": "Corsair", "title": "The whole aircraft · Flight test", "shot": "", "file": "arc-test-8.webp", "thumb": "arc-test-8-sm.webp"},
+{"group": "Corsair", "title": "Airframe · Plan view", "shot": "", "file": "arc-airframe-above.webp", "thumb": "arc-airframe-above-sm.webp"},
+{"group": "Corsair", "title": "Airframe · Tail fairing", "shot": "", "file": "arc-airframe-back.webp", "thumb": "arc-airframe-back-sm.webp"},
+{"group": "Corsair", "title": "Airframe · Underside of the wing", "shot": "", "file": "arc-airframe-below.webp", "thumb": "arc-airframe-below-sm.webp"},
+{"group": "Corsair", "title": "Airframe · Gull wings from the front", "shot": "", "file": "arc-airframe-front.webp", "thumb": "arc-airframe-front-sm.webp"},
+{"group": "Corsair", "title": "Airframe · Wing guns", "shot": "", "file": "arc-airframe-guns.webp", "thumb": "arc-airframe-guns-sm.webp"},
+{"group": "Corsair", "title": "Airframe · Engine cowling", "shot": "", "file": "arc-airframe-nose.webp", "thumb": "arc-airframe-nose-sm.webp"},
+{"group": "Corsair", "title": "Airframe · Three-quarter view", "shot": "", "file": "arc-airframe-quarter.webp", "thumb": "arc-airframe-quarter-sm.webp"},
+{"group": "Corsair", "title": "Airframe · Wing root", "shot": "", "file": "arc-airframe-root.webp", "thumb": "arc-airframe-root-sm.webp"},
+{"group": "Corsair", "title": "Airframe · Side profile", "shot": "", "file": "arc-airframe-side.webp", "thumb": "arc-airframe-side-sm.webp"},
+{"group": "Corsair", "title": "Airframe · Tail assembly", "shot": "", "file": "arc-airframe-tail.webp", "thumb": "arc-airframe-tail-sm.webp"},
+{"group": "Corsair", "title": "Paint and markings · Underside of the wing", "shot": "", "file": "arc-corsair-below.webp", "thumb": "arc-corsair-below-sm.webp"},
+{"group": "Corsair", "title": "Paint and markings · Canopy frame", "shot": "", "file": "arc-corsair-canopy.webp", "thumb": "arc-corsair-canopy-sm.webp"},
+{"group": "Corsair", "title": "Paint and markings · Nose number", "shot": "", "file": "arc-corsair-cowl.webp", "thumb": "arc-corsair-cowl-sm.webp"},
+{"group": "Corsair", "title": "Paint and markings · Cockpit and headrest", "shot": "", "file": "arc-corsair-deck.webp", "thumb": "arc-corsair-deck-sm.webp"},
+{"group": "Corsair", "title": "Paint and markings · Left side", "shot": "", "file": "arc-corsair-left.webp", "thumb": "arc-corsair-left-sm.webp"},
+{"group": "Corsair", "title": "Paint and markings · Inside the cowling", "shot": "", "file": "arc-corsair-mouth.webp", "thumb": "arc-corsair-mouth-sm.webp"},
+{"group": "Corsair", "title": "Paint and markings · Engine and exhausts", "shot": "", "file": "arc-corsair-nose.webp", "thumb": "arc-corsair-nose-sm.webp"},
+{"group": "Corsair", "title": "Paint and markings · View from above", "shot": "", "file": "arc-corsair-over.webp", "thumb": "arc-corsair-over-sm.webp"},
+{"group": "Corsair", "title": "Paint and markings · Wing root", "shot": "", "file": "arc-corsair-root.webp", "thumb": "arc-corsair-root-sm.webp"},
+{"group": "Corsair", "title": "Paint and markings · Right side", "shot": "", "file": "arc-corsair-side.webp", "thumb": "arc-corsair-side-sm.webp"},
+{"group": "Corsair", "title": "Paint and markings · Exhaust stacks", "shot": "", "file": "arc-corsair-stacks.webp", "thumb": "arc-corsair-stacks-sm.webp"},
+{"group": "Corsair", "title": "Paint and markings · Star and bars", "shot": "", "file": "arc-corsair-star.webp", "thumb": "arc-corsair-star-sm.webp"},
+{"group": "Corsair", "title": "Paint and markings · Tail markings", "shot": "", "file": "arc-corsair-tail.webp", "thumb": "arc-corsair-tail-sm.webp"},
+{"group": "Corsair", "title": "Paint and markings · Chipped paint", "shot": "", "file": "arc-corsair-wear.webp", "thumb": "arc-corsair-wear-sm.webp"},
+{"group": "Corsair", "title": "Paint and markings · Three-quarter view", "shot": "", "file": "arc-corsair-whole.webp", "thumb": "arc-corsair-whole-sm.webp", "feature": 4},
+{"group": "Corsair", "title": "Paint and markings · Upper wing surface", "shot": "", "file": "arc-corsair-wingtop.webp", "thumb": "arc-corsair-wingtop-sm.webp"},
+{"group": "Corsair", "title": "Cockpit · Seat and headrest", "shot": "", "file": "arc-cockpit-aft.webp", "thumb": "arc-cockpit-aft-sm.webp"},
+{"group": "Corsair", "title": "Cockpit · Forward view", "shot": "", "file": "arc-cockpit-ahead.webp", "thumb": "arc-cockpit-ahead-sm.webp"},
+{"group": "Corsair", "title": "Cockpit · Canopy rail", "shot": "", "file": "arc-cockpit-corner.webp", "thumb": "arc-cockpit-corner-sm.webp"},
+{"group": "Corsair", "title": "Cockpit · Flight instruments", "shot": "", "file": "arc-cockpit-dials.webp", "thumb": "arc-cockpit-dials-sm.webp"},
+{"group": "Corsair", "title": "Cockpit · Rudder pedals", "shot": "", "file": "arc-cockpit-feet.webp", "thumb": "arc-cockpit-feet-sm.webp"},
+{"group": "Corsair", "title": "Cockpit · Through the windshield", "shot": "", "file": "arc-cockpit-foot.webp", "thumb": "arc-cockpit-foot-sm.webp"},
+{"group": "Corsair", "title": "Cockpit · Control stick", "shot": "", "file": "arc-cockpit-grip.webp", "thumb": "arc-cockpit-grip-sm.webp"},
+{"group": "Corsair", "title": "Cockpit · Left console", "shot": "", "file": "arc-cockpit-locker.webp", "thumb": "arc-cockpit-locker-sm.webp"},
+{"group": "Corsair", "title": "Cockpit · Rearview mirror", "shot": "", "file": "arc-cockpit-mirror.webp", "thumb": "arc-cockpit-mirror-sm.webp"},
+{"group": "Corsair", "title": "Cockpit · Windshield frame", "shot": "", "file": "arc-cockpit-outside.webp", "thumb": "arc-cockpit-outside-sm.webp"},
+{"group": "Corsair", "title": "Cockpit · Instrument panel", "shot": "", "file": "arc-cockpit-panel.webp", "thumb": "arc-cockpit-panel-sm.webp"},
+{"group": "Corsair", "title": "Cockpit · Throttle quadrant", "shot": "", "file": "arc-cockpit-quadrant.webp", "thumb": "arc-cockpit-quadrant-sm.webp"},
+{"group": "Corsair", "title": "Cockpit · Back of the seat", "shot": "", "file": "arc-cockpit-rear.webp", "thumb": "arc-cockpit-rear-sm.webp"},
+{"group": "Corsair", "title": "Cockpit · Right console", "shot": "", "file": "arc-cockpit-right.webp", "thumb": "arc-cockpit-right-sm.webp"},
+{"group": "Corsair", "title": "Cockpit · Pilot’s seat", "shot": "", "file": "arc-cockpit-seat.webp", "thumb": "arc-cockpit-seat-sm.webp"},
+{"group": "Corsair", "title": "Cockpit · Side panel", "shot": "", "file": "arc-cockpit-side.webp", "thumb": "arc-cockpit-side-sm.webp"},
+{"group": "Corsair", "title": "Cockpit · Canopy sill", "shot": "", "file": "arc-cockpit-sill.webp", "thumb": "arc-cockpit-sill-sm.webp"},
+{"group": "Corsair", "title": "Cockpit · Switch housing", "shot": "", "file": "arc-cockpit-switch.webp", "thumb": "arc-cockpit-switch-sm.webp"},
+{"group": "Corsair", "title": "Cockpit · Throttle lever", "shot": "", "file": "arc-cockpit-throttle.webp", "thumb": "arc-cockpit-throttle-sm.webp"},
+{"group": "Corsair", "title": "Engine and stores · Propeller blade", "shot": "", "file": "arc-power-blade.webp", "thumb": "arc-power-blade-sm.webp"},
+{"group": "Corsair", "title": "Engine and stores · Lower cowling", "shot": "", "file": "arc-power-chin.webp", "thumb": "arc-power-chin-sm.webp"},
+{"group": "Corsair", "title": "Engine and stores · Engine cylinder", "shot": "", "file": "arc-power-cylinder.webp", "thumb": "arc-power-cylinder-sm.webp"},
+{"group": "Corsair", "title": "Engine and stores · Propeller disc", "shot": "", "file": "arc-power-disc.webp", "thumb": "arc-power-disc-sm.webp"},
+{"group": "Corsair", "title": "Engine and stores · Radial engine", "shot": "", "file": "arc-power-engine.webp", "thumb": "arc-power-engine-sm.webp"},
+{"group": "Corsair", "title": "Engine and stores · Lower cowl flaps", "shot": "", "file": "arc-power-flaps-low.webp", "thumb": "arc-power-flaps-low-sm.webp"},
+{"group": "Corsair", "title": "Engine and stores · Side cowl flaps", "shot": "", "file": "arc-power-flaps-side.webp", "thumb": "arc-power-flaps-side-sm.webp"},
+{"group": "Corsair", "title": "Engine and stores · Propeller hub", "shot": "", "file": "arc-power-hub.webp", "thumb": "arc-power-hub-sm.webp"},
+{"group": "Corsair", "title": "Engine and stores · Rocket mount", "shot": "", "file": "arc-power-pylon.webp", "thumb": "arc-power-pylon-sm.webp"},
+{"group": "Corsair", "title": "Engine and stores · Rocket nose", "shot": "", "file": "arc-power-rocket-nose.webp", "thumb": "arc-power-rocket-nose-sm.webp"},
+{"group": "Corsair", "title": "Engine and stores · Rocket fins", "shot": "", "file": "arc-power-rocket-tail.webp", "thumb": "arc-power-rocket-tail-sm.webp"},
+{"group": "Corsair", "title": "Engine and stores · Underwing rocket", "shot": "", "file": "arc-power-rocket.webp", "thumb": "arc-power-rocket-sm.webp"},
+{"group": "Corsair", "title": "Engine and stores · Exhaust stack", "shot": "", "file": "arc-power-stack.webp", "thumb": "arc-power-stack-sm.webp"},
+{"group": "Corsair", "title": "Engine and stores · Drop tank", "shot": "", "file": "arc-power-tank.webp", "thumb": "arc-power-tank-sm.webp"},
+{"group": "Bridge and guns", "title": "Bridge · Bearing on the pier", "shot": "", "file": "arc-bridge-bearing.webp", "thumb": "arc-bridge-bearing-sm.webp"},
+{"group": "Bridge and guns", "title": "Bridge · The river crossing", "shot": "", "file": "arc-bridge-crossing.webp", "thumb": "arc-bridge-crossing-sm.webp"},
+{"group": "Bridge and guns", "title": "Bridge · Looking down the tracks", "shot": "", "file": "arc-bridge-down-the-track.webp", "thumb": "arc-bridge-down-the-track-sm.webp"},
+{"group": "Bridge and guns", "title": "Bridge · Side elevation", "shot": "", "file": "arc-bridge-elevation.webp", "thumb": "arc-bridge-elevation-sm.webp"},
+{"group": "Bridge and guns", "title": "Bridge · Under the tracks", "shot": "", "file": "arc-bridge-from-below.webp", "thumb": "arc-bridge-from-below-sm.webp"},
+{"group": "Bridge and guns", "title": "Bridge · Broken span", "shot": "", "file": "arc-bridge-halves.webp", "thumb": "arc-bridge-halves-sm.webp"},
+{"group": "Bridge and guns", "title": "Bridge · Inside a truss joint", "shot": "", "file": "arc-bridge-joint-inside.webp", "thumb": "arc-bridge-joint-inside-sm.webp"},
+{"group": "Bridge and guns", "title": "Bridge · Girder joint", "shot": "", "file": "arc-bridge-joint.webp", "thumb": "arc-bridge-joint-sm.webp"},
+{"group": "Bridge and guns", "title": "Bridge · Outside the walkway", "shot": "", "file": "arc-bridge-near-side.webp", "thumb": "arc-bridge-near-side-sm.webp"},
+{"group": "Bridge and guns", "title": "Bridge · Stonework", "shot": "", "file": "arc-bridge-pier-near.webp", "thumb": "arc-bridge-pier-near-sm.webp"},
+{"group": "Bridge and guns", "title": "Bridge · Bridge pier", "shot": "", "file": "arc-bridge-pier.webp", "thumb": "arc-bridge-pier-sm.webp"},
+{"group": "Bridge and guns", "title": "Bridge · Through the truss", "shot": "", "file": "arc-bridge-portal.webp", "thumb": "arc-bridge-portal-sm.webp"},
+{"group": "Bridge and guns", "title": "Bridge · Rails and ties", "shot": "", "file": "arc-bridge-rails.webp", "thumb": "arc-bridge-rails-sm.webp"},
+{"group": "Bridge and guns", "title": "Bridge · Single span", "shot": "", "file": "arc-bridge-span.webp", "thumb": "arc-bridge-span-sm.webp"},
+{"group": "Bridge and guns", "title": "Bridge · Upper bracing", "shot": "", "file": "arc-bridge-top.webp", "thumb": "arc-bridge-top-sm.webp"},
+{"group": "Bridge and guns", "title": "Bridge · Looking into the broken span", "shot": "", "file": "arc-bridge-torn-end.webp", "thumb": "arc-bridge-torn-end-sm.webp"},
+{"group": "Bridge and guns", "title": "Bridge · Buckled steel", "shot": "", "file": "arc-bridge-torn.webp", "thumb": "arc-bridge-torn-sm.webp", "feature": 9},
+{"group": "Bridge and guns", "title": "Bridge · Underside of the span", "shot": "", "file": "arc-bridge-under.webp", "thumb": "arc-bridge-under-sm.webp"},
+{"group": "Bridge and guns", "title": "Bridge · Crew walkway", "shot": "", "file": "arc-bridge-walk.webp", "thumb": "arc-bridge-walk-sm.webp"},
+{"group": "Bridge and guns", "title": "Gun position · Sandbag wall", "shot": "", "file": "arc-guns-bags.webp", "thumb": "arc-guns-bags-sm.webp"},
+{"group": "Bridge and guns", "title": "Gun position · Behind the gun", "shot": "", "file": "arc-guns-behind.webp", "thumb": "arc-guns-behind-sm.webp"},
+{"group": "Bridge and guns", "title": "Gun position · Ammunition boxes", "shot": "", "file": "arc-guns-boxes.webp", "thumb": "arc-guns-boxes-sm.webp"},
+{"group": "Bridge and guns", "title": "Gun position · Spent casings", "shot": "", "file": "arc-guns-cases.webp", "thumb": "arc-guns-cases-sm.webp"},
+{"group": "Bridge and guns", "title": "Gun position · Over the gunner’s shoulder", "shot": "", "file": "arc-guns-gunner.webp", "thumb": "arc-guns-gunner-sm.webp"},
+{"group": "Bridge and guns", "title": "Gun position · Hands on the grips", "shot": "", "file": "arc-guns-hands.webp", "thumb": "arc-guns-hands-sm.webp"},
+{"group": "Bridge and guns", "title": "Gun position · Tripod mount", "shot": "", "file": "arc-guns-head.webp", "thumb": "arc-guns-head-sm.webp"},
+{"group": "Bridge and guns", "title": "Gun position · Muzzle brake", "shot": "", "file": "arc-guns-muzzle.webp", "thumb": "arc-guns-muzzle-sm.webp"},
+{"group": "Bridge and guns", "title": "Gun position · The gun pit", "shot": "", "file": "arc-guns-pit.webp", "thumb": "arc-guns-pit-sm.webp"},
+{"group": "Bridge and guns", "title": "Gun position · Left side of the receiver", "shot": "", "file": "arc-guns-receiver-left.webp", "thumb": "arc-guns-receiver-left-sm.webp"},
+{"group": "Bridge and guns", "title": "Gun position · Right side of the receiver", "shot": "", "file": "arc-guns-receiver-right.webp", "thumb": "arc-guns-receiver-right-sm.webp"},
+{"group": "Bridge and guns", "title": "Gun position · Gun from the left", "shot": "", "file": "arc-guns-side-left.webp", "thumb": "arc-guns-side-left-sm.webp"},
+{"group": "Bridge and guns", "title": "Gun position · Gun from the right", "shot": "", "file": "arc-guns-side-right.webp", "thumb": "arc-guns-side-right-sm.webp"},
+{"group": "Bridge and guns", "title": "Gun position · Ring sight", "shot": "", "file": "arc-guns-sight.webp", "thumb": "arc-guns-sight-sm.webp"},
+{"group": "Bridge and guns", "title": "Gun position · On the bridge deck", "shot": "", "file": "arc-guns-stage-near.webp", "thumb": "arc-guns-stage-near-sm.webp"},
+{"group": "Bridge and guns", "title": "Gun position · Platform in profile", "shot": "", "file": "arc-guns-stage-side.webp", "thumb": "arc-guns-stage-side-sm.webp"},
+{"group": "Bridge and guns", "title": "Gun position · Platform from above", "shot": "", "file": "arc-guns-stage-top.webp", "thumb": "arc-guns-stage-top-sm.webp"},
+{"group": "Bridge and guns", "title": "Gun position · Under the platform", "shot": "", "file": "arc-guns-stage-under.webp", "thumb": "arc-guns-stage-under-sm.webp"},
+{"group": "Bridge and guns", "title": "Gun position · Bridge emplacement", "shot": "", "file": "arc-guns-stage.webp", "thumb": "arc-guns-stage-sm.webp"},
+{"group": "Bridge and guns", "title": "Gun position · Gun from above", "shot": "", "file": "arc-guns-top.webp", "thumb": "arc-guns-top-sm.webp"},
+{"group": "Bridge and guns", "title": "Gun position · Carriage trail", "shot": "", "file": "arc-guns-trail.webp", "thumb": "arc-guns-trail-sm.webp"},
+{"group": "Bridge and guns", "title": "Gun position · Carriage wheels", "shot": "", "file": "arc-guns-wheels.webp", "thumb": "arc-guns-wheels-sm.webp"},
+{"group": "Valley", "title": "Riverbank · Trees along the river", "shot": "", "file": "arc-nature-bank-beside.webp", "thumb": "arc-nature-bank-beside-sm.webp"},
+{"group": "Valley", "title": "Riverbank · Ice at the water’s edge", "shot": "", "file": "arc-nature-bank-edge.webp", "thumb": "arc-nature-bank-edge-sm.webp"},
+{"group": "Valley", "title": "Riverbank · Far bank", "shot": "", "file": "arc-nature-bank-far.webp", "thumb": "arc-nature-bank-far-sm.webp"},
+{"group": "Valley", "title": "Riverbank · River from above", "shot": "", "file": "arc-nature-bank-high.webp", "thumb": "arc-nature-bank-high-sm.webp"},
+{"group": "Valley", "title": "Riverbank · At water level", "shot": "", "file": "arc-nature-bank-low.webp", "thumb": "arc-nature-bank-low-sm.webp"},
+{"group": "Valley", "title": "Riverbank · Large ice floes", "shot": "", "file": "arc-nature-floes-big.webp", "thumb": "arc-nature-floes-big-sm.webp"},
+{"group": "Valley", "title": "Riverbank · Drifting ice", "shot": "", "file": "arc-nature-floes.webp", "thumb": "arc-nature-floes-sm.webp"},
+{"group": "Valley", "title": "Riverbank · Rock outcrops", "shot": "", "file": "arc-nature-outcrops.webp", "thumb": "arc-nature-outcrops-sm.webp"},
+{"group": "Valley", "title": "Riverbank · Snow-covered pine", "shot": "", "file": "arc-nature-pine-1-near.webp", "thumb": "arc-nature-pine-1-near-sm.webp"},
+{"group": "Valley", "title": "Riverbank · Sparse pine", "shot": "", "file": "arc-nature-pine-4-near.webp", "thumb": "arc-nature-pine-4-near-sm.webp"},
+{"group": "Valley", "title": "Riverbank · Tree silhouettes", "shot": "", "file": "arc-nature-pines.webp", "thumb": "arc-nature-pines-sm.webp"},
+{"group": "Valley", "title": "Riverbank · Utility pole crossarm", "shot": "", "file": "arc-nature-poles-top.webp", "thumb": "arc-nature-poles-top-sm.webp"},
+{"group": "Valley", "title": "Riverbank · Utility poles", "shot": "", "file": "arc-nature-poles.webp", "thumb": "arc-nature-poles-sm.webp"},
+{"group": "Valley", "title": "Riverbank · Rocks in the snow", "shot": "", "file": "arc-nature-rocks.webp", "thumb": "arc-nature-rocks-sm.webp"},
+{"group": "Valley", "title": "Riverbank · Shore ice", "shot": "", "file": "arc-nature-shore.webp", "thumb": "arc-nature-shore-sm.webp"},
+{"group": "Valley", "title": "Riverbank · Winter shrubs", "shot": "", "file": "arc-nature-shrubs.webp", "thumb": "arc-nature-shrubs-sm.webp"},
+{"group": "Valley", "title": "Riverbank · Bullet splashes", "shot": "", "file": "arc-nature-splash.webp", "thumb": "arc-nature-splash-sm.webp"},
+{"group": "Valley", "title": "Riverbank · Small stand of pines", "shot": "", "file": "arc-nature-wood-40.webp", "thumb": "arc-nature-wood-40-sm.webp"},
+{"group": "Valley", "title": "Riverbank · Forest canopy", "shot": "", "file": "arc-nature-wood-400.webp", "thumb": "arc-nature-wood-400-sm.webp"}
+]</script>
+  </section>
+</main>
+
+<section class="tribute" id="tribute" aria-labelledby="tribute-title">
+  <div class="wrap">
+    <h2 id="tribute-title">For Ensign Jesse L. Brown</h2>
+    <div class="halves">
+      <div>
+        <p>Jesse LeRoy Brown was born in Hattiesburg, Mississippi, in 1926. He was the first African American to complete the U.S. Navy’s basic flight training, and he flew Corsairs with Fighter Squadron 32 from the carrier USS <i>Leyte</i>.</p>
+        <p>On December 4, 1950, Brown’s plane went down near the Chosin Reservoir while he was flying in support of Marines on the ground. His wingman, Tom Hudner, deliberately crash-landed nearby to try to free Brown from the cockpit. Hudner received the Medal of Honor for the rescue attempt.</p>
+        <p>Brown was 24. He was posthumously awarded the Distinguished Flying Cross. His remains were never recovered.</p>
+        <p>Being a Black American, creating a central character based on my cultural history was important. <cite>Frostline</cite> is dedicated to Ensign Jesse L. Brown.</p>
+        <p><a href="https://reagan.blogs.archives.gov/2023/06/21/outstanding-veterans-series-ensign-jesse-brown">Read about him at the National Archives</a></p>
+      </div>
+      <figure>
+        <img src="media/ensign-brown.webp" width="1300" height="1032" loading="lazy" alt="Ensign Jesse L. Brown in the cockpit of his plane, in a cloth flying helmet with goggles pushed up, looking into the camera.">
+        <figcaption>Ensign Jesse L. Brown. U.S. Navy photo.</figcaption>
+      </figure>
+    </div>
+    <div class="halves makers">
+      <h3>Thanks to the crew of <cite>Devotion</cite></h3>
+      <div>
+        <p>My thanks to director J.D. Dillard, cinematographer Erik Messerschmidt, aerial coordinator Kevin LaRosa and the pilots who flew the Corsairs in <cite>Devotion</cite>. The bridge sequence in their film is what got me started on this project.</p>
+        <p>I’d also like to thank visual effects supervisor Brian Connor, the teams at DNEG and Distillery VFX, and everyone else who worked on the film. Fabricio Baessa and Francois Lambert supervised the work at DNEG. <cite>Devotion</cite> is based on the book by Adam Makos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="halves">
+      <p><cite>Frostline</cite> is an experimental short film by Regi Ellis. The mission, pilots and squadron are fictional. The production has no affiliation with the makers of <cite>Devotion</cite>.</p>
+      <p>Manny is Epic Games’ Unreal Engine mannequin. The train uses a few parts from a BlenderKit locomotive. All the footage on this page comes from the production of <cite>Frostline</cite>.</p>
+    </div>
+    <div class="end quiet">
+      <span>Unreal Engine is a trademark of Epic Games. Set in Archivo. <a href="media/three-license.txt">Three.js license</a>.</span>
+      <a href="#top">Back to the top</a>
+    </div>
+  </div>
+</footer>
+
+<dialog id="screen" aria-labelledby="item-title">
+  <div class="screen-bar">
+    <span id="item-info"></span>
+    <a target="_blank" rel="noopener">Open file ↗</a>
+    <button type="button" id="dismiss" autofocus>Close ×</button>
+  </div>
+  <div class="projection">
+    <img alt="">
+    <video hidden playsinline controls preload="none" aria-labelledby="item-title"></video>
+  </div>
+  <div class="screen-base">
+    <button type="button" value="-1">← Previous</button>
+    <div aria-live="polite"><strong id="item-title"></strong><span id="item-index"></span></div>
+    <button type="button" value="1">Next →</button>
+  </div>
+</dialog>
+<dialog id="viewer" aria-label="Enlarged picture">
+  <img alt="">
+  <div><button type="button" value="-1">Previous</button><span aria-live="polite"></span><button type="button" value="1">Next</button><button type="button" value="0">Close</button></div>
+</dialog>
+<dialog id="theater" aria-label="Frostline, the film">
+  <video controls playsinline preload="none" poster="media/top.webp" width="1600" height="670"></video>
+  <button type="button" id="close" aria-label="Close the film"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+</dialog>
+</body>
+</html>
