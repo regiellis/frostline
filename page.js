@@ -219,6 +219,56 @@
     new ResizeObserver(() => { wide = clip.clientWidth; high = clip.clientHeight; draw(); }).observe(clip);
   }
 
+  // The attack in numbers. trace.js, which breakdown.py writes, has them for every second frame, and which shot each frame belongs to. The slider over the rows moves the clip.
+  const trace = document.getElementById('trace'), run = window.TRACE;
+  if (trace && run) {
+    const clip = trace.querySelector('video'), scope = document.createElement('div'), end = run.frames - 1;
+    const count = value => Math.round(value).toLocaleString('en-US');
+    const log = value => Math.log10(value) / Math.log10(2000);
+    const lanes = [
+      ['load', 'G-load on the lead plane', value => value / 3, value => value.toFixed(1) + ' g'],
+      ['rounds', 'Rounds fired', value => value / 95, value => count(value) + ' a second'],
+      ['away', 'Camera to plane, log scale', log, value => (value < 10 ? value.toFixed(1) : count(value)) + ' m'],
+      ['engines', 'Engine level in the mix', value => (value + 46) / 36, value => '\u2212' + count(-value) + ' dB']
+    ];
+    scope.className = 'scope';
+    scope.innerHTML = '<p><b></b><span></span></p><div class="lanes"><div class="cuts" aria-hidden="true"></div>' +
+      lanes.map(([, name]) => '<div class="lane"><div>' + name + '<b></b></div><svg viewBox="0 0 ' + end + ' 100" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke"/></svg></div>').join('') +
+      '<span class="head"></span><input type="range" min="0" max="' + end + '" step="1" aria-label="Move through the attack"></div>';
+    trace.querySelector('.film').after(scope);
+    const rows = [...scope.querySelectorAll('.lane')], slide = scope.querySelector('input'), shotAt = frame => run.shots.findLast(([from]) => from <= frame);
+    scope.querySelector('.cuts').innerHTML = run.shots.slice(1).map(([from]) => '<i style="left:' + from * 100 / end + '%"></i>').join('');
+    lanes.forEach(([key, , high], n) => {
+      // Each shot is a line of its own, because nothing carries over a cut.
+      const lines = run.shots.map(([from], k) => {
+        const to = run.shots[k + 1]?.[0] ?? run.frames, points = [];
+        for (let i = Math.ceil(from / run.every); i * run.every < to; i++) points.push(i * run.every + ' ' + (100 - 100 * Math.max(0, Math.min(1, high(run[key][i])))).toFixed(1));
+        return 'M' + points.join('L');
+      });
+      rows[n].querySelector('path').setAttribute('d', lines.join(''));
+    });
+    const mark = () => {
+      const frame = clip.readyState > 1 ? Math.min(end, Math.floor(clip.currentTime * 24 + .01)) : run.poster, shot = shotAt(frame);
+      scope.querySelector('p b').textContent = 'Shot ' + shot[1];
+      scope.querySelector('p span').textContent = shot[2] + ' mm lens';
+      scope.querySelector('.head').style.left = frame * 100 / end + '%';
+      slide.value = frame;
+      slide.setAttribute('aria-valuetext', 'Shot ' + shot[1] + ', ' + (frame / 24).toFixed(1) + ' seconds');
+      lanes.forEach(([key, , , words], n) => { rows[n].querySelector('b').textContent = words(run[key][Math.floor(frame / run.every)]); });
+    };
+    const follow = () => { mark(); if (!clip.paused) requestAnimationFrame(follow); };
+    clip.addEventListener('play', follow);
+    for (const event of ['seeked', 'loadeddata']) clip.addEventListener(event, mark);
+    slide.oninput = () => {
+      const frame = Number(slide.value);
+      clip.held = true;
+      clip.pause();
+      if (clip.readyState === 0) clip.preload = 'auto';
+      clip.currentTime = (frame + .5) / 24;
+    };
+    mark();
+  }
+
   // Two pictures of one frame. Drag anywhere on them. The slider underneath is for the keyboard.
   for (const pair of document.querySelectorAll('.ab')) {
     const slide = pair.querySelector('input'), surface = document.createElement('div');

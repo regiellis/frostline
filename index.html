@@ -7,9 +7,9 @@
   <meta name="theme-color" content="#0c161d">
   <title>Frostline, an experimental short film in Unreal Engine · Regi Ellis</title>
   <meta name="author" content="Regi Ellis">
-  <meta name="description" content="Two Corsairs attack a railway bridge in Korea in the winter of 1950. Watch Frostline and go behind the scenes with director Regi Ellis as he explains how he filmed the aerial sequences in Unreal Engine 5.9.">
+  <meta name="description" content="Frostline is a short film and a case study in agent-assisted virtual production. Watch two Corsairs attack a railroad bridge in Korea in the winter of 1950, then see how director Regi Ellis made it in Unreal Engine 5.9.">
   <meta property="og:title" content="Frostline">
-  <meta property="og:description" content="Watch Frostline and go behind the scenes with director Regi Ellis as he explains how he filmed the aerial sequences in Unreal Engine 5.9.">
+  <meta property="og:description" content="A short film and a case study in agent-assisted virtual production, made in Unreal Engine 5.9 by director Regi Ellis.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://regiellis.github.io/frostline/">
   <meta property="og:image" content="https://regiellis.github.io/frostline/media/formation.webp">
@@ -20,6 +20,7 @@
   <link rel="preload" as="image" href="media/formation.webp">
   <link rel="stylesheet" href="page.css">
   <script defer src="media/graphs.js"></script>
+  <script defer src="media/trace.js"></script>
   <script defer src="page.js"></script>
   <script defer src="media/three.js"></script>
   <script defer src="media/sky.js"></script>
@@ -34,25 +35,52 @@
       <a href="#top">The film</a>
       <details id="chapters">
         <summary>Behind the scenes <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></summary>
-        <ol>
-          <li><a href="#story">Director’s note</a></li>
-          <li><a href="#shotlist">All 54 shots</a></li>
-          <li><a href="#versions">Flying the valley</a></li>
-          <li><a href="#approach">The approach</a></li>
-          <li><a href="#breakdowns">Shot breakdowns</a></li>
-          <li><a href="#compare">Before and after</a></li>
-          <li><a href="#lens">The lens</a></li>
-          <li><a href="#grade">Color grade</a></li>
-          <li><a href="#people">The performances</a></li>
-          <li><a href="#look">Style frames</a></li>
-          <li><a href="#unreal">Inside Unreal</a></li>
-          <li><a href="#models">The models</a></li>
-          <li><a href="#review">Reviewing the cut</a></li>
-          <li><a href="#sound">Sound and score</a></li>
-          <li><a href="#production">AI and production</a></li>
-          <li><a href="#archive">Production archive</a></li>
-          <li><a href="#tribute">Jesse L. Brown</a></li>
-        </ol>
+        <div class="chapters">
+          <div role="group" aria-labelledby="group-1">
+            <p id="group-1">The film</p>
+            <ol>
+              <li><a href="#story">Director’s note</a></li>
+              <li><a href="#shotlist">All 54 shots</a></li>
+            </ol>
+          </div>
+          <div role="group" aria-labelledby="group-2">
+            <p id="group-2">Cinematography</p>
+            <ol>
+              <li><a href="#versions">Flying the valley</a></li>
+              <li><a href="#approach">The approach</a></li>
+              <li><a href="#breakdowns">Shot breakdowns</a></li>
+              <li><a href="#compare">Before and after</a></li>
+              <li><a href="#lens">The lens</a></li>
+              <li><a href="#grade">Color grade</a></li>
+              <li><a href="#look">Style frames</a></li>
+            </ol>
+          </div>
+          <div role="group" aria-labelledby="group-3">
+            <p id="group-3">Production</p>
+            <ol>
+              <li><a href="#people">The performances</a></li>
+              <li><a href="#models">The models</a></li>
+              <li><a href="#sound">Sound and score</a></li>
+            </ol>
+          </div>
+          <div role="group" aria-labelledby="group-4">
+            <p id="group-4">The workflow</p>
+            <ol>
+              <li><a href="#unreal">Inside Unreal</a></li>
+              <li><a href="#production">AI and production</a></li>
+              <li><a href="#pipeline">The pipeline</a></li>
+              <li><a href="#review">Reviewing the cut</a></li>
+              <li><a href="#retrospective">Looking back</a></li>
+            </ol>
+          </div>
+          <div role="group" aria-labelledby="group-5">
+            <p id="group-5">Archive and tribute</p>
+            <ol>
+              <li><a href="#archive">Production archive</a></li>
+              <li><a href="#tribute">Jesse L. Brown</a></li>
+            </ol>
+          </div>
+        </div>
       </details>
       <a href="#shotlist">Shot index</a>
       <a href="#archive">Archive</a>
@@ -457,6 +485,44 @@
     </div>
   </section>
 
+  <section id="look" aria-labelledby="look-title">
+    <div class="wrap across">
+      <h2 id="look-title">Finding the look</h2>
+      <p>The visual target was real-world proportions with a painterly finish. Before lighting the valley, I ran a single rough-cut frame through three visual styles across three image models. Nano Banana 3 nailed the painted look, while Seedream’s heavier cloud cover became the reference for the sky.</p>
+    </div>
+    <div class="wrap tried">
+      <span class="none"></span><span>Nano Banana 3</span><span>Qwen</span><span>Seedream 5.5</span>
+      <span class="row">Painted</span>
+      <figure class="kept"><img src="media/look-painted-banana.webp" width="760" height="317" loading="lazy" alt="Two Corsairs fly at the bridge, painted, by Nano Banana 3."><figcaption>Selected style</figcaption></figure>
+      <figure><img src="media/look-painted-qwen.webp" width="760" height="317" loading="lazy" alt="Two Corsairs fly at the bridge, painted, by Qwen."></figure>
+      <figure><img src="media/look-painted-seedream.webp" width="760" height="317" loading="lazy" alt="Two Corsairs fly at the bridge, painted, by Seedream 5.5."></figure>
+      <span class="row">Graphic</span>
+      <figure><img src="media/look-graphic-banana.webp" width="760" height="317" loading="lazy" alt="Two Corsairs fly at the bridge, graphic, by Nano Banana 3."></figure>
+      <figure><img src="media/look-graphic-qwen.webp" width="760" height="317" loading="lazy" alt="Two Corsairs fly at the bridge, graphic, by Qwen."></figure>
+      <figure><img src="media/look-graphic-seedream.webp" width="760" height="317" loading="lazy" alt="Two Corsairs fly at the bridge, graphic, by Seedream 5.5."></figure>
+      <span class="row">Grounded</span>
+      <figure><img src="media/look-grounded-banana.webp" width="760" height="317" loading="lazy" alt="Two Corsairs fly at the bridge, grounded, by Nano Banana 3."></figure>
+      <figure><img src="media/look-grounded-qwen.webp" width="760" height="317" loading="lazy" alt="Two Corsairs fly at the bridge, grounded, by Qwen."></figure>
+      <figure><img src="media/look-grounded-seedream.webp" width="760" height="317" loading="lazy" alt="Two Corsairs fly at the bridge, grounded, by Seedream 5.5."></figure>
+    </div>
+    <div class="wrap lead">
+      <h3>From the painting to the film</h3>
+      <p>With the look locked, rough-cut frames were painted over to establish lighting targets for the rest of the film. Below are those style frames alongside the final Unreal renders.</p>
+    </div>
+    <div class="ab" data-ab="style">
+      <img class="back" src="media/style-high-film.webp" width="1920" height="804" loading="lazy" alt="The same shot in the film.">
+      <img class="over" src="media/style-high.webp" width="1920" height="804" loading="lazy" alt="A painting of two Corsairs over heavy cloud.">
+      <span class="tag left">Style frame</span><span class="tag right">The film</span>
+      <input type="range" min="0" max="100" value="50" aria-label="How much of the style frame to show">
+    </div>
+    <div class="wrap places" role="group" aria-label="Choose a comparison" data-for="style" hidden>
+      <button type="button" aria-pressed="true" data-cut="50" data-over="style-high" data-back="style-high-film" data-over-alt="A painting of two Corsairs over heavy cloud." data-back-alt="The same shot in the film.">Over the clouds</button>
+      <button type="button" aria-pressed="false" data-cut="50" data-over="style-run" data-back="style-run-film" data-over-alt="A painting of the run at the bridge." data-back-alt="The same shot in the film.">The run</button>
+      <button type="button" aria-pressed="false" data-cut="50" data-over="style-bridge" data-back="style-bridge-film" data-over-alt="A painting of rockets bursting on the train." data-back-alt="The same shot in the film.">The hits</button>
+      <button type="button" aria-pressed="false" data-cut="48" data-over="style-blast" data-back="style-blast-film" data-over-alt="A painting of a fireball over the bridge." data-back-alt="The same shot in the film.">The explosion</button>
+    </div>
+  </section>
+
   <section id="people" aria-labelledby="people-title">
     <div class="panorama sky">
       <img loading="lazy" src="media/cockpit.webp" width="1920" height="804" alt="">
@@ -613,67 +679,6 @@
     </figure>
   </section>
 
-  <section id="look" aria-labelledby="look-title">
-    <div class="wrap across">
-      <h2 id="look-title">Finding the look</h2>
-      <p>The visual target was real-world proportions with a painterly finish. Before lighting the valley, I ran a single rough-cut frame through three visual styles across three image models. Nano Banana 3 nailed the painted look, while Seedream’s heavier cloud cover became the reference for the sky.</p>
-    </div>
-    <div class="wrap tried">
-      <span class="none"></span><span>Nano Banana 3</span><span>Qwen</span><span>Seedream 5.5</span>
-      <span class="row">Painted</span>
-      <figure class="kept"><img src="media/look-painted-banana.webp" width="760" height="317" loading="lazy" alt="Two Corsairs fly at the bridge, painted, by Nano Banana 3."><figcaption>Selected style</figcaption></figure>
-      <figure><img src="media/look-painted-qwen.webp" width="760" height="317" loading="lazy" alt="Two Corsairs fly at the bridge, painted, by Qwen."></figure>
-      <figure><img src="media/look-painted-seedream.webp" width="760" height="317" loading="lazy" alt="Two Corsairs fly at the bridge, painted, by Seedream 5.5."></figure>
-      <span class="row">Graphic</span>
-      <figure><img src="media/look-graphic-banana.webp" width="760" height="317" loading="lazy" alt="Two Corsairs fly at the bridge, graphic, by Nano Banana 3."></figure>
-      <figure><img src="media/look-graphic-qwen.webp" width="760" height="317" loading="lazy" alt="Two Corsairs fly at the bridge, graphic, by Qwen."></figure>
-      <figure><img src="media/look-graphic-seedream.webp" width="760" height="317" loading="lazy" alt="Two Corsairs fly at the bridge, graphic, by Seedream 5.5."></figure>
-      <span class="row">Grounded</span>
-      <figure><img src="media/look-grounded-banana.webp" width="760" height="317" loading="lazy" alt="Two Corsairs fly at the bridge, grounded, by Nano Banana 3."></figure>
-      <figure><img src="media/look-grounded-qwen.webp" width="760" height="317" loading="lazy" alt="Two Corsairs fly at the bridge, grounded, by Qwen."></figure>
-      <figure><img src="media/look-grounded-seedream.webp" width="760" height="317" loading="lazy" alt="Two Corsairs fly at the bridge, grounded, by Seedream 5.5."></figure>
-    </div>
-    <div class="wrap lead">
-      <h3>From the painting to the film</h3>
-      <p>With the look locked, rough-cut frames were painted over to establish lighting targets for the rest of the film. Below are those style frames alongside the final Unreal renders.</p>
-    </div>
-    <div class="ab" data-ab="style">
-      <img class="back" src="media/style-high-film.webp" width="1920" height="804" loading="lazy" alt="The same shot in the film.">
-      <img class="over" src="media/style-high.webp" width="1920" height="804" loading="lazy" alt="A painting of two Corsairs over heavy cloud.">
-      <span class="tag left">Style frame</span><span class="tag right">The film</span>
-      <input type="range" min="0" max="100" value="50" aria-label="How much of the style frame to show">
-    </div>
-    <div class="wrap places" role="group" aria-label="Choose a comparison" data-for="style" hidden>
-      <button type="button" aria-pressed="true" data-cut="50" data-over="style-high" data-back="style-high-film" data-over-alt="A painting of two Corsairs over heavy cloud." data-back-alt="The same shot in the film.">Over the clouds</button>
-      <button type="button" aria-pressed="false" data-cut="50" data-over="style-run" data-back="style-run-film" data-over-alt="A painting of the run at the bridge." data-back-alt="The same shot in the film.">The run</button>
-      <button type="button" aria-pressed="false" data-cut="50" data-over="style-bridge" data-back="style-bridge-film" data-over-alt="A painting of rockets bursting on the train." data-back-alt="The same shot in the film.">The hits</button>
-      <button type="button" aria-pressed="false" data-cut="48" data-over="style-blast" data-back="style-blast-film" data-over-alt="A painting of a fireball over the bridge." data-back-alt="The same shot in the film.">The explosion</button>
-    </div>
-  </section>
-
-  <section id="unreal" aria-labelledby="unreal-title">
-    <div class="wrap lead">
-      <h2 id="unreal-title">Inside Unreal</h2>
-      <div>
-        <p>Most of the film plays out across three continuous flight passes inside one Unreal level: the dive and pull-out, the river run, and the bridge attack. Cutting from the cockpit to the riverbank usually means viewing the exact same animation from a different camera.</p>
-        <p>The level holds 2,057 actors. Giving each of the 54 shots its own sequence let me open any moment in Sequencer for frame-accurate tweaks.</p>
-      </div>
-    </div>
-    <figure class="breakdown graph" data-graph="valley">
-      <div class="film">
-        <video src="media/graph-valley.mp4" poster="media/graph-valley.webp" muted loop playsinline preload="none" width="1600" height="750" aria-label="A 3D map of the valley. The flight path runs from above the clouds to the bridge, and a red frame marks the camera of each shot."></video>
-        <button class="pause" type="button" data-name="the map of the valley" hidden></button>
-      </div>
-      <figcaption class="wrap note">The flight path through the valley. Each red frame is a camera.</figcaption>
-    </figure>
-    <div class="wrap editor">
-      <figure class="whole-row"><a href="media/editor-film.webp" aria-label="Open this picture full size"><img src="media/editor-film.webp" width="2200" height="1238" loading="lazy" alt="The Unreal editor with two Corsairs over river ice in the viewport and every shot of the film on the timeline below."></a><figcaption class="note">Shot 016 in Unreal’s Sequencer.</figcaption></figure>
-      <figure><a href="media/editor-cameras.webp" aria-label="Open this picture full size"><img src="media/editor-cameras.webp" width="1800" height="1012" loading="lazy" alt="A Corsair from outside with film cameras fixed to its body. A small window shows what one of them sees: Manny in the cockpit."></a><figcaption class="note">The cockpit cameras are attached to the plane. The inset shows the view from the selected camera.</figcaption></figure>
-      <figure><a href="media/editor-falls.webp" aria-label="Open this picture full size"><img src="media/editor-falls.webp" width="1800" height="1012" loading="lazy" alt="The broken bridge in the editor viewport, with the shot’s timeline below."></a><figcaption class="note">The sequence for this shot of the collapse has 787 tracks.</figcaption></figure>
-      <figure class="whole-row"><a href="media/editor-river.webp" aria-label="Open this picture full size"><img src="media/editor-river.webp" width="1300" height="550" loading="lazy" alt="A graph of connected nodes that makes the river’s surface."></a><figcaption class="note">The material graph for the water, ice and reflections.</figcaption></figure>
-    </div>
-  </section>
-
   <section id="models" aria-labelledby="models-title">
     <div class="wrap lead">
       <h2 id="models-title">The models</h2>
@@ -721,6 +726,159 @@
       <button type="button" aria-pressed="false" data-cut="50" data-over="model-platform-gray" data-back="model-platform" data-over-alt="A gun platform beside the bridge in plain gray." data-back-alt="The same platform in weathered planks.">The gun platform</button>
       <button type="button" aria-pressed="false" data-cut="50" data-over="model-torn-gray" data-back="model-torn" data-over-alt="A torn end of the bridge in plain gray." data-back-alt="The same torn end in rusted steel.">The broken span</button>
     </div>
+    </div>
+  </section>
+
+  <section id="sound" aria-labelledby="sound-title">
+    <div class="panorama sky">
+      <img loading="lazy" src="media/home.webp" width="1920" height="804" alt="">
+      <div class="wrap"><p class="stamp">Sound and score</p><h2 id="sound-title">Mixing the attack</h2></div>
+    </div>
+    <div class="wrap prose">
+      <div>
+        <p>In the first sound mix, the Corsairs sounded more like chainsaws than warbirds. The breathing inside the pilot’s oxygen mask worked, so I kept it and rebuilt the engine tracks—pushing them harder in the dive and again as the planes pull up over the bridge.</p>
+        <p>Spatial data from Unreal—exact positions of planes, guns, and cameras—drove the mix for every shot, right down to tracer rounds snapping past the lens. Toggle the individual tracks below.</p>
+      </div>
+    </div>
+    <div class="wrap soundtrack">
+      <video id="mix" controls playsinline preload="none" width="1120" height="470" poster="media/final-run.webp" src="media/mix.mp4" aria-label="The run to the bridge with selectable sound tracks"></video>
+      <div class="places" role="group" aria-label="Choose a soundtrack">
+        <button type="button" aria-pressed="true" data-audio="media/mix.mp4">Full mix</button>
+        <button type="button" aria-pressed="false" data-audio="media/engines.mp4">Engines</button>
+        <button type="button" aria-pressed="false" data-audio="media/effects.mp4">Guns and impacts</button>
+        <button type="button" aria-pressed="false" data-audio="media/score.mp4">Score</button>
+        <button type="button" aria-pressed="false" data-audio="media/radio.mp4">Closing radio call</button>
+      </div>
+      <p class="track-note" aria-live="polite">The bridge attack with all tracks playing.</p>
+    </div>
+    <figure class="breakdown graph" data-graph="sound">
+      <div class="film">
+        <video src="media/graph-sound.mp4" poster="media/graph-sound.webp" muted loop playsinline preload="none" width="1600" height="750" aria-label="A 3D graph of the sound during the attack. Rows of bars for the score, air, engines, guns and impacts rise and fall as the scene plays behind them."></video>
+        <button class="pause" type="button" data-name="the graph of the sound" hidden></button>
+      </div>
+      <figcaption class="wrap note">The sound tracks for the attack. Taller bars are louder, and each row has its own scale.</figcaption>
+    </figure>
+    <div class="wrap lead">
+      <h3>Casting the pilot</h3>
+      <p>The lead pilot speaks just twice: acknowledging clearance, and reporting the hit. Here are four ElevenLabs voices tested with oxygen-mask and radio processing baked in.</p>
+    </div>
+    <div class="wrap soundtrack">
+      <video id="casting" controls playsinline preload="none" width="960" height="402" poster="media/clouds.webp" src="media/casting.mp4" aria-label="Four voice tests for the lead pilot"></video>
+      <div class="places" role="group" aria-label="Play a voice test">
+        <button type="button" data-voice="0" aria-pressed="true">Voice A</button>
+        <button type="button" data-voice="22.5" aria-pressed="false">Voice B</button>
+        <button type="button" data-voice="45" aria-pressed="false">Voice C</button>
+        <button type="button" data-voice="67.5" aria-pressed="false">Voice D</button>
+      </div>
+    </div>
+    <div class="wrap prose">
+      <p>None of them landed. The delivery felt flat and overwritten, and the pilot sounded too much like Command. Stripping the script down to bare radio essentials, I recorded his two lines myself.</p>
+      <p>Command’s voice remains ElevenLabs. After reworking the opening call and cutting a second transmission over the wreckage, the first voice you hear after the blast is the pilot’s.</p>
+    </div>
+    <div class="wrap lead">
+      <h3>The flight home</h3>
+      <p>The score drops out over the wreckage, giving the pilots a quiet climb home. Because the final cut ran 24 seconds longer than the music, looping four bars earlier in the piece bridged the gap—letting the closing shot breathe for a full ten seconds.</p>
+    </div>
+  </section>
+
+  <section id="unreal" aria-labelledby="unreal-title">
+    <div class="wrap lead">
+      <h2 id="unreal-title">Inside Unreal</h2>
+      <div>
+        <p>Most of the film plays out across three continuous flight passes inside one Unreal level: the dive and pull-out, the river run, and the bridge attack. Cutting from the cockpit to the riverbank usually means viewing the exact same animation from a different camera.</p>
+        <p>The level holds 2,057 actors. Giving each of the 54 shots its own sequence let me open any moment in Sequencer for frame-accurate tweaks.</p>
+      </div>
+    </div>
+    <figure class="breakdown graph" data-graph="valley">
+      <div class="film">
+        <video src="media/graph-valley.mp4" poster="media/graph-valley.webp" muted loop playsinline preload="none" width="1600" height="750" aria-label="A 3D map of the valley. The flight path runs from above the clouds to the bridge, and a red frame marks the camera of each shot."></video>
+        <button class="pause" type="button" data-name="the map of the valley" hidden></button>
+      </div>
+      <figcaption class="wrap note">The flight path through the valley. Each red frame is a camera.</figcaption>
+    </figure>
+    <div class="wrap editor">
+      <figure class="whole-row"><a href="media/editor-film.webp" aria-label="Open this picture full size"><img src="media/editor-film.webp" width="2200" height="1238" loading="lazy" alt="The Unreal editor with two Corsairs over river ice in the viewport and every shot of the film on the timeline below."></a><figcaption class="note">Shot 016 in Unreal’s Sequencer.</figcaption></figure>
+      <figure><a href="media/editor-cameras.webp" aria-label="Open this picture full size"><img src="media/editor-cameras.webp" width="1800" height="1012" loading="lazy" alt="A Corsair from outside with film cameras fixed to its body. A small window shows what one of them sees: Manny in the cockpit."></a><figcaption class="note">The cockpit cameras are attached to the plane. The inset shows the view from the selected camera.</figcaption></figure>
+      <figure><a href="media/editor-falls.webp" aria-label="Open this picture full size"><img src="media/editor-falls.webp" width="1800" height="1012" loading="lazy" alt="The broken bridge in the editor viewport, with the shot’s timeline below."></a><figcaption class="note">The sequence for this shot of the collapse has 787 tracks.</figcaption></figure>
+      <figure class="whole-row"><a href="media/editor-river.webp" aria-label="Open this picture full size"><img src="media/editor-river.webp" width="1300" height="550" loading="lazy" alt="A graph of connected nodes that makes the river’s surface."></a><figcaption class="note">The material graph for the water, ice and reflections.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="production" aria-labelledby="production-title">
+    <div class="wrap lead">
+      <h2 id="production-title">How I used AI</h2>
+      <div>
+        <p><cite>Frostline</cite> was directed alongside a crew of AI agents. Claude Code wrote the scripts that assembled the Unreal level and Blender models, while Codex audited each cut against the visual references.</p>
+        <p>Everything was tied to the flight data. Adjusting the dive pull-out automatically updated every mounted camera and shifted the engine audio to match—one change, re-run the scripts, and watch the updated cut with sound.</p>
+        <p>The entire film was edited that way before touching final assets or lighting. Later, LTX handled character performances and select fire effects across 17 of the 54 shots.</p>
+      </div>
+    </div>
+    <figure class="breakdown graph" id="once" data-graph="once">
+      <div class="film">
+        <video src="media/graph-once.mp4" poster="media/graph-once.webp" muted loop playsinline preload="none" width="1600" height="750" aria-label="A 3D graph of two pull-outs. The curve sinks from the first version to the gentler one in the film, and the cameras of shots 009, 010 and 012 move with it."></video>
+        <button class="pause" type="button" data-name="the graph of the change" hidden></button>
+      </div>
+      <figcaption class="wrap note">Changing the pull-out from 4.9 g to 3.7 g. The cameras move with the flight path.</figcaption>
+    </figure>
+    <div class="wrap">
+      <dl class="tools">
+        <div><dt>Unreal Engine 5.9</dt><dd>Lumen lighting, Sequencer editing, and Movie Render Graph output.</dd></div>
+        <div><dt>Claude Code</dt><dd>Scripted the Unreal level, Blender assets, flight physics, camera rigs, and spatial sound mix.</dd></div>
+        <div><dt>Codex</dt><dd>Audited each cut against style references to flag continuity and visual errors.</dd></div>
+        <div><dt>Blender</dt><dd>Modeled the aircraft, bridge, train, and guns, and simulated the 344-piece bridge collapse.</dd></div>
+        <div><dt>Nano Banana 3 and Qwen</dt><dd>Generated style frames, character sheets, and LTX starting frames.</dd></div>
+        <div><dt>LTX 2.5</dt><dd>Ran locally in ComfyUI on a second PC for pilot close-ups, gun crews, and fire effects.</dd></div>
+        <div><dt>ElevenLabs</dt><dd>Generated sound effects, Command’s radio voice, and the original score.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="pipeline" aria-labelledby="pipeline-title">
+    <div class="wrap across">
+      <h2 id="pipeline-title">The pipeline</h2>
+      <div>
+        <p>The flight paths, cameras and shot order are written down outside Unreal, in a few Python files. The level, the animation, the gunfire and the sound mix are all built from those files, so a change to one shot reaches everything that depends on it.</p>
+        <p>The chart below covers 35 seconds of the attack. When the film cuts closer to a plane, the engine gets louder at the cut.</p>
+      </div>
+    </div>
+    <figure class="wrap trace" id="trace">
+      <div class="film">
+        <video src="media/mix.mp4" poster="media/trace.webp" muted loop playsinline preload="none" width="1120" height="470" aria-label="The run to the bridge, the rockets and the blast."></video>
+        <button class="pause" type="button" data-name="the attack" hidden></button>
+      </div>
+      <figcaption class="note">G-load and gunfire come from the flight files, distance from the camera of each shot, and engine level from the finished mix. Drag across the chart to move through the film.</figcaption>
+    </figure>
+    <div class="wrap told-steps">
+      <div>
+        <h3>Building the scene</h3>
+        <p>Unreal runs in the background while scripts place every model, light and camera. Each shot gets two sequences, one for the planes and the camera and one for the gunfire, crew and wreckage.</p>
+        <p>I can still open any of them and work by hand. The scripts skip a sequence I’ve changed, and they leave anything already in the level where it is.</p>
+      </div>
+      <div>
+        <h3>Flying the planes</h3>
+        <p>The planes are flown, not keyed. A simulated pilot moves the stick, and the roll, the nose and the flight path each follow a little later. The top roll rate comes from a 1947 NACA report on the F4U-4, and the rest was tuned by eye.</p>
+        <p>The camera for <a href="#dive">the dive</a> is mounted on a third simulated plane, so it rolls and falls with the same weight as the other two.</p>
+      </div>
+      <div>
+        <h3>Checking the flight</h3>
+        <p>Before Unreal opens, a script flies the whole film in about 20 seconds. It fails if a plane pulls more than 5.6 g, if the wings come within 40 centimeters of touching, or if a camera drops to less than a meter above the water.</p>
+        <p>A second script reads the finished sequences back out of Unreal and compares them with the flight.</p>
+      </div>
+      <div>
+        <h3>Rendering one shot</h3>
+        <p>A correction only renders the shots it touches. Unreal draws them offscreen and a script puts the new frames into the film. If a shot has changed length, every frame after it is renumbered.</p>
+        <p>The script then cuts a short clip of the change with a second of film on either side. That clip is what I review.</p>
+      </div>
+      <div>
+        <h3>Placing the sound</h3>
+        <p>The mix reads the same files. For every shot it works out how far each plane is from the camera and on which side, then delays the engine by the time the sound takes to get there. That delay is what bends the pitch as a plane passes.</p>
+        <p>Breathing, switches and footsteps are tied to a shot number, so they move when the cut does.</p>
+      </div>
+      <div>
+        <h3>What carries over</h3>
+        <p>The code that builds materials, puts new frames into a film and reads my review marks moved to the next project with few changes. So did the steps that turn a mannequin’s performance into a finished one.</p>
+        <p>The flight simulation, the gunfire and the falling bridge were written for <cite>Frostline</cite> and stay with it as a reference.</p>
+      </div>
     </div>
   </section>
 
@@ -779,88 +937,55 @@
       </dl>
       <p class="limits">Full-film renders took over an hour, so I updated the render script to rebuild only modified shots—cutting turnaround on the throttle shot to two minutes.</p>
     </div>
-  </section>
-
-  <section id="sound" aria-labelledby="sound-title">
-    <div class="panorama sky">
-      <img loading="lazy" src="media/home.webp" width="1920" height="804" alt="">
-      <div class="wrap"><p class="stamp">Sound and score</p><h2 id="sound-title">Mixing the attack</h2></div>
+    <div class="wrap lead follow">
+      <h3>Five review rounds</h3>
+      <p>These reviews came between version 7 and version 15, the final cut.</p>
     </div>
-    <div class="wrap prose">
-      <div>
-        <p>In the first sound mix, the Corsairs sounded more like chainsaws than warbirds. The breathing inside the pilot’s oxygen mask worked, so I kept it and rebuilt the engine tracks—pushing them harder in the dive and again as the planes pull up over the bridge.</p>
-        <p>Spatial data from Unreal—exact positions of planes, guns, and cameras—drove the mix for every shot, right down to tracer rounds snapping past the lens. Toggle the individual tracks below.</p>
-      </div>
-    </div>
-    <div class="wrap soundtrack">
-      <video id="mix" controls playsinline preload="none" width="1120" height="470" poster="media/final-run.webp" src="media/mix.mp4" aria-label="The run to the bridge with selectable sound tracks"></video>
-      <div class="places" role="group" aria-label="Choose a soundtrack">
-        <button type="button" aria-pressed="true" data-audio="media/mix.mp4">Full mix</button>
-        <button type="button" aria-pressed="false" data-audio="media/engines.mp4">Engines</button>
-        <button type="button" aria-pressed="false" data-audio="media/effects.mp4">Guns and impacts</button>
-        <button type="button" aria-pressed="false" data-audio="media/score.mp4">Score</button>
-        <button type="button" aria-pressed="false" data-audio="media/radio.mp4">Closing radio call</button>
-      </div>
-      <p class="track-note" aria-live="polite">The bridge attack with all tracks playing.</p>
-    </div>
-    <figure class="breakdown graph" data-graph="sound">
-      <div class="film">
-        <video src="media/graph-sound.mp4" poster="media/graph-sound.webp" muted loop playsinline preload="none" width="1600" height="750" aria-label="A 3D graph of the sound during the attack. Rows of bars for the score, air, engines, guns and impacts rise and fall as the scene plays behind them."></video>
-        <button class="pause" type="button" data-name="the graph of the sound" hidden></button>
-      </div>
-      <figcaption class="wrap note">The sound tracks for the attack. Taller bars are louder, and each row has its own scale.</figcaption>
-    </figure>
-    <div class="wrap lead">
-      <h3>Casting the pilot</h3>
-      <p>The lead pilot speaks just twice: acknowledging clearance, and reporting the hit. Here are four ElevenLabs voices tested with oxygen-mask and radio processing baked in.</p>
-    </div>
-    <div class="wrap soundtrack">
-      <video id="casting" controls playsinline preload="none" width="960" height="402" poster="media/clouds.webp" src="media/casting.mp4" aria-label="Four voice tests for the lead pilot"></video>
-      <div class="places" role="group" aria-label="Play a voice test">
-        <button type="button" data-voice="0" aria-pressed="true">Voice A</button>
-        <button type="button" data-voice="22.5" aria-pressed="false">Voice B</button>
-        <button type="button" data-voice="45" aria-pressed="false">Voice C</button>
-        <button type="button" data-voice="67.5" aria-pressed="false">Voice D</button>
-      </div>
-    </div>
-    <div class="wrap prose">
-      <p>None of them landed. The delivery felt flat and overwritten, and the pilot sounded too much like Command. Stripping the script down to bare radio essentials, I recorded his two lines myself.</p>
-      <p>Command’s voice remains ElevenLabs. After reworking the opening call and cutting a second transmission over the wreckage, the first voice you hear after the blast is the pilot’s.</p>
-    </div>
-    <div class="wrap lead">
-      <h3>The flight home</h3>
-      <p>The score drops out over the wreckage, giving the pilots a quiet climb home. Because the final cut ran 24 seconds longer than the music, looping four bars earlier in the piece bridged the gap—letting the closing shot breathe for a full ten seconds.</p>
-    </div>
-  </section>
-
-  <section id="production" aria-labelledby="production-title">
-    <div class="wrap lead">
-      <h2 id="production-title">How I used AI</h2>
-      <div>
-        <p><cite>Frostline</cite> was directed alongside a crew of AI agents. Claude Code wrote the scripts that assembled the Unreal level and Blender models, while Codex audited each cut against the visual references.</p>
-        <p>Everything was tied to the flight data. Adjusting the dive pull-out automatically updated every mounted camera and shifted the engine audio to match—one change, re-run the scripts, and watch the updated cut with sound.</p>
-        <p>The entire film was edited that way before touching final assets or lighting. Later, LTX handled character performances and select fire effects across 17 of the 54 shots.</p>
-      </div>
-    </div>
-    <figure class="breakdown graph" data-graph="once">
-      <div class="film">
-        <video src="media/graph-once.mp4" poster="media/graph-once.webp" muted loop playsinline preload="none" width="1600" height="750" aria-label="A 3D graph of two pull-outs. The curve sinks from the first version to the gentler one in the film, and the cameras of shots 009, 010 and 012 move with it."></video>
-        <button class="pause" type="button" data-name="the graph of the change" hidden></button>
-      </div>
-      <figcaption class="wrap note">Changing the pull-out from 4.9 g to 3.7 g. The cameras move with the flight path.</figcaption>
-    </figure>
     <div class="wrap">
-      <dl class="tools">
-        <div><dt>Unreal Engine 5.9</dt><dd>Lumen lighting, Sequencer editing, and Movie Render Graph output.</dd></div>
-        <div><dt>Claude Code</dt><dd>Scripted the Unreal level, Blender assets, flight physics, camera rigs, and spatial sound mix.</dd></div>
-        <div><dt>Codex</dt><dd>Audited each cut against style references to flag continuity and visual errors.</dd></div>
-        <div><dt>Blender</dt><dd>Modeled the aircraft, bridge, train, and guns, and simulated the 344-piece bridge collapse.</dd></div>
-        <div><dt>Nano Banana 3 and Qwen</dt><dd>Generated style frames, character sheets, and LTX starting frames.</dd></div>
-        <div><dt>LTX 2.5</dt><dd>Ran locally in ComfyUI on a second PC for pilot close-ups, gun crews, and fire effects.</dd></div>
-        <div><dt>ElevenLabs</dt><dd>Generated sound effects, Command’s radio voice, and the original score.</dd></div>
-      </dl>
+      <table class="rounds">
+        <thead><tr><th scope="col">Cut</th><th scope="col">Reviewed by</th><th scope="col">Notes</th><th scope="col">What came up</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Version 7</th><td>Me, then three agents without my notes</td><td>12</td><td>River ice that looked fake, no blue in the sky, and soldiers popping in after a cut.</td></tr>
+          <tr><th scope="row">Version 8</th><td>Me, in DJV</td><td>16</td><td>Manny visible in the cockpits, straight lines in the water, and tank cars still intact after a hit.</td></tr>
+          <tr><th scope="row">Version 9</th><td>Me, in DJV</td><td>4</td><td>Flicker behind the runners, a gun that wasn’t firing, and distorted faces.</td></tr>
+          <tr><th scope="row">Version 10</th><td>Three agents and Codex</td><td>10</td><td>Ten faults that broke a shot, including smoke you could see through and men dissolving between takes.</td></tr>
+          <tr><th scope="row">Version 14</th><td>Me, in DJV</td><td>8</td><td>Gunners standing beside their gun, a switch that didn’t move, and a wingman who caught up too fast.</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
+
+  <section id="retrospective" aria-labelledby="retrospective-title">
+    <div class="wrap across">
+      <h2 id="retrospective-title">Looking back</h2>
+    </div>
+    <div class="wrap told-steps">
+      <div>
+        <h3>What worked</h3>
+        <p>Cutting the whole film with rough models before lighting it. The camera move in <a href="#dive">the dive</a> stayed the same from the first version to the last.</p>
+        <p>Simulating the flight. One change to the pull-out moved <a href="#once">three cameras</a> and the engine sound with it.</p>
+        <p>Rendering only what changed. A fix to the throttle shot took two minutes, and the whole film took over an hour.</p>
+      </div>
+      <div>
+        <h3>What didn’t</h3>
+        <p>Judging movement from still frames. Contact sheets hid the problems I flagged in version 7, so every changed shot now gets checked in motion.</p>
+        <p>Asking LTX for hands without showing it what they hold. I fixed that on <a class="whole" href="#takes">shot 088</a>, then ran into it again with the gun crews in version 14.</p>
+        <p>Reviewing a rendered video. A mark in DJV shows the frame, but it can’t say which object I’m pointing at.</p>
+      </div>
+    </div>
+    <div class="wrap lead follow">
+      <h3>What changes on <cite>Starfire</cite></h3>
+      <div>
+        <p>My next film, <cite>Starfire</cite>, is in production, and its reviews happen inside Unreal. A review window opens any shot live, with no render to wait for. I can fly the camera, draw on an object or a spot in the set, and send the note to the agent handling the camera, the light or the motion.</p>
+        <p>It works in the other direction too. An agent can mark a frame and ask me a yes-or-no question about it.</p>
+        <p>Every camera also goes on a map before the set gets built, and a gaffer, a set designer and a prop master have joined the three review roles.</p>
+      </div>
+    </div>
+    <div class="wrap editor">
+      <figure class="whole-row"><a href="media/review-window.webp" aria-label="Open this picture full size"><img src="media/review-window.webp" width="2200" height="1238" loading="lazy" alt="A window with a wrecked ship among debris in space. Drawing tools run along the top, a timeline along the bottom, and two notes stand on the right. A blue box marks one corner of the picture."></a><figcaption class="note">An early version of the review window, on the opening shot of <cite>Starfire</cite>. The blue box is a question from the agent handling the camera.</figcaption></figure>
+    </div>
+  </section>
+
   <section id="archive" aria-labelledby="archive-title">
     <div class="wrap lead">
       <h2 id="archive-title">Production archive</h2>

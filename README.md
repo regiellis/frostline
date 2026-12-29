@@ -1,6 +1,6 @@
 # Frostline
 
-Frostline is an experimental short film by Regi Ellis about two Navy pilots on a mission to destroy a railroad bridge in Korea in 1950. The site includes the film, early flight tests, marked frames from the edit and the individual tracks from the sound mix.
+Frostline is an experimental short film by Regi Ellis and a case study in agent-assisted virtual production. It is about two Navy pilots on a mission to destroy a railroad bridge in Korea in 1950. The site includes the film, early flight tests, marked frames from the edit, the individual tracks from the sound mix and the pipeline behind the shots.
 
 - **Page:** https://regiellis.github.io/frostline/
 - **Film on YouTube:** https://youtu.be/62uQFfac_fs
