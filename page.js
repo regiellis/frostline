@@ -150,6 +150,75 @@
     light();
   }
 
+  // The names on the 3D graphs follow the things in them. graphs.js, which breakdown.py writes, has where each one lies in every second frame, in a picture of 1920 by 900.
+  for (const graph of document.querySelectorAll('[data-graph]')) {
+    const told = window.GRAPHS?.[graph.dataset.graph], clip = graph.querySelector('video');
+    if (!told) continue;
+    const layer = document.createElement('div'), lines = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    layer.className = 'calls' + (told.rows ? ' rows' : '');
+    layer.setAttribute('aria-hidden', 'true');
+    layer.append(lines);
+    clip.after(layer);
+    const words = (kind, name, note) => {
+      const box = document.createElement('div');
+      box.className = kind;
+      for (const [tag, text] of [['b', name], ['i', note]]) if (text) box.appendChild(document.createElement(tag)).textContent = text;
+      layer.append(box);
+      return box;
+    };
+    const calls = told.labels.map(label => {
+      const mark = document.createElementNS(lines.namespaceURI, 'g');
+      mark.innerHTML = '<circle r="4.5"/><path/>';
+      if (label.red) mark.setAttribute('class', 'red');
+      lines.append(mark);
+      return {...label, mark, box: words('call', label.name, label.note)};
+    });
+    const rows = (told.rows || []).map(([key, name]) => ({key, box: words('row', name)}));
+    const count = told.count && words(told.count.top ? 'count top' : 'count', ' ', told.count.label);
+    let wide, high;
+    const draw = () => {
+      // Until the clip has loaded, its poster shows, which is a frame further on.
+      const frame = clip.readyState > 1 ? Math.min(told.frames - 1, clip.currentTime * 24) : told.poster;
+      const second = frame / 24, scale = wide / 1920, n = Math.floor(frame / 2);
+      const spot = key => {
+        const track = told.places[key], a = 2 * n, b = Math.min(a + 2, track.length - 2), part = frame / 2 - n;
+        return [0, 1].map(i => (track[a + i] + (track[b + i] - track[a + i]) * part) * scale);
+      };
+      const number = key => told.numbers[key][Math.min(n, told.numbers[key].length - 1)];
+      for (const call of calls) {
+        const [x, y] = spot(call.at), on = second >= call.from && second < (call.to ?? 1e3) && x > 0 && x < wide && y > 0 && y < high;
+        call.box.classList.toggle('on', on);
+        call.mark.classList.toggle('on', on);
+        if (!on) continue;
+        if (call.live) {
+          const value = number(call.live);
+          call.box.firstChild.textContent = call.name.replace('#', value);
+          call.box.lastChild.textContent = call.note.replace('#', value).replace(value === 1 ? 'degrees' : '#', 'degree');
+        }
+        // The words stand on a line that is joined to the thing at its nearer end, and are kept inside the picture.
+        const far = Math.max(scale, .34), [dx, dy] = call.seat, long = call.box.offsetWidth, tall = call.box.offsetHeight, rule = call.box.firstChild.offsetHeight;
+        const left = Math.max(8, Math.min(wide - long - 8, x + dx * far - (dx < 0 ? long : 0)));
+        const line = Math.max(rule + 6, Math.min(high - (tall - rule) - 6, y + dy * far));
+        const near = Math.abs(left - x) < Math.abs(left + long - x) ? left : left + long, away = Math.hypot(near - x, line - y) || 1;
+        call.box.style.transform = 'translate(' + left + 'px,' + (line - rule) + 'px)';
+        call.mark.firstChild.setAttribute('transform', 'translate(' + x + ' ' + y + ')');
+        call.mark.lastChild.setAttribute('d', 'M' + (x + (near - x) * 4.5 / away) + ' ' + (y + (line - y) * 4.5 / away) + 'L' + near + ' ' + line + 'H' + (near === left ? left + long : left));
+      }
+      for (const {key, box} of rows) {
+        const lit = told.lit.findLast(([from]) => from <= second)[1];
+        box.classList.toggle('on', lit.includes(key));
+        box.style.transform = 'translate(' + Math.max(10, wide * .03) + 'px,' + (spot(key)[1] - box.offsetHeight) + 'px)';
+      }
+      if (count) {
+        count.classList.toggle('on', second >= told.count.from);
+        count.firstChild.textContent = number(told.count.of).toFixed(told.count.places || 0) + (told.count.unit || '');
+      }
+    };
+    const follow = () => { draw(); if (!clip.paused) requestAnimationFrame(follow); };
+    for (const event of ['play', 'seeked', 'loadeddata']) clip.addEventListener(event, event === 'play' ? follow : draw);
+    new ResizeObserver(() => { wide = clip.clientWidth; high = clip.clientHeight; draw(); }).observe(clip);
+  }
+
   // Two pictures of one frame. Drag anywhere on them. The slider underneath is for the keyboard.
   for (const pair of document.querySelectorAll('.ab')) {
     const slide = pair.querySelector('input'), surface = document.createElement('div');

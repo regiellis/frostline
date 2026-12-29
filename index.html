@@ -19,6 +19,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Crect%20width=%2232%22%20height=%2232%22%20fill=%22%2310202f%22/%3E%3Cpath%20d=%22M8%206h17v6H15v3h8v5h-8v6H8z%22%20fill=%22%23fff%22/%3E%3C/svg%3E">
   <link rel="preload" as="image" href="media/formation.webp">
   <link rel="stylesheet" href="page.css">
+  <script defer src="media/graphs.js"></script>
   <script defer src="page.js"></script>
   <script defer src="media/three.js"></script>
   <script defer src="media/sky.js"></script>
@@ -70,7 +71,7 @@
     <div class="wrap opening">
       <p class="stamp">An experimental short film by Regi Ellis</p>
       <h1>Frostline</h1>
-      <p class="synopsis">In the winter of 1950, two Navy pilots follow a frozen river through the mountains of Korea on a mission to destroy a railroad bridge.</p>
+      <p class="synopsis">Winter, 1950. Two Navy pilots follow a frozen river through the Korean mountains to destroy a strategic railroad bridge.</p>
       <div class="play">
         <a class="button" id="watch" href="media/film.mp4"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1l13 7-13 7Z"/></svg>Watch the film <span>03:22</span></a>
         <a class="tube" href="https://youtu.be/62uQFfac_fs">Watch on YouTube</a>
@@ -90,9 +91,9 @@
     <div class="wrap lead">
       <div><p class="stamp">Director’s note</p><h2 id="story-title">How Frostline started</h2></div>
       <div>
-        <p>The bridge attack in <a href="#tribute"><cite>Devotion</cite></a> gave me the idea for <cite>Frostline</cite>. <cite>Devotion</cite> tells the story of <a href="#tribute">Ensign Jesse L. Brown</a>, who flew Corsairs in Korea. Brown inspired my main character, and it was important to me to have a Black pilot leading the flight.</p>
-        <p>I’d been using AI agents to build games and environments for a while, and I wanted to see how much of that process would carry over to directing a short film in Unreal Engine 5.9.</p>
-        <p>The attack itself is over fairly quickly. I spent the first minute and a half of the film following the two pilots down through the clouds and along the river before switching over to the crew on the ground.</p>
+        <p>The bridge attack in <a href="#tribute"><cite>Devotion</cite></a> sparked the idea for <cite>Frostline</cite>. <cite>Devotion</cite> tells the story of <a href="#tribute">Ensign Jesse L. Brown</a>, who flew Corsairs in Korea. Brown inspired my lead character—having a Black pilot lead the flight was central to the project from day one.</p>
+        <p>After using AI agents to build games and 3D environments, I wanted to see how far that workflow could carry into directing a short film in Unreal Engine 5.9.</p>
+        <p>The attack itself is over in seconds. The first half of the film stays with the two pilots—diving through the clouds and skimming the frozen river—before cutting to the crew waiting on the ground.</p>
         <p class="by"><a href="https://regiellis.com/">Regi Ellis</a> &nbsp;/&nbsp; Director, <a href="https://playlogic.io/">Playlogic</a></p>
       </div>
     </div>
@@ -106,8 +107,8 @@
     <div class="wrap lead">
       <h2 id="shotlist-title">All 54 shots</h2>
       <div>
-        <p>By the time I cut to the lookout on the bank you’ve already had a good look at the bridge from the cockpit. Looking back down the river through his binoculars, you can barely make out the planes.</p>
-        <p><a href="#shotlist" data-shot="048">Start with the lookout</a> or play the film from any of the shots below.</p>
+        <p>By the time the film cuts to the lookout on the riverbank, you’ve already seen the bridge from the cockpit. Looking back down the river through his binoculars, the Corsairs are barely specks on the horizon.</p>
+        <p><a href="#shotlist" data-shot="048">Start with the lookout</a> or jump into the film from any shot below.</p>
       </div>
     </div>
     <div class="wrap">
@@ -179,8 +180,8 @@
     </div>
     <div class="wrap prose">
       <div>
-        <p>I did a <a href="#archive" data-find="rough cut">rough cut of the whole film</a> in Unreal before I spent much time on the models. At that point even the clouds were just a bunch of flattened spheres, which you can see at the start of the clip below.</p>
-        <p>I wanted the dive to look like it was filmed from a third plane flying alongside the other two, but the camera kept rolling upright or dropping in behind them. Once I got it to stay upside down with both planes for the full 14 seconds, I kept that camera move through all four versions you see here.</p>
+        <p>Before touching final models, I cut a <a href="#archive" data-find="rough cut">rough version of the entire film</a> inside Unreal. At that stage, even the clouds were just flattened spheres—visible in the opening seconds below.</p>
+        <p>The goal was a dive that felt filmed from a third aircraft flying wingtip to wingtip, though the camera kept fighting to roll upright or drift behind them. Once it stayed inverted with both planes for the full 14 seconds, that exact camera move stayed locked through all four versions.</p>
       </div>
     </div>
     <figure class="breakdown" id="dive">
@@ -200,7 +201,7 @@
   <section id="approach" aria-labelledby="approach-title">
     <div class="wrap lead">
       <h2 id="approach-title">The approach to the bridge</h2>
-      <p>Originally I had the planes banking left and right all the way up to the bridge. At that speed and altitude it looked odd to have them weaving back and forth over a straight stretch of river, so I put two bends in the river and had them follow it. Once the bridge comes into view they fly straight in.</p>
+      <p>In the first cut, the planes banked left and right all the way to the bridge. At that speed and altitude, weaving over a straight stretch of river felt forced—so I reshaped the river with two bends for them to follow. Once the bridge comes into view, they level out and fly straight in.</p>
     </div>
     <div class="wrap pair">
       <figure><div class="film">
@@ -217,7 +218,7 @@
   <section id="breakdowns" aria-labelledby="breakdowns-title">
     <div class="wrap across">
       <h2 id="breakdowns-title">Shot breakdowns</h2>
-      <p>The first time I watched the two Corsairs roll over together they looked weightless. Part of it was how quickly they responded to the controls, but the two planes were also making exactly the same moves at the same time.</p>
+      <p>In early tests, the two Corsairs felt weightless. They responded too quickly to the stick, and both planes mirrored the exact same moves in lockstep.</p>
     </div>
 
     <figure class="breakdown" id="turn">
@@ -235,12 +236,28 @@
       <figcaption class="wrap lead">
         <h3><span>016</span> The turn over the river</h3>
         <div>
-          <p>I ended up simulating each plane separately so I could adjust how quickly it responded to the stick. The wingman starts his turn about half a second after the lead pilot and makes his own corrections to stay in formation.</p>
-          <p>You can see the weight of the planes a little better in the <a href="#shotlist" data-shot="010">pullout</a>. They’re still descending well after the noses come up, and it takes about nine seconds to level off.</p>
-          <p>It was several cuts before I noticed the planes were banking with the ailerons sitting perfectly still. I hooked the ailerons, elevators and rudders on both planes up to the flight simulation.</p>
+          <p>Simulating each plane independently let me tune how heavily it responded to the controls. The wingman initiates his turn half a second behind the lead, making his own corrections to hold formation.</p>
+          <p>You feel that mass even more in the <a href="#shotlist" data-shot="010">pull-out</a>: the planes keep losing altitude long after their noses come up, taking nine full seconds to level off.</p>
+          <p>It took several cuts before I noticed the planes were banking with completely frozen ailerons. Wiring the ailerons, elevators, and rudders on both aircraft directly to the flight simulation fixed it.</p>
         </div>
       </figcaption>
     </figure>
+    <div class="wrap pair graphs">
+    <figure class="breakdown graph half" data-graph="turn">
+      <div class="film">
+        <video src="media/graph-turn.mp4" poster="media/graph-turn.webp" muted loop playsinline preload="none" width="1600" height="750" aria-label="A 3D graph of both planes in the first bend. Ribbons trail from their wings, and the wingman reaches each bank angle after the lead."></video>
+        <button class="pause" type="button" data-name="the graph of the turn" hidden></button>
+      </div>
+      <figcaption class="note">The first bend over the river. The ribbons show how each plane banks.</figcaption>
+    </figure>
+    <figure class="breakdown graph half" data-graph="pull">
+      <div class="film">
+        <video src="media/graph-pull.mp4" poster="media/graph-pull.webp" muted loop playsinline preload="none" width="1600" height="750" aria-label="A 3D graph of the pull-out. The nose of the plane points above the path it is flying until both level off over the river."></video>
+        <button class="pause" type="button" data-name="the graph of the pull-out" hidden></button>
+      </div>
+      <figcaption class="note">The pull-out. White is where the nose points and red is where the plane is going.</figcaption>
+    </figure>
+    </div>
     <div class="wrap pair">
     <figure class="breakdown half" id="skim">
       <div class="film">
@@ -256,7 +273,7 @@
       </ol>
       <figcaption>
         <h3><span>042</span> Wings level</h3>
-        <p>I moved in close alongside the Corsair here. You can still tell how fast it’s going from the ice passing under the wing.</p>
+        <p>Moving the camera in tight alongside the Corsair sells the speed—mostly through the blur of river ice rushing beneath the wing.</p>
       </figcaption>
     </figure>
     <figure class="breakdown half" id="nose">
@@ -273,7 +290,7 @@
       </ol>
       <figcaption>
         <h3><span>046</span> Over the nose</h3>
-        <p>Coming out of the turn, you can just make out the bridge through the glare on the windshield.</p>
+        <p>Coming out of the final bend, the bridge barely cuts through the glare on the windshield.</p>
       </figcaption>
     </figure>
     </div>
@@ -294,8 +311,8 @@
       <figcaption class="wrap lead">
         <h3><span>093</span> The fuel train</h3>
         <div>
-          <p>Only the lead plane carries rockets. I wanted the six hits to work their way down the train, with a much larger explosion as the planes cleared the bridge. It’s the fuel in the tank cars that brings the bridge down.</p>
-          <p>The glowing spheres in the breakdown were my first pass at the explosion. I could adjust the size and timing in Unreal and see how much light would hit the planes. I used that animation to guide LTX, the video model that generated the flames. The lighting and reflections are still coming from Unreal.</p>
+          <p>Only the lead Corsair carries rockets. The six impacts walk down the length of the train, building to a massive secondary blast as the planes clear the bridge—it’s the fuel cars that bring the steel down.</p>
+          <p>Those glowing spheres were my first pass at the explosion. Blocking them in Unreal let me dial in scale, timing, and the exact light cast onto the aircraft. That animation then guided LTX to generate the flames, while all interactive lighting and reflections stayed native to Unreal.</p>
         </div>
       </figcaption>
     </figure>
@@ -314,7 +331,7 @@
       </ol>
       <figcaption>
         <h3><span>085</span> The last rocket</h3>
-        <p>At one point the guns were still firing after the crews had left them to run for cover. I cut most of the gunfire as soon as the first rocket hit and left two guns firing from the banks.</p>
+        <p>In an early cut, the anti-aircraft guns kept firing even after their crews had bolted for cover. Most of the gunfire now cuts out the moment the first rocket hits, leaving only two guns firing from the banks.</p>
       </figcaption>
     </figure>
     <figure class="breakdown half" id="chain">
@@ -331,13 +348,13 @@
       </ol>
       <figcaption>
         <h3><span>098</span> The last span</h3>
-        <p>I put this camera on one of the last sections of the bridge to collapse so you could see the other spans give way in sequence.</p>
+        <p>Mounting the camera on one of the final spans to fall puts you right on the structure as the rest of the bridge gives way in sequence ahead.</p>
       </figcaption>
     </figure>
     </div>
     <div class="wrap lead">
       <h3><span>092</span> The reflection</h3>
-      <p>The first image shows how much sunlight was already reflecting off the river. When I added the explosion, the light I was using for the fireball reflected off the river as a solid white spot. I reduced the specular reflection from that light so I could keep the bridge and the planes lit.</p>
+      <p>The river was already catching heavy glare from the low winter sun. Adding the fireball light turned the water into a blown-out white hotspot. Dialing back the light’s specular reflection kept the bridge and aircraft lit without washing out the river.</p>
     </div>
     <div class="wrap passes">
       <figure><img loading="lazy" src="media/blast-plate.webp" width="1440" height="604" alt="The sun reflected in the river beneath the broken bridge."><figcaption>Bridge and river</figcaption></figure>
@@ -359,8 +376,8 @@
       <figcaption class="wrap lead">
         <h3><span>097</span> The bridge comes down</h3>
         <div>
-          <p>I wanted to be able to cut from a wide shot of the bridge collapsing to a camera just above the water under it. I had the spans and piers broken up into 344 pieces in Blender and brought the simulation into Unreal so I could shoot the same collapse from several angles.</p>
-          <p>Getting the timing right between cuts took a little work. In a couple of shots you could see a section of the bridge hit the water and then see it fall again from another angle. I trimmed the start of those shots to pick up where the previous one left off.</p>
+          <p>To cut seamlessly from a wide shot of the collapse to a camera skimming the water underneath, the spans and piers were fractured into 344 pieces in Blender and imported into Unreal. One simulation covered every angle.</p>
+          <p>Matching the timing across cuts took precision—early on, a section of steel would hit the water in one shot, only to fall again in the next. Trimming the heads of those shots locked the continuity into one unbroken collapse.</p>
         </div>
       </figcaption>
     </figure>
@@ -376,7 +393,7 @@
   <section id="compare" aria-labelledby="compare-title">
     <div class="wrap lead">
       <h2 id="compare-title">Before and after</h2>
-      <p>The original animation is still in the level. If I hide the video of the pilot, you can see Manny, Unreal’s mannequin, in the cockpit going through the same motions.</p>
+      <p>The original blocking animation still lives inside the level. Hide the generated pilot, and you’ll find Manny—Unreal’s mannequin—in the cockpit hitting the exact same marks.</p>
     </div>
     <div class="ab" data-ab="compare">
       <img class="back" src="media/pilot-final.webp" width="1920" height="804" loading="lazy" alt="The pilot in the finished film.">
@@ -400,8 +417,8 @@
     <div class="wrap lead">
       <h2 id="lens-title">The lens</h2>
       <div>
-        <p>I wanted the film to look like it was shot on 35 mm with anamorphic lenses. I used a 2× squeeze in Unreal for the oval highlights you see in the background and added the horizontal blue flares you get when you point an anamorphic lens into the sun.</p>
-        <p>Between the haze and the glow off the water, I was losing a lot of detail in the shots looking directly into the sun. I dialed both back and also reduced the motion blur. I kept a longer exposure on the low passes so you’d still get some blur on the ice as it went by.</p>
+        <p>The target was 35 mm anamorphic. A 2× squeeze in Unreal creates the oval background bokeh, paired with the horizontal blue flares you get shooting straight into a low sun.</p>
+        <p>Between atmospheric haze and water glare, backlit shots were losing too much detail. Dialing both back—and pulling down the motion blur everywhere except the low passes—kept the image crisp while still letting the river ice streak beneath the wings.</p>
       </div>
     </div>
     <div class="ab" data-ab="lens">
@@ -422,7 +439,7 @@
   <section id="grade" aria-labelledby="grade-title">
     <div class="wrap lead">
       <h2 id="grade-title">The color grade</h2>
-      <p>I lit the scene as neutrally as I could so I could work on the color separately. Most of the valley is desaturated, with a little green in the shadows and warmer highlights. I kept more of the color in the pilot’s skin and in the fire. The same lookup table works in Unreal and DaVinci Resolve.</p>
+      <p>Neutral lighting during production kept the color grade completely flexible. The valley is mostly desaturated, pushing cool greens into the shadows and warmth into the highlights, while protecting the pilot’s skin tones and the fire. The same LUT drives both Unreal and DaVinci Resolve.</p>
     </div>
     <div class="ab" data-ab="grade">
       <img class="back" src="media/run-final.webp" width="1920" height="804" loading="lazy" alt="The same frame in green and cream.">
@@ -446,7 +463,7 @@
       <div class="wrap"><p class="stamp">The performances</p><h2 id="people-title">Animating the pilots and gun crews</h2></div>
     </div>
     <div class="wrap prose">
-      <p>I used Manny for both pilots and the entire gun crew. Having everybody in the scene early on meant I could work out how much time the lookout had to spot the planes and how far the men could get down the bridge before the first rocket hit.</p>
+      <p>Manny stood in for both pilots and the entire ground crew. Blocking every human performance early made it possible to time the lookout’s reaction—and see exactly how far the crew could sprint down the bridge before the first rocket struck.</p>
     </div>
     <figure class="breakdown" id="manny">
       <div class="film">
@@ -473,10 +490,17 @@
       <figcaption class="wrap lead">
         <h3><span>030</span> A glance at the gauges</h3>
         <div>
-          <p>Each time I cut back to the pilot I wanted him doing something different. Here he’s checking his gauges after spotting the bridge. I originally had him doing that in a turn, but the sun kept moving across his face, so I moved the shot to the straight section of the river.</p>
-          <p>For the close-ups I gave LTX 2.5 an image of the pilot and a video of Manny doing the animation. I separated the pilot from the background in the resulting clip and placed him on a card in the 3D cockpit. That way I could still control the camera, lighting and depth of field in Unreal.</p>
+          <p>Every cut back to the cockpit needed a distinct beat. Here, the pilot checks his gauges right after spotting the bridge. Originally this happened mid-turn, but shifting sunlight kept sweeping across his face—moving the shot to the straightaway stabilized the lighting.</p>
+          <p>For close-ups, LTX 2.5 took a character reference sheet and a video of Manny’s animation. Isolating the generated pilot and placing him on a card inside the 3D cockpit kept camera, lighting, and depth of field under Unreal’s control.</p>
         </div>
       </figcaption>
+    </figure>
+    <figure class="breakdown graph" data-graph="apart">
+      <div class="film">
+        <video src="media/graph-apart.mp4" poster="media/graph-apart.webp" muted loop playsinline preload="none" width="1600" height="750" aria-label="The seven layers of the pilot’s close-up standing one behind the other in 3D. Each one lifts out in turn, and the finished frame fills the picture."></video>
+        <button class="pause" type="button" data-name="the layers of shot 030" hidden></button>
+      </div>
+      <figcaption class="wrap note">The layers in shot 030.</figcaption>
     </figure>
     <div class="wrap pair">
     <figure class="breakdown half" id="nod">
@@ -495,7 +519,7 @@
       </ol>
       <figcaption>
         <h3><span>003</span> Checking on the wingman</h3>
-        <p>This is the only time the pilot looks over at his wingman. LTX followed the head movement but lost the sunlight coming through the canopy, so I used a separate render of the light on Manny’s face to add it back in.</p>
+        <p>The only moment the lead pilot looks over to check his wingman. LTX nailed the head turn but flattened the sunlight coming through the canopy, so a separate lighting pass on Manny’s face brought it back.</p>
       </figcaption>
     </figure>
     <figure class="breakdown half" id="runners">
@@ -513,7 +537,7 @@
       </ol>
       <figcaption>
         <h3><span>051</span> Running for the guns</h3>
-        <p>The men on the bridge were so small in the original frame that LTX made them look like dolls. I cropped in on the crew, processed that part of the shot at a higher resolution and scaled it back down to fit the scene.</p>
+        <p>At full frame, the men on the bridge were so small that LTX rendered them like dolls. Cropping in tight, processing the crew at higher resolution, and scaling them back into the scene restored the detail.</p>
       </figcaption>
     </figure>
     </div>
@@ -530,13 +554,21 @@
     <figure class="breakdown" id="takes">
       <div class="wrap lead" style="margin:0 auto clamp(1.8rem,3vw,3rem)">
         <h3><span>088</span> Eighteen takes for two seconds</h3>
-        <p>I had the pilot’s hands animated correctly in the rough cut. His left hand pushes the throttle forward, then comes over to the stick so he can pull back with both hands. In the first few takes from LTX his arms would cross or he’d be holding a different set of controls.</p>
+        <p>The hand choreography was already right in the rough cut: left hand pushes the throttle forward, then joins the right hand on the stick to pull up. In early LTX takes, his arms crossed awkwardly—or he gripped controls that didn’t exist.</p>
       </div>
       <div class="film grid">
         <video src="media/takes.mp4" poster="media/takes.webp" muted loop playsinline preload="none" width="1922" height="612" aria-label="The reference animation and eleven attempts at the pilot’s hand movements."></video>
         <button class="pause" type="button" data-name="the takes" hidden></button>
       </div>
       <figcaption class="wrap note">Manny in the upper left, followed by the first eleven takes. <a href="#archive" data-find="088">See all 18 takes</a></figcaption>
+    </figure>
+
+    <figure class="breakdown graph" data-graph="takes">
+      <div class="film">
+        <video src="media/graph-takes.mp4" poster="media/graph-takes.webp" muted loop playsinline preload="none" width="1600" height="750" aria-label="All 18 takes of the pilot’s hands on a curved wall in 3D. The view moves along them to the last one, outlined in red."></video>
+        <button class="pause" type="button" data-name="the wall of takes" hidden></button>
+      </div>
+      <figcaption class="wrap note">All 18 takes of shot 088, ending on the one in the film.</figcaption>
     </figure>
 
     <figure class="breakdown" id="controls">
@@ -546,16 +578,16 @@
       </div>
       <figcaption class="wrap lead">
         <h3>The missing controls</h3>
-        <div><p>When I went back to the animation I’d given LTX, I could see that Manny’s hands were empty. I’d removed the stick and throttle along with the rest of the cockpit, so LTX was making up its own controls. I put both back in for the next three takes and the hands finally worked.</p>
-        <p>The last of those went into version 10, but the pilot looked like a drawing sitting in a 3D cockpit. I used the close-up from shot 030 as the reference for one more take, and <a href="media/guide.webp">that’s the one in the film</a>.</p></div>
+        <div><p>Checking the reference clip exposed the problem: Manny’s hands were empty. Stripping out the cockpit had also removed the stick and throttle, leaving LTX to invent its own. Putting the actual controls back into the reference fixed the hands within three takes.</p>
+        <p>The best of those landed in version 10, though the pilot still looked slightly illustrated inside a 3D cockpit. Feeding the close-up from shot 030 as a style reference yielded <a href="media/guide.webp">the final take in the film</a>.</p></div>
       </figcaption>
     </figure>
 
     <div class="wrap lead follow" id="props">
       <h3>The gun and the switch</h3>
       <div>
-        <p>I had the same problem with the gun crews in version 14. LTX only had the mannequins to go by, so the men were standing off to the side of the gun while it fired. For the next cut I put the gun, its mount and the ammunition belt into the animation with them.</p>
-        <p>I did the same with the switch that arms the rockets. Now you can see the cover come up and the switch move when the pilot reaches for it.</p>
+        <p>The gun crews hit the same wall in version 14. With only mannequins to track, LTX placed the men beside the gun instead of behind it. Adding the gun, mount, and ammo belt to the animation reference locked their hands onto the grips.</p>
+        <p>The rocket arming switch got the same treatment—now the red cover flips up and the toggle moves right under the pilot’s finger.</p>
       </div>
     </div>
     <div class="wrap pair faces">
@@ -565,8 +597,8 @@
       <figure><img loading="lazy" src="media/arming-fifteen.webp" width="1920" height="804" alt="The red cover is open and the finger is on the switch."><figcaption>074, final cut</figcaption></figure>
     </div>
     <div class="wrap prose">
-      <p>The first image I gave LTX also had to line up with the animation. In shot 060 the men had been painted about half again as large as the mannequins, so the gun ended up in a different place from the one in the scene. In shot 050 one of the men was in the first image before he’d entered the shot, and LTX had him standing there and then jumping across the frame.</p>
-      <p>With the lookout I ended up leaving the animation out. He moved like a mannequin when LTX followed it, so I gave it a still image and a description of what he was doing instead.</p>
+      <p>The starting frame also had to match the animation’s scale. In shot 060, the painted crew was 50% larger than the mannequins, shifting the gun out of alignment. In shot 050, a soldier appeared in the starting frame before he’d actually entered the shot—causing LTX to freeze him in place, then warp him across the frame.</p>
+      <p>For the lookout, dropping the animation reference altogether worked best. Tracking Manny made him look stiff, so a single still frame and a text prompt drove the performance instead.</p>
     </div>
 
     <figure class="breakdown" id="fire">
@@ -576,7 +608,7 @@
       </div>
       <figcaption class="wrap lead">
         <h3><span>097</span> Fire under the bridge</h3>
-        <p>I tried using the same method for the fire under the bridge that I’d used for the explosion behind the planes. You could still see the individual spheres in the flames in all four tests, so I used short loops of fire on cards facing the camera instead. The final shot is at the bottom right.</p>
+        <p>Using the same sphere-guided method under the bridge didn’t hold up—you could still spot the spherical shapes inside the flames across all four tests. Short, looping fire cards facing the camera solved it. The final shot sits at the bottom right.</p>
       </figcaption>
     </figure>
   </section>
@@ -584,7 +616,7 @@
   <section id="look" aria-labelledby="look-title">
     <div class="wrap across">
       <h2 id="look-title">Finding the look</h2>
-      <p>I wanted to keep the proportions and detail of the real aircraft but give the film a painted look. Before I started lighting the valley I took one frame from the rough cut and tried three styles in each of the image models below. I went with the painted version from Nano Banana 3 and used the heavier cloud cover from the Seedream version as a reference for the sky.</p>
+      <p>The visual target was real-world proportions with a painterly finish. Before lighting the valley, I ran a single rough-cut frame through three visual styles across three image models. Nano Banana 3 nailed the painted look, while Seedream’s heavier cloud cover became the reference for the sky.</p>
     </div>
     <div class="wrap tried">
       <span class="none"></span><span>Nano Banana 3</span><span>Qwen</span><span>Seedream 5.5</span>
@@ -603,7 +635,7 @@
     </div>
     <div class="wrap lead">
       <h3>From the painting to the film</h3>
-      <p>Once I’d settled on a style, I used frames from the rough cut to work out how the rest of the film should look. These are the paintings I used as lighting references and the same shots in Unreal.</p>
+      <p>With the look locked, rough-cut frames were painted over to establish lighting targets for the rest of the film. Below are those style frames alongside the final Unreal renders.</p>
     </div>
     <div class="ab" data-ab="style">
       <img class="back" src="media/style-high-film.webp" width="1920" height="804" loading="lazy" alt="The same shot in the film.">
@@ -623,10 +655,17 @@
     <div class="wrap lead">
       <h2 id="unreal-title">Inside Unreal</h2>
       <div>
-        <p>Most of the film is made up of three flights through the same Unreal level. There’s the dive and pullout, the flight along the river and the run at the bridge. When I cut from the cockpit to the riverbank I’m usually looking at the same animation from a different camera.</p>
-        <p>The level has 2,057 actors in it. I gave each of the 54 shots its own sequence so I could open any one of them in Sequencer and make adjustments by hand.</p>
+        <p>Most of the film plays out across three continuous flight passes inside one Unreal level: the dive and pull-out, the river run, and the bridge attack. Cutting from the cockpit to the riverbank usually means viewing the exact same animation from a different camera.</p>
+        <p>The level holds 2,057 actors. Giving each of the 54 shots its own sequence let me open any moment in Sequencer for frame-accurate tweaks.</p>
       </div>
     </div>
+    <figure class="breakdown graph" data-graph="valley">
+      <div class="film">
+        <video src="media/graph-valley.mp4" poster="media/graph-valley.webp" muted loop playsinline preload="none" width="1600" height="750" aria-label="A 3D map of the valley. The flight path runs from above the clouds to the bridge, and a red frame marks the camera of each shot."></video>
+        <button class="pause" type="button" data-name="the map of the valley" hidden></button>
+      </div>
+      <figcaption class="wrap note">The flight path through the valley. Each red frame is a camera.</figcaption>
+    </figure>
     <div class="wrap editor">
       <figure class="whole-row"><a href="media/editor-film.webp" aria-label="Open this picture full size"><img src="media/editor-film.webp" width="2200" height="1238" loading="lazy" alt="The Unreal editor with two Corsairs over river ice in the viewport and every shot of the film on the timeline below."></a><figcaption class="note">Shot 016 in Unreal’s Sequencer.</figcaption></figure>
       <figure><a href="media/editor-cameras.webp" aria-label="Open this picture full size"><img src="media/editor-cameras.webp" width="1800" height="1012" loading="lazy" alt="A Corsair from outside with film cameras fixed to its body. A small window shows what one of them sees: Manny in the cockpit."></a><figcaption class="note">The cockpit cameras are attached to the plane. The inset shows the view from the selected camera.</figcaption></figure>
@@ -639,8 +678,8 @@
     <div class="wrap lead">
       <h2 id="models-title">The models</h2>
       <div>
-        <p>I knew I’d be putting cameras inside the cockpit and underneath the wings, so I had the F4U-4 modeled in quite a bit of detail, right down to the switches on the stick and the mounting brackets for the rockets.</p>
-        <p>I used period drawings and photos as references for the planes, train and guns. The bridge is quite a bit larger than it would have been in real life.</p>
+        <p>Because cameras sit inside the cockpit and right beneath the wings, the F4U-4 was modeled down to the stick switches and rocket mounting brackets.</p>
+        <p>Period drawings and archival photos guided the aircraft, train, and guns—though the bridge was scaled up considerably for cinematic impact.</p>
       </div>
     </div>
     <div class="wrap pair">
@@ -692,8 +731,8 @@
     </div>
     <div class="wrap prose">
       <div>
-        <p>I was pretty happy with the explosions, but I noticed in a couple of shots that the tank cars were still intact after the rockets hit them. It was particularly obvious in the wide shot from the river.</p>
-        <p>I <a href="#archive" data-collection="Review drawings">marked up the shots in DJV</a> and had a damaged version of the tank car modeled so I could swap it in as each rocket hit.</p>
+        <p>The explosions worked, but frame-by-frame review caught a problem: several tank cars stayed completely intact after taking direct rocket hits—especially obvious in the wide river shot.</p>
+        <p>After <a href="#archive" data-collection="Review drawings">marking up the frames in DJV</a>, I had an alternate damaged mesh built so Unreal could swap it in on the exact frame of impact.</p>
       </div>
     </div>
     <div class="ab" data-ab="review">
@@ -716,29 +755,29 @@
     <div class="wrap"><p class="told" aria-live="polite">In the revised shot the impact tears a hole in the side of the tank car and scorches the paint around it.</p></div>
     <div class="wrap lead follow">
       <h3>The crew on the bridge</h3>
-      <p>The gun crew gave me trouble on two consecutive cuts. In version 8 the edge of the mask cut off one of the men as he ran past the camera. In version 9 I noticed the men’s faces were getting distorted as they got closer.</p>
+      <p>The bridge crew broke across two consecutive cuts. In version 8, the matte edge clipped a soldier as he sprinted past the lens; in version 9, their faces distorted as they closed in on the camera.</p>
     </div>
     <div class="wrap pair faces">
       <figure><img loading="lazy" src="media/crew-nine.webp" width="1920" height="804" alt="The face of the nearest runner blurs as he passes the camera."><figcaption>Version 9</figcaption></figure>
       <figure><img loading="lazy" src="media/crew-ten.webp" width="1920" height="804" alt="The same frame with more detail in the runners’ faces."><figcaption>Version 10</figcaption></figure>
     </div>
 
-    <div class="wrap prose"><p>I had the animation rendered at 48 frames per second and sent it through LTX at half speed. Keeping every other frame brought it back to the original timing. There’s still some distortion on the man in front just before he leaves the frame.</p></div>
+    <div class="wrap prose"><p>Rendering the animation at 48 fps and running it through LTX at half speed—then dropping every other frame to restore timing—smoothed out the motion, leaving only minor distortion right before the lead runner exits frame.</p></div>
     <div class="wrap lead crew">
       <h3>Reviewing shots with AI agents</h3>
       <div>
-        <p>I set up three AI agents to review the film, one each for editing, cinematography and visual effects. I’d already reviewed version 7 myself, so I used that cut to test them.</p>
-        <p>I wanted to see what they’d find without my notes. They caught about half of the twelve things on my list. They missed a few that were pretty obvious to me, like the way the lookout moved, but the editor also picked up on a cut where I’d fired the same rockets twice.</p>
-        <p>For the next review I gave them the frames I’d marked up in DJV and had them check for the same issues in other shots. The streaks I’d noticed in the river, for example, showed up in three different places.</p>
+        <p>Three AI agents joined the review pass, assigned as editor, cinematographer, and VFX supervisor. Version 7 served as their blind test.</p>
+        <p>Without my notes, they caught roughly half of the twelve issues on my list. They missed a few obvious ones—like the lookout’s stiff movement—but the editor caught a continuity error I’d completely missed: the same rocket launch playing twice across a cut.</p>
+        <p>On the next pass, I fed them my DJV markups to hunt for matching issues elsewhere. The river streaks I’d flagged in one shot turned up in three more.</p>
       </div>
     </div>
     <div class="wrap">
       <dl class="tools">
-        <div><dt>VFX supervisor</dt><dd>Caught a shot where the original bridge span was still visible behind the pieces falling into the river.</dd></div>
-        <div><dt>Cinematographer</dt><dd>Found that the lines I’d marked on the river were about five meters apart. That helped us narrow it down to a repeating ice texture.</dd></div>
-        <div><dt>Editor</dt><dd>Checked the position of each hand as the pilot moved from the throttle to the stick.</dd></div>
+        <div><dt>VFX supervisor</dt><dd>Spotted an intact bridge span still visible behind the collapsing debris.</dd></div>
+        <div><dt>Cinematographer</dt><dd>Measured the river streaks at five-meter intervals, pinpointing a tiling ice texture.</dd></div>
+        <div><dt>Editor</dt><dd>Verified hand placement frame-by-frame as the pilot moved from throttle to stick.</dd></div>
       </dl>
-      <p class="limits">Rendering the entire film took over an hour, so I changed the render script to replace only the shots I’d worked on. That brought the turnaround on the throttle shot down to about two minutes.</p>
+      <p class="limits">Full-film renders took over an hour, so I updated the render script to rebuild only modified shots—cutting turnaround on the throttle shot to two minutes.</p>
     </div>
   </section>
 
@@ -749,8 +788,8 @@
     </div>
     <div class="wrap prose">
       <div>
-        <p>One of the early mixes had the engines sounding more like chainsaws than airplanes. The breathing inside the pilot’s mask was about right, so I kept that and went back through the engine sounds. I wanted to hear the engines working harder in the dive and again as the pilots pulled up over the bridge.</p>
-        <p>I used the positions of the planes, guns and cameras in Unreal to mix the sound for each shot. I also added the sound of tracer rounds passing close to the camera. You can switch between the individual tracks during the attack.</p>
+        <p>In the first sound mix, the Corsairs sounded more like chainsaws than warbirds. The breathing inside the pilot’s oxygen mask worked, so I kept it and rebuilt the engine tracks—pushing them harder in the dive and again as the planes pull up over the bridge.</p>
+        <p>Spatial data from Unreal—exact positions of planes, guns, and cameras—drove the mix for every shot, right down to tracer rounds snapping past the lens. Toggle the individual tracks below.</p>
       </div>
     </div>
     <div class="wrap soundtrack">
@@ -764,9 +803,16 @@
       </div>
       <p class="track-note" aria-live="polite">The bridge attack with all tracks playing.</p>
     </div>
+    <figure class="breakdown graph" data-graph="sound">
+      <div class="film">
+        <video src="media/graph-sound.mp4" poster="media/graph-sound.webp" muted loop playsinline preload="none" width="1600" height="750" aria-label="A 3D graph of the sound during the attack. Rows of bars for the score, air, engines, guns and impacts rise and fall as the scene plays behind them."></video>
+        <button class="pause" type="button" data-name="the graph of the sound" hidden></button>
+      </div>
+      <figcaption class="wrap note">The sound tracks for the attack. Taller bars are louder, and each row has its own scale.</figcaption>
+    </figure>
     <div class="wrap lead">
       <h3>Casting the pilot</h3>
-      <p>The pilot only speaks twice, once when he gets clearance for the attack and again when he reports the hit. These are four of the voices I tried for him in ElevenLabs, with the effects of the oxygen mask and radio already mixed in.</p>
+      <p>The lead pilot speaks just twice: acknowledging clearance, and reporting the hit. Here are four ElevenLabs voices tested with oxygen-mask and radio processing baked in.</p>
     </div>
     <div class="wrap soundtrack">
       <video id="casting" controls playsinline preload="none" width="960" height="402" poster="media/clouds.webp" src="media/casting.mp4" aria-label="Four voice tests for the lead pilot"></video>
@@ -778,12 +824,12 @@
       </div>
     </div>
     <div class="wrap prose">
-      <p>None of them worked for me. The lines came out flat and too wordy, and the pilot sounded like the radio operator who was giving him his orders. I cut the dialogue down to what a pilot would need to say and recorded his two lines myself.</p>
-      <p>The voice of Command is still from ElevenLabs. I made a new version of the first call and took out a second one I’d had over the wreckage, so after the attack the next voice you hear is the pilot’s.</p>
+      <p>None of them landed. The delivery felt flat and overwritten, and the pilot sounded too much like Command. Stripping the script down to bare radio essentials, I recorded his two lines myself.</p>
+      <p>Command’s voice remains ElevenLabs. After reworking the opening call and cutting a second transmission over the wreckage, the first voice you hear after the blast is the pilot’s.</p>
     </div>
     <div class="wrap lead">
       <h3>The flight home</h3>
-      <p>I wanted the music to drop out over the wreckage and give the two pilots a quiet flight home. The film ended up running longer than the score, so I repeated four bars earlier in the piece to make up the extra 24 seconds. I let the last shot run for a full ten seconds.</p>
+      <p>The score drops out over the wreckage, giving the pilots a quiet climb home. Because the final cut ran 24 seconds longer than the music, looping four bars earlier in the piece bridged the gap—letting the closing shot breathe for a full ten seconds.</p>
     </div>
   </section>
 
@@ -791,27 +837,34 @@
     <div class="wrap lead">
       <h2 id="production-title">How I used AI</h2>
       <div>
-        <p>I directed the film with a crew of AI agents. I used Claude Code to write the scripts that built the scene in Unreal and the models in Blender, and I had Codex review the shots against the look I was going for.</p>
-        <p>Changing how long it took the planes to pull out of the dive affected several shots and even the timing of the engine sounds. Since the cameras and the sound mix both used the flight data, I could make that change in one place, run the scripts again and watch the new cut with sound.</p>
-        <p>I had the film edited together that way before I started on the final models and lighting. Later I used LTX for the people and some of the fire effects in 17 of the 54 shots.</p>
+        <p><cite>Frostline</cite> was directed alongside a crew of AI agents. Claude Code wrote the scripts that assembled the Unreal level and Blender models, while Codex audited each cut against the visual references.</p>
+        <p>Everything was tied to the flight data. Adjusting the dive pull-out automatically updated every mounted camera and shifted the engine audio to match—one change, re-run the scripts, and watch the updated cut with sound.</p>
+        <p>The entire film was edited that way before touching final assets or lighting. Later, LTX handled character performances and select fire effects across 17 of the 54 shots.</p>
       </div>
     </div>
+    <figure class="breakdown graph" data-graph="once">
+      <div class="film">
+        <video src="media/graph-once.mp4" poster="media/graph-once.webp" muted loop playsinline preload="none" width="1600" height="750" aria-label="A 3D graph of two pull-outs. The curve sinks from the first version to the gentler one in the film, and the cameras of shots 009, 010 and 012 move with it."></video>
+        <button class="pause" type="button" data-name="the graph of the change" hidden></button>
+      </div>
+      <figcaption class="wrap note">Changing the pull-out from 4.9 g to 3.7 g. The cameras move with the flight path.</figcaption>
+    </figure>
     <div class="wrap">
       <dl class="tools">
-        <div><dt>Unreal Engine 5.9</dt><dd>I used Lumen for lighting, Sequencer to edit the shots and Movie Render Graph to render the film.</dd></div>
-        <div><dt>Claude Code</dt><dd>Claude wrote the scripts for the Unreal level, Blender models, flight simulation, camera animation and sound mix.</dd></div>
-        <div><dt>Codex</dt><dd>I had Codex compare frames from each cut with the reference images and flag anything that looked out of place.</dd></div>
-        <div><dt>Blender</dt><dd>The aircraft, bridge, train and guns were modeled in Blender. I also used it for the bridge collapse.</dd></div>
-        <div><dt>Nano Banana 3 and Qwen</dt><dd>I used these for the style tests, character sheets and the images that served as starting frames for LTX.</dd></div>
-        <div><dt>LTX 2.5</dt><dd>I ran LTX in ComfyUI on a second PC to generate the close-ups of the pilots, the gun crews and the fire effects.</dd></div>
-        <div><dt>ElevenLabs</dt><dd>I used ElevenLabs for the sound effects, the voice of Command and the music.</dd></div>
+        <div><dt>Unreal Engine 5.9</dt><dd>Lumen lighting, Sequencer editing, and Movie Render Graph output.</dd></div>
+        <div><dt>Claude Code</dt><dd>Scripted the Unreal level, Blender assets, flight physics, camera rigs, and spatial sound mix.</dd></div>
+        <div><dt>Codex</dt><dd>Audited each cut against style references to flag continuity and visual errors.</dd></div>
+        <div><dt>Blender</dt><dd>Modeled the aircraft, bridge, train, and guns, and simulated the 344-piece bridge collapse.</dd></div>
+        <div><dt>Nano Banana 3 and Qwen</dt><dd>Generated style frames, character sheets, and LTX starting frames.</dd></div>
+        <div><dt>LTX 2.5</dt><dd>Ran locally in ComfyUI on a second PC for pilot close-ups, gun crews, and fire effects.</dd></div>
+        <div><dt>ElevenLabs</dt><dd>Generated sound effects, Command’s radio voice, and the original score.</dd></div>
       </dl>
     </div>
   </section>
   <section id="archive" aria-labelledby="archive-title">
     <div class="wrap lead">
       <h2 id="archive-title">Production archive</h2>
-      <p>I’ve included two early cuts of the film here. In the <a href="#archive" data-find="flight path">first one</a> the planes are still weaving back and forth over the river. By the time I added <a href="#archive" data-find="rough cut">sound and music</a> I’d worked out most of the flying, but the pilot was still a white ball with a stripe down the middle.</p>
+      <p>Two early cuts are archived below. In the <a href="#archive" data-find="flight path">first</a>, the planes still weave over a straight river. By the time <a href="#archive" data-find="rough cut">sound and music</a> came in, the flight path was locked—though the pilot was still a white sphere with a stripe down the middle.</p>
     </div>
     <div class="wrap" id="collection">
       <div class="filters">
@@ -1318,10 +1371,10 @@
     <h2 id="tribute-title">For Ensign Jesse L. Brown</h2>
     <div class="halves">
       <div>
-        <p>Jesse LeRoy Brown was born in Hattiesburg, Mississippi, in 1926. He was the first African American to complete the U.S. Navy’s basic flight training, and he flew Corsairs with Fighter Squadron 32 from the carrier USS <i>Leyte</i>.</p>
-        <p>On December 4, 1950, Brown’s plane went down near the Chosin Reservoir while he was flying in support of Marines on the ground. His wingman, Tom Hudner, deliberately crash-landed nearby to try to free Brown from the cockpit. Hudner received the Medal of Honor for the rescue attempt.</p>
-        <p>Brown was 24. He was posthumously awarded the Distinguished Flying Cross. His remains were never recovered.</p>
-        <p>Being a Black American, creating a central character based on my cultural history was important. <cite>Frostline</cite> is dedicated to Ensign Jesse L. Brown.</p>
+        <p>Jesse LeRoy Brown was born in Hattiesburg, Mississippi, in 1926. The first African American to complete U.S. Navy basic flight training, he flew Corsairs with Fighter Squadron 32 off the carrier USS <i>Leyte</i>.</p>
+        <p>On December 4, 1950, Brown was shot down near the Chosin Reservoir while supporting Marines on the ground. His wingman, Tom Hudner, deliberately crash-landed nearby in a desperate attempt to free him from the cockpit—an act that earned Hudner the Medal of Honor.</p>
+        <p>Brown was 24. Posthumously awarded the Distinguished Flying Cross, his remains were never recovered.</p>
+        <p>As a Black American, grounding my lead character in that history mattered deeply. <cite>Frostline</cite> is dedicated to Ensign Jesse L. Brown.</p>
         <p><a href="https://reagan.blogs.archives.gov/2023/06/21/outstanding-veterans-series-ensign-jesse-brown">Read about him at the National Archives</a></p>
       </div>
       <figure>
@@ -1332,8 +1385,8 @@
     <div class="halves makers">
       <h3>Thanks to the crew of <cite>Devotion</cite></h3>
       <div>
-        <p>My thanks to director J.D. Dillard, cinematographer Erik Messerschmidt, aerial coordinator Kevin LaRosa and the pilots who flew the Corsairs in <cite>Devotion</cite>. The bridge sequence in their film is what got me started on this project.</p>
-        <p>I’d also like to thank visual effects supervisor Brian Connor, the teams at DNEG and Distillery VFX, and everyone else who worked on the film. Fabricio Baessa and Francois Lambert supervised the work at DNEG. <cite>Devotion</cite> is based on the book by Adam Makos.</p>
+        <p>My thanks to director J.D. Dillard, cinematographer Erik Messerschmidt, aerial coordinator Kevin LaRosa, and the pilots who flew the Corsairs in <cite>Devotion</cite>—their bridge sequence is what set this project in motion.</p>
+        <p>Thanks also to VFX supervisor Brian Connor, DNEG supervisors Fabricio Baessa and Francois Lambert, the teams at DNEG and Distillery VFX, and everyone who brought the film to life. <cite>Devotion</cite> is based on the book by Adam Makos.</p>
       </div>
     </div>
   </div>

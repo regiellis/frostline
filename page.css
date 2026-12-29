@@ -451,3 +451,30 @@ section>.lead:first-child:before,.across:before {position:absolute;top:-2px;left
   #item-info {font-size:.7rem}
   .screen-bar a {font-size:.88rem}
 }
+
+/* The 3D graphs. page.js writes the names over them, sized by the picture and never too small to read. */
+.breakdown.graph,.graphs.pair {margin-top:clamp(1.8rem,3.4vw,3.4rem)}
+.graphs + .pair {margin-top:var(--part)}
+.graph .film {container-type:inline-size;overflow:hidden;background:#0b131c;color:var(--ink)}
+.graph video {aspect-ratio:1920/900}
+.graph .note {margin-top:.9rem}
+.calls {position:absolute;inset:0;pointer-events:none;color:#f4f1e7;font-size:clamp(11.5px,1.5cqw,22px);line-height:1.2;text-shadow:0 0 .35em #060a0e,0 0 .35em #060a0e,0 0 .8em #060a0e}
+.calls svg {position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.5;filter:drop-shadow(0 0 2px #060a0e)}
+.calls .red {stroke:#ef563e}
+.calls div {position:absolute;left:0;top:0;width:max-content;opacity:0;transition:opacity .25s}
+.calls g {opacity:0;transition:opacity .25s}
+.calls .on {opacity:1}
+.calls b,.calls i {display:block;font-style:normal}
+.calls b {font-weight:700;padding-bottom:.18em}
+.calls i {font-size:.86em;font-weight:500;padding-top:.18em;font-variant-numeric:tabular-nums}
+.calls .count {inset:auto calc(2rem + 46px) .9rem auto;text-align:right}
+.calls .count.top {inset:1rem 1.2rem auto auto}
+.calls .count b {font-size:clamp(1.35rem,4.2cqw,3.9rem);font-weight:800;font-stretch:110%;line-height:1;padding:0;font-variant-numeric:tabular-nums}
+.calls .row {line-height:1;opacity:.55;font-weight:700;transition:opacity .4s}
+.calls .row.on {opacity:1}
+.calls.rows {background:linear-gradient(90deg,#0b131ce6,transparent 22%)}
+@media (max-width:680px) {
+  .calls .count {right:calc(1rem + 41px);bottom:.5rem}
+  .calls .count.top {inset:.3rem .6rem auto auto}
+}
+@media (prefers-reduced-motion:reduce) {.calls :is(div,g) {transition:none}}
